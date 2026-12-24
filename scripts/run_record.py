@@ -10,7 +10,9 @@ import datetime, json, pathlib, platform, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
-HASH = sys.argv[1]
+HASH = sys.argv[1] if len(sys.argv) > 1 else ""
+if not re.fullmatch("[0-9a-f]{64}", HASH):
+    sys.exit("The first argument must be the model hash")
 LAUNCHES = ["375V_gear7_94", "375V_gear6_5", "375V_gear9_5", "300V_gear7_94", "280V_gear7_94", "280V_gear9_5"]
 ORDER = [f"launch_{n}" for n in LAUNCHES] + ["torque_limit", "map", "highway", "highway_sic", "sampled", "timing_launch"]
 # Hand estimates made before any run: run, metric, estimate, tolerance

@@ -11,7 +11,7 @@
    "Map"
   ],
   "log": "runs/tests.log",
-  "model_hash": "--tests-passed"
+  "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd"
  },
  "acceptance": [
   {
@@ -593,7 +593,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "launch_375V_gear7_94.csv"
   },
   {
@@ -645,7 +645,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "launch_375V_gear6_5.csv"
   },
   {
@@ -697,7 +697,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "launch_375V_gear9_5.csv"
   },
   {
@@ -749,7 +749,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "launch_300V_gear7_94.csv"
   },
   {
@@ -801,7 +801,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "launch_280V_gear7_94.csv"
   },
   {
@@ -853,7 +853,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "launch_280V_gear9_5.csv"
   },
   {
@@ -900,7 +900,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "torque_limit.csv"
   },
   {
@@ -935,7 +935,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "map.csv"
   },
   {
@@ -995,7 +995,7 @@
     }
    },
    "model": "HighwayCycle",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "highway.csv"
   },
   {
@@ -1055,7 +1055,7 @@
     }
    },
    "model": "HighwayCycleSiC",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "highway_sic.csv"
   },
   {
@@ -1084,7 +1084,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed",
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
    "csv": "sampled.csv"
   },
   {
@@ -1103,7 +1103,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "--tests-passed"
+   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd"
   }
  ],
  "models": [

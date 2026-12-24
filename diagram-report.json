@@ -1,21 +1,9 @@
 {
  "passed": false,
  "errors": [
-  "run launch_375V_gear7_94: the model changed after this run. Run it again",
-  "run launch_375V_gear6_5: the model changed after this run. Run it again",
-  "run launch_375V_gear9_5: the model changed after this run. Run it again",
-  "run launch_300V_gear7_94: the model changed after this run. Run it again",
-  "run launch_280V_gear7_94: the model changed after this run. Run it again",
-  "run launch_280V_gear9_5: the model changed after this run. Run it again",
-  "run sampled: the model changed after this run. Run it again",
-  "run timing_launch: the model changed after this run. Run it again",
   "model Launch: no screenshot of EVTractionDrive.Launch",
-  "run torque_limit: the model changed after this run. Run it again",
-  "run map: the model changed after this run. Run it again",
   "model DriveBench: no screenshot of EVTractionDrive.DriveBench",
-  "run highway: the model changed after this run. Run it again",
   "model HighwayCycle: no screenshot of EVTractionDrive.HighwayCycle",
-  "run highway_sic: the model changed after this run. Run it again",
   "model HighwayCycleSiC: no screenshot of EVTractionDrive.HighwayCycleSiC"
  ],
  "warnings": [
