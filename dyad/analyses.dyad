@@ -1,0 +1,50 @@
+"Full throttle from standstill to top speed."
+analysis LaunchTransient
+  extends TransientAnalysis(stop = 60, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Motor speed over wheel speed"
+  parameter gear_ratio::Real = 7.94
+  model = Launch(V_battery = V_battery, gear_ratio = gear_ratio)
+end
+
+"The same launch on a low battery."
+analysis LowBatteryLaunchTransient
+  extends LaunchTransient(V_battery = 280)
+end
+
+"Largest torque from standstill to the speed limit, on the bench."
+analysis TorqueLimitTransient
+  extends TransientAnalysis(stop = 10.1, abstol = 1e-6, reltol = 1e-6, saveat = 0.02)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  model = DriveBench(V_battery = V_battery)
+end
+
+"Losses from full braking to full drive torque at one speed. One column of the efficiency map."
+analysis TorqueSweepTransient
+  extends TransientAnalysis(stop = 4.1, abstol = 1e-6, reltol = 1e-6, saveat = 0.02)
+  "Motor speed"
+  parameter w::AngularVelocity = 440
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  model = DriveBench(V_battery = V_battery, tau_start = -290, tau_end = 290, w_start = w, w_end = w, t_ramp = 4)
+end
+
+"EPA highway cycle with the IGBT inverter."
+analysis HighwayTransient
+  extends TransientAnalysis(stop = 765, abstol = 1e-6, reltol = 1e-6, saveat = 0.5)
+  model = HighwayCycle()
+end
+
+"EPA highway cycle with the silicon-carbide inverter."
+analysis HighwaySiCTransient
+  extends TransientAnalysis(stop = 765, abstol = 1e-6, reltol = 1e-6, saveat = 0.5)
+  model = HighwayCycleSiC()
+end
+
+"The first 3 s of the launch with the current controller sampled at 5 kHz."
+analysis SampledLaunchTransient
+  extends TransientAnalysis(stop = 3, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
+  model = Launch(digital = true)
+end

@@ -1,0 +1,89 @@
+"""
+Car on a level road: wheels, mass, air drag and rolling resistance.
+
+The wheels roll without slip. `traction_use` compares the drive force with the grip of all four
+tyres, so check that it stays below the friction coefficient of the driven axle's share.
+"""
+component CarBody
+  "Driven axle"
+  axle = Spline() {^axle}
+  "Car speed"
+  v = RealOutput() {^v}
+  wheels = RotationalComponents.Components.Inertia(J = J_wheels) {^wheels}
+  tyre = RotationalComponents.Components.IdealRollingWheel(radius = radius) {^tyre}
+  body = TranslationalComponents.Components.Mass(m = m, s = initial 0, v = initial 0) {^body}
+  drag = TranslationalComponents.Sources.QuadraticSpeedDependentForce(f_nominal = -0.5 * rho * CdA * v_drag ^ 2, v_nominal = v_drag, ForceDirection = false) {^drag}
+  rolling = TranslationalComponents.Components.RollingResistance(fWeight = m * g) {^rolling}
+  c_rr = BlockComponents.Sources.Constant(k = Crr) {^c_rr}
+  slope = BlockComponents.Sources.Constant(k = 0) {^slope}
+  speed = TranslationalComponents.Sensors.VelocitySensor() {^speed}
+  road = TranslationalComponents.Components.Fixed() {^road}
+  chassis = RotationalComponents.Components.Fixed() {^chassis}
+  "Mass with driver"
+  parameter m::Dyad.Mass = 1650
+  "Drag area, drag coefficient times frontal area"
+  parameter CdA::Area = 0.66
+  "Rolling resistance coefficient"
+  parameter Crr::Real = 0.009
+  "Rolling radius of the wheels"
+  parameter radius::Length = 0.31
+  "Inertia of the four wheels"
+  parameter J_wheels::MomentOfInertia = 4
+  "Air density"
+  parameter rho::Density = 1.2
+  "Gravity"
+  parameter g::Acceleration = 9.81
+  "Speed at which the drag force is specified"
+  final parameter v_drag::Velocity = 10
+  "Drive force over the weight of the car"
+  variable traction_use::Real
+  "Power lost to air drag"
+  variable P_drag::Power
+  "Power lost to rolling resistance"
+  variable P_rolling::Power
+  "Kinetic energy of the body and wheels"
+  variable E_kinetic::Energy
+relations
+  connect(axle, wheels.spline_a) {^c1}
+  connect(wheels.spline_b, tyre.spline) {^c2}
+  connect(tyre.support_r, chassis.spline) {^c3}
+  connect(tyre.flange, body.flange_a) {^c4}
+  connect(body.flange_b, drag.flange, rolling.flange, speed.flange) {^c5}
+  connect(tyre.support_t, road.flange, drag.support, rolling.support) {^c6}
+  connect(c_rr.y, rolling.cr) {^c7}
+  connect(slope.y, rolling.inclination) {^c8}
+  connect(speed.v, v) {^c9}
+  traction_use = body.flange_a.f / (m * g)
+  P_drag = drag.f * body.v
+  P_rolling = rolling.f * body.v
+  E_kinetic = 0.5 * m * body.v ^ 2 + 0.5 * J_wheels * wheels.w ^ 2
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://EVTractionDrive/CarBody.svg"},
+    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  },
+  "_links": {
+    "axle": {"Dyad": {"placement": {"icon": {"iconName": "default", "x1": -50, "y1": 450, "x2": 50, "y2": 550}}}},
+    "v": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550}}}},
+    "wheels": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 100, "y1": 440, "x2": 220, "y2": 560, "rot": 0}}}},
+    "tyre": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 330, "y1": 430, "x2": 470, "y2": 570, "rot": 0}}}},
+    "body": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 580, "y1": 440, "x2": 700, "y2": 560, "rot": 0}}}},
+    "speed": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 800, "y1": 460, "x2": 880, "y2": 540, "rot": 0}}}},
+    "drag": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 560, "y1": 200, "x2": 660, "y2": 300, "rot": 0}}}},
+    "rolling": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 560, "y1": 30, "x2": 660, "y2": 130, "rot": 0}}}},
+    "c_rr": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 400, "y1": 20, "x2": 450, "y2": 70, "rot": 0}}}},
+    "slope": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 400, "y1": 100, "x2": 450, "y2": 150, "rot": 0}}}},
+    "chassis": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 320, "y1": 700, "x2": 380, "y2": 760, "rot": 0}}}},
+    "road": {"Dyad": {"placement": {"diagram": {"iconName": "default", "x1": 480, "y1": 700, "x2": 540, "y2": 760, "rot": 0}}}},
+    "c1": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c2": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c3": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 351, "y": 660}, {"x": 350, "y": 660}], "E": 2}], "renderStyle": "standard"}},
+    "c4": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "c5": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [{"x": 750, "y": 250}], "E": -2}, {"S": -2, "M": [], "E": 2}, {"S": -2, "M": [{"x": 750, "y": 80}], "E": 3}, {"S": -1, "M": [], "E": 4}], "junctions": [{"x": 750, "y": 500}, {"x": 750, "y": 250}], "renderStyle": "standard"}},
+    "c6": {"Dyad": {"edges": [{"S": 1, "M": [], "E": -1}, {"S": -1, "M": [{"x": 510, "y": 650}], "E": 2}, {"S": -1, "M": [{"x": 520, "y": 650}, {"x": 520, "y": 340}], "E": -2}, {"S": -2, "M": [{"x": 610, "y": 340}], "E": 3}, {"S": -2, "M": [{"x": 520, "y": 160}, {"x": 610, "y": 160}], "E": 4}], "junctions": [{"x": 449, "y": 650}, {"x": 520, "y": 340}], "renderStyle": "standard"}},
+    "c7": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 500, "y": 45}, {"x": 500, "y": 50}], "E": 2}], "renderStyle": "standard"}},
+    "c8": {"Dyad": {"edges": [{"S": 1, "M": [{"x": 500, "y": 125}, {"x": 500, "y": 105}], "E": 2}], "renderStyle": "standard"}},
+    "c9": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}}
+  }
+}
+end

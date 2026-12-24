@@ -1,0 +1,1135 @@
+{
+ "dyad_version": "3.6.0",
+ "platform": "Linux",
+ "date": "2026-12-24",
+ "tests": {
+  "passed": true,
+  "groups": [
+   "Launch",
+   "Cycle",
+   "Limits",
+   "Map"
+  ],
+  "log": "runs/tests.log",
+  "model_hash": "--tests-passed"
+ },
+ "acceptance": [
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "time_0_50",
+   "op": ">=",
+   "limit": 3.42,
+   "value": 3.63717,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "time_0_50",
+   "op": "<=",
+   "limit": 3.78,
+   "value": 3.63717,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "time_0_100",
+   "op": ">=",
+   "limit": 10.165,
+   "value": 10.79246,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "time_0_100",
+   "op": "<=",
+   "limit": 11.235,
+   "value": 10.79246,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "time_80_120",
+   "op": ">=",
+   "limit": 7.885,
+   "value": 8.347442,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "time_80_120",
+   "op": "<=",
+   "limit": 8.715,
+   "value": 8.347442,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "top_speed",
+   "op": ">=",
+   "limit": 151.47,
+   "value": 152.8454,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "top_speed",
+   "op": "<=",
+   "limit": 154.53,
+   "value": 152.8454,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "time_0_50",
+   "op": ">=",
+   "limit": 4.085,
+   "value": 4.322076,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "time_0_50",
+   "op": "<=",
+   "limit": 4.515,
+   "value": 4.322076,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "time_0_100",
+   "op": ">=",
+   "limit": 10.83,
+   "value": 11.4293,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "time_0_100",
+   "op": "<=",
+   "limit": 11.97,
+   "value": 11.4293,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "top_speed",
+   "op": ">=",
+   "limit": 185.13,
+   "value": 186.6352,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "top_speed",
+   "op": "<=",
+   "limit": 188.87,
+   "value": 186.6352,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "time_0_50",
+   "op": ">=",
+   "limit": 3.04,
+   "value": 3.229985,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "time_0_50",
+   "op": "<=",
+   "limit": 3.36,
+   "value": 3.229985,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "time_0_100",
+   "op": ">=",
+   "limit": 9.88,
+   "value": 10.45257,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "time_0_100",
+   "op": "<=",
+   "limit": 10.92,
+   "value": 10.45257,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "top_speed",
+   "op": ">=",
+   "limit": 126.72,
+   "value": 127.7718,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "top_speed",
+   "op": "<=",
+   "limit": 129.28,
+   "value": 127.7718,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "time_0_50",
+   "op": ">=",
+   "limit": 3.61,
+   "value": 3.84106,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "time_0_50",
+   "op": "<=",
+   "limit": 3.99,
+   "value": 3.84106,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "time_80_120",
+   "op": ">=",
+   "limit": 9.5,
+   "value": 10.35933,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "time_80_120",
+   "op": "<=",
+   "limit": 10.5,
+   "value": 10.35933,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "time_0_50",
+   "op": ">=",
+   "limit": 3.705,
+   "value": 3.943681,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "time_0_50",
+   "op": "<=",
+   "limit": 4.095,
+   "value": 3.943681,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "time_80_120",
+   "op": ">=",
+   "limit": 10.545,
+   "value": 11.45462,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "time_80_120",
+   "op": "<=",
+   "limit": 11.655,
+   "value": 11.45462,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear9_5",
+   "metric": "time_80_120",
+   "op": ">=",
+   "limit": 10.83,
+   "value": 11.81567,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear9_5",
+   "metric": "time_80_120",
+   "op": "<=",
+   "limit": 11.97,
+   "value": 11.81567,
+   "met": true
+  },
+  {
+   "run": "torque_limit",
+   "metric": "peak_torque_375V",
+   "op": ">=",
+   "limit": 274.4,
+   "value": 281.7162,
+   "met": true
+  },
+  {
+   "run": "torque_limit",
+   "metric": "peak_torque_375V",
+   "op": "<=",
+   "limit": 285.6,
+   "value": 281.7162,
+   "met": true
+  },
+  {
+   "run": "highway",
+   "metric": "distance",
+   "op": ">=",
+   "limit": 16.4175,
+   "value": 16.50665,
+   "met": true
+  },
+  {
+   "run": "highway",
+   "metric": "distance",
+   "op": "<=",
+   "limit": 16.5825,
+   "value": 16.50665,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "time_80_120_over_375V",
+   "op": ">=",
+   "limit": 1.25,
+   "value": 1.3722,
+   "met": true
+  },
+  {
+   "run": "torque_limit",
+   "metric": "power_at_7000rpm_375V",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 79.57325,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 6.110459e-08,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9804035,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear7_94",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 79.91145,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 2.852808e-09,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9802712,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear6_5",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 79.90733,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 7.308501e-08,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9805749,
+   "met": true
+  },
+  {
+   "run": "launch_375V_gear9_5",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 79.91698,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 7.648226e-08,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9809383,
+   "met": true
+  },
+  {
+   "run": "launch_300V_gear7_94",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 70.00813,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 1.644744e-07,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9806265,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear7_94",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 65.24248,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear9_5",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 1.501304e-07,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear9_5",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9808981,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear9_5",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 65.24453,
+   "met": true
+  },
+  {
+   "run": "torque_limit",
+   "metric": "max_voltage_command_280V",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 1.0,
+   "met": true
+  },
+  {
+   "run": "torque_limit",
+   "metric": "max_voltage_command_300V",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 1.0,
+   "met": true
+  },
+  {
+   "run": "torque_limit",
+   "metric": "max_voltage_command_375V",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 1.0,
+   "met": true
+  },
+  {
+   "run": "highway",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 2.291815e-09,
+   "met": true
+  },
+  {
+   "run": "highway",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9800552,
+   "met": true
+  },
+  {
+   "run": "highway_sic",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.5,
+   "value": 1.224742e-07,
+   "met": true
+  },
+  {
+   "run": "highway_sic",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9805188,
+   "met": true
+  },
+  {
+   "run": "sampled",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 1.000001,
+   "value": 0.9811036,
+   "met": true
+  },
+  {
+   "run": "highway",
+   "metric": "speed_error_rms",
+   "op": "<=",
+   "limit": 1.0,
+   "value": 0.1004667,
+   "met": true
+  },
+  {
+   "run": "map",
+   "metric": "difference_from_direct_percent",
+   "op": "<=",
+   "limit": 1.0,
+   "value": 0.0211,
+   "met": true
+  },
+  {
+   "run": "map",
+   "metric": "best_motor_efficiency",
+   "op": ">=",
+   "limit": 97.0,
+   "value": 98.53587,
+   "met": true
+  },
+  {
+   "run": "map",
+   "metric": "best_motor_efficiency",
+   "op": "<=",
+   "limit": 99.0,
+   "value": 98.53587,
+   "met": true
+  }
+ ],
+ "runs": [
+  {
+   "id": "launch_375V_gear7_94",
+   "inputs": {
+    "V_battery": 375.0,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 6.110459e-08
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9804035
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 79.91145
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 10.79246
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 3.63717
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 8.347442
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 152.8454
+    },
+    "traction_use": {
+     "unit": "of the weight",
+     "value": 0.4141577
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "launch_375V_gear7_94.csv"
+  },
+  {
+   "id": "launch_375V_gear6_5",
+   "inputs": {
+    "V_battery": 375.0,
+    "gear_ratio": 6.5
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 2.852808e-09
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9802712
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 79.90733
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 11.4293
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 4.322076
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 8.280388
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 186.6352
+    },
+    "traction_use": {
+     "unit": "of the weight",
+     "value": 0.3411389
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "launch_375V_gear6_5.csv"
+  },
+  {
+   "id": "launch_375V_gear9_5",
+   "inputs": {
+    "V_battery": 375.0,
+    "gear_ratio": 9.5
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 7.308501e-08
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9805749
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 79.91698
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 10.45257
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 3.229985
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 8.435057
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 127.7718
+    },
+    "traction_use": {
+     "unit": "of the weight",
+     "value": 0.4916068
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "launch_375V_gear9_5.csv"
+  },
+  {
+   "id": "launch_300V_gear7_94",
+   "inputs": {
+    "V_battery": 300.0,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 7.648226e-08
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9809383
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 70.00813
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 12.2939
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 3.84106
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 10.35933
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 152.8454
+    },
+    "traction_use": {
+     "unit": "of the weight",
+     "value": 0.4141577
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "launch_300V_gear7_94.csv"
+  },
+  {
+   "id": "launch_280V_gear7_94",
+   "inputs": {
+    "V_battery": 280.0,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 1.644744e-07
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9806265
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 65.24248
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 13.16887
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 3.943681
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 11.45462
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 152.8454
+    },
+    "traction_use": {
+     "unit": "of the weight",
+     "value": 0.4141577
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "launch_280V_gear7_94.csv"
+  },
+  {
+   "id": "launch_280V_gear9_5",
+   "inputs": {
+    "V_battery": 280.0,
+    "gear_ratio": 9.5
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 1.501304e-07
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9808981
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 65.24453
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 13.09655
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 3.601246
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 11.81567
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 127.7718
+    },
+    "traction_use": {
+     "unit": "of the weight",
+     "value": 0.4916068
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "launch_280V_gear9_5.csv"
+  },
+  {
+   "id": "torque_limit",
+   "inputs": {
+    "V_battery": "375, 300 and 280"
+   },
+   "metrics": {
+    "max_voltage_command_280V": {
+     "unit": "of the limit",
+     "value": 1.0
+    },
+    "max_voltage_command_300V": {
+     "unit": "of the limit",
+     "value": 1.0
+    },
+    "max_voltage_command_375V": {
+     "unit": "of the limit",
+     "value": 1.0
+    },
+    "peak_torque_280V": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "peak_torque_300V": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "peak_torque_375V": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "power_at_7000rpm_280V": {
+     "unit": "kW",
+     "value": 61.74206
+    },
+    "power_at_7000rpm_300V": {
+     "unit": "kW",
+     "value": 66.75161
+    },
+    "power_at_7000rpm_375V": {
+     "unit": "kW",
+     "value": 79.57325
+    }
+   },
+   "model": "DriveBench",
+   "model_hash": "--tests-passed",
+   "csv": "torque_limit.csv"
+  },
+  {
+   "id": "map",
+   "inputs": {
+    "V_battery": 375.0
+   },
+   "metrics": {
+    "best_drive_efficiency": {
+     "unit": "%",
+     "value": 97.5827
+    },
+    "best_motor_efficiency": {
+     "unit": "%",
+     "value": 98.53587
+    },
+    "best_motor_efficiency_speed": {
+     "unit": "rpm",
+     "value": 4640.958
+    },
+    "best_motor_efficiency_torque": {
+     "unit": "N.m",
+     "value": 70.0
+    },
+    "cycle_energy_from_map": {
+     "unit": "Wh",
+     "value": 1761.307
+    },
+    "map_wall_time": {
+     "unit": "s",
+     "value": 235.7883
+    }
+   },
+   "model": "DriveBench",
+   "model_hash": "--tests-passed",
+   "csv": "map.csv"
+  },
+  {
+   "id": "highway",
+   "inputs": {
+    "V_battery": 375.0,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "battery_energy": {
+     "unit": "Wh",
+     "value": 1761.678
+    },
+    "consumption": {
+     "unit": "Wh/km",
+     "value": 106.7253
+    },
+    "distance": {
+     "unit": "km",
+     "value": 16.50665
+    },
+    "energy_copper": {
+     "unit": "Wh",
+     "value": 9.244107
+    },
+    "energy_drag": {
+     "unit": "Wh",
+     "value": 939.5833
+    },
+    "energy_error": {
+     "unit": "%",
+     "value": 2.291815e-09
+    },
+    "energy_gear": {
+     "unit": "Wh",
+     "value": 63.66081
+    },
+    "energy_inverter": {
+     "unit": "Wh",
+     "value": 23.21023
+    },
+    "energy_iron": {
+     "unit": "Wh",
+     "value": 58.0076
+    },
+    "energy_rolling": {
+     "unit": "Wh",
+     "value": 667.9714
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9800552
+    },
+    "speed_error_rms": {
+     "unit": "km/h",
+     "value": 0.1004667
+    }
+   },
+   "model": "HighwayCycle",
+   "model_hash": "--tests-passed",
+   "csv": "highway.csv"
+  },
+  {
+   "id": "highway_sic",
+   "inputs": {
+    "V_battery": 375.0,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "battery_energy": {
+     "unit": "Wh",
+     "value": 1742.737
+    },
+    "consumption": {
+     "unit": "Wh/km",
+     "value": 105.5779
+    },
+    "distance": {
+     "unit": "km",
+     "value": 16.50665
+    },
+    "energy_copper": {
+     "unit": "Wh",
+     "value": 9.244107
+    },
+    "energy_drag": {
+     "unit": "Wh",
+     "value": 939.5833
+    },
+    "energy_error": {
+     "unit": "%",
+     "value": 1.224742e-07
+    },
+    "energy_gear": {
+     "unit": "Wh",
+     "value": 63.66081
+    },
+    "energy_inverter": {
+     "unit": "Wh",
+     "value": 4.269447
+    },
+    "energy_iron": {
+     "unit": "Wh",
+     "value": 58.0076
+    },
+    "energy_rolling": {
+     "unit": "Wh",
+     "value": 667.9714
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9805188
+    },
+    "speed_error_rms": {
+     "unit": "km/h",
+     "value": 0.1004667
+    }
+   },
+   "model": "HighwayCycleSiC",
+   "model_hash": "--tests-passed",
+   "csv": "highway_sic.csv"
+  },
+  {
+   "id": "sampled",
+   "inputs": {
+    "V_battery": 375.0,
+    "digital": true,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "largest_speed_difference": {
+     "unit": "km/h",
+     "value": 0.003729429
+    },
+    "largest_torque_difference": {
+     "unit": "N.m",
+     "value": 9.502146
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9811036
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0763
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed",
+   "csv": "sampled.csv"
+  },
+  {
+   "id": "timing_launch",
+   "inputs": {
+    "note": "wall time on a shared Linux server"
+   },
+   "metrics": {
+    "first_run": {
+     "unit": "s",
+     "value": 10.38726
+    },
+    "later_run": {
+     "unit": "s",
+     "value": 0.4587683
+    }
+   },
+   "model": "Launch",
+   "model_hash": "--tests-passed"
+  }
+ ],
+ "models": [
+  {
+   "id": "Launch",
+   "component": "EVTractionDrive.Launch",
+   "library": ".",
+   "screenshots": []
+  },
+  {
+   "id": "DriveBench",
+   "component": "EVTractionDrive.DriveBench",
+   "library": ".",
+   "screenshots": []
+  },
+  {
+   "id": "HighwayCycle",
+   "component": "EVTractionDrive.HighwayCycle",
+   "library": ".",
+   "screenshots": []
+  },
+  {
+   "id": "HighwayCycleSiC",
+   "component": "EVTractionDrive.HighwayCycleSiC",
+   "library": ".",
+   "screenshots": []
+  }
+ ]
+}

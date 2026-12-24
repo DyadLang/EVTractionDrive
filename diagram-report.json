@@ -1,0 +1,45 @@
+{
+ "passed": false,
+ "errors": [
+  "run launch_375V_gear7_94: the model changed after this run. Run it again",
+  "run launch_375V_gear6_5: the model changed after this run. Run it again",
+  "run launch_375V_gear9_5: the model changed after this run. Run it again",
+  "run launch_300V_gear7_94: the model changed after this run. Run it again",
+  "run launch_280V_gear7_94: the model changed after this run. Run it again",
+  "run launch_280V_gear9_5: the model changed after this run. Run it again",
+  "run sampled: the model changed after this run. Run it again",
+  "run timing_launch: the model changed after this run. Run it again",
+  "model Launch: no screenshot of EVTractionDrive.Launch",
+  "run torque_limit: the model changed after this run. Run it again",
+  "run map: the model changed after this run. Run it again",
+  "model DriveBench: no screenshot of EVTractionDrive.DriveBench",
+  "run highway: the model changed after this run. Run it again",
+  "model HighwayCycle: no screenshot of EVTractionDrive.HighwayCycle",
+  "run highway_sic: the model changed after this run. Run it again",
+  "model HighwayCycleSiC: no screenshot of EVTractionDrive.HighwayCycleSiC"
+ ],
+ "warnings": [
+  "TractionDrive: no $(instance) label, so its name won't show in diagrams"
+ ],
+ "files": {
+  "dyad/analyses.dyad": "55b8eebccd56b708610469f70e5593a3d3b4d4d293639e39802d9260fea38efb",
+  "dyad/battery.dyad": "f5816791b8daf001abf646397286ff30d675c463d38e573d8fc58a25823c0a4b",
+  "dyad/bench.dyad": "384c74ce69a5907087ed7dc7e011650c88c980ea12e73325d953070bd513849e",
+  "dyad/car_body.dyad": "aa51fee98d2f0304ce94a7fcd86d02957715ed024242fc55da250738f5208e7c",
+  "dyad/drivers.dyad": "cdecb2d224d6231f8cce1633bb90fdf76422362dfd3dfbd830ee47382896c32e",
+  "dyad/electric_car.dyad": "044ba77d7e3e606553c2ce2cc0aa17f0b3512418418bfb118c5782a666c9da87",
+  "dyad/traction_drive.dyad": "81228faa00205e10695e24d623246258452847b0976f3674e9134f43bf3abb7f",
+  "assets/Battery.svg": "8f83b14edec8c122dab4a2200ccfeb654add6841a3799cd4d2aacdc8521df32a",
+  "assets/CarBody.svg": "03c9eb31374fa1324e4974b1b8c6dc148504b28f832983ee037aa743ce9ef40f",
+  "assets/DriveBench.svg": "366aa51f858b32ef5c5de5c898fe414665a677795009d224de2c5c463bf9246f",
+  "assets/ElectricCar.svg": "be875e9fd8d03572fc5b81d2a350f1cce5c9a7791b5a9105dca06c212d17b227",
+  "assets/FullThrottle.svg": "c23082c1ddccc7e1abe801ae217d15d7d3e1513915ff602f58b51c6238a123b7",
+  "assets/HighwayCycle.svg": "7257f20b992e01ed699f361f1e6937f2c9eb36a9b006acc77a0a42bb7c764f94",
+  "assets/HighwayCycleSiC.svg": "7257f20b992e01ed699f361f1e6937f2c9eb36a9b006acc77a0a42bb7c764f94",
+  "assets/HighwayDriver.svg": "a99c95d34980ef88819baccd9ccefc4b0f4a52bf4d768651e87859c50e5fd3d5",
+  "assets/Launch.svg": "9610e573fc70b76b73da71a58980a1ad9813692d3c8e4161881808388a3b5897",
+  "assets/SpeedLimiter.svg": "73017ef21357ce840796db4d82ac1c19fa1083158a7ba628d793c92adaf06ca0",
+  "assets/TractionDrive.svg": "626ffb4528be0e716bfb29ed289b60dbdaafe7e5bd1824d215d1f60b596d36a0",
+  "assets/icon.svg": "be875e9fd8d03572fc5b81d2a350f1cce5c9a7791b5a9105dca06c212d17b227"
+ }
+}

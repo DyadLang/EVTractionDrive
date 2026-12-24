@@ -1,0 +1,73 @@
+"""Collects runs/*.metrics.json in runs/run_record.json and checks the acceptance numbers.
+
+    python3 scripts/run_record.py model_hash [--tests-passed]
+
+The hash identifies the Dyad source that the runs came from. Pass --tests-passed only after every
+test group passed on that source. Without it, an earlier pass counts only if the hash is the same.
+Needs only the Python standard library. Run every group of scripts/save_runs.jl first.
+"""
+import datetime, json, pathlib, platform, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RUNS = ROOT / "runs"
+HASH = sys.argv[1]
+LAUNCHES = ["375V_gear7_94", "375V_gear6_5", "375V_gear9_5", "300V_gear7_94", "280V_gear7_94", "280V_gear9_5"]
+ORDER = [f"launch_{n}" for n in LAUNCHES] + ["torque_limit", "map", "highway", "highway_sic", "sampled", "timing_launch"]
+# Hand estimates made before any run: run, metric, estimate, tolerance
+ESTIMATES = [(f"launch_{n}", metric, value, tolerance)
+             for n, times in {"375V_gear7_94": (3.6, 10.7, 8.3, 153), "375V_gear6_5": (4.3, 11.4, None, 187), "375V_gear9_5": (3.2, 10.4, None, 128),
+                              "300V_gear7_94": (3.8, None, 10.0, None), "280V_gear7_94": (3.9, None, 11.1, None), "280V_gear9_5": (None, None, 11.4, None)}.items()
+             for metric, value, tolerance in zip(("time_0_50", "time_0_100", "time_80_120", "top_speed"), times, (0.05, 0.05, 0.05, 0.01)) if value]
+ESTIMATES += [("torque_limit", "peak_torque_375V", 280, 0.02), ("highway", "distance", 16.5, 0.005)]
+
+runs = [json.loads((RUNS / f"{name}.metrics.json").read_text()) for name in ORDER]
+metrics = {r["id"]: r["metrics"] for r in runs}
+acceptance = []
+
+
+def check(run, metric, op, limit, value=None):
+    value = metrics[run][metric]["value"] if value is None else value
+    met = value >= limit if op == ">=" else value <= limit
+    acceptance.append({"run": run, "metric": metric, "op": op, "limit": round(limit, 6), "value": value, "met": met})
+    print("met    " if met else "NOT MET", run, metric, value, op, round(limit, 6))
+
+
+for run, metric, value, tolerance in ESTIMATES:
+    check(run, metric, ">=", value * (1 - tolerance))
+    check(run, metric, "<=", value * (1 + tolerance))
+slower = metrics["launch_280V_gear7_94"]["time_80_120"]["value"] / metrics["launch_375V_gear7_94"]["time_80_120"]["value"]
+check("launch_280V_gear7_94", "time_80_120_over_375V", ">=", 1.25, round(slower, 4))
+check("torque_limit", "power_at_7000rpm_375V", "<=", 80.0)
+for run in metrics:
+    for metric in metrics[run]:
+        if metric.startswith("max_voltage_command"):
+            check(run, metric, "<=", 1 + 1e-6)
+        if metric == "energy_error":
+            check(run, metric, "<=", 0.5)
+        if metric == "peak_shaft_power":
+            check(run, metric, "<=", 80.0)
+check("highway", "speed_error_rms", "<=", 1.0)
+direct, from_map = metrics["highway"]["battery_energy"]["value"], metrics["map"]["cycle_energy_from_map"]["value"]
+check("map", "difference_from_direct_percent", "<=", 1.0, round(100 * abs(from_map / direct - 1), 4))
+check("map", "best_motor_efficiency", ">=", 97.0)
+check("map", "best_motor_efficiency", "<=", 99.0)
+
+models = []
+for r in runs:
+    component = r.pop("component")
+    r["model"] = component.split(".")[-1]
+    r["model_hash"] = HASH
+    if (RUNS / f"{r['id']}.csv").exists():
+        r["csv"] = f"{r['id']}.csv"
+    if component not in [m["component"] for m in models]:
+        models.append({"id": r["model"], "component": component, "library": ".", "screenshots": []})
+old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
+tests = old.get("tests", {})
+if "--tests-passed" in sys.argv:
+    tests = {"passed": True, "groups": ["Launch", "Cycle", "Limits", "Map"], "log": "runs/tests.log", "model_hash": HASH}
+elif tests.get("model_hash") != HASH:
+    tests = {"passed": False, "note": "the model changed after the last test run"}
+kernel = re.search(r'kernel = "(.*?)"', (ROOT / "Project.toml").read_text()).group(1)
+record = {"dyad_version": kernel, "platform": platform.system(), "date": datetime.date.today().isoformat(),
+          "tests": tests, "acceptance": acceptance, "runs": runs, "models": models}
+(RUNS / "run_record.json").write_text(json.dumps(record, indent=1) + "\n")

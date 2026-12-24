@@ -1,0 +1,15 @@
+"""
+Traction drive of a compact electric car: 280 N·m, 80 kW and 10,390 rpm from 375 V.
+
+This is `PMSMDrive` from ElectricDriveComponents with an interior-magnet motor. The motor
+values are design choices that reach published ratings. They aren't measurements of a real motor.
+The continuous current controller has a bandwidth that suits 5 kHz switching.
+"""
+component TractionDrive
+  extends ElectricDriveComponents.PMSMDrive(i_max = 355, P_max = 80e3, p = 4, Rs = 0.012, Ld = 0.30e-3, Lq = 0.70e-3, psi_m = 0.08, J = 0.05, w_bw = 2 * pi * 300, Ts = 2e-4, iron_loss = ElectricDriveComponents.IronLossModel.SpeedDependent(P_h = 60.0, P_e = 120.0, w_ref = 440.0), inverter_loss = ElectricDriveComponents.InverterLossModel.IGBT())
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://EVTractionDrive/TractionDrive.svg"}
+  }
+}
+end

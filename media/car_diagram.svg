@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+      <defs>
+        <filter id='red-shadow' color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="100" flood-color="#ff0000" flood-opacity="0.5"/></filter>
+        <filter id='green-shadow' color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="100" flood-color="#00ff00" flood-opacity="0.5"/></filter>
+        <filter id='blue-shadow' color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="100" flood-color="#0000ff" flood-opacity="0.5"/></filter>
+        <filter id='drop-shadow' color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="40" flood-opacity="0.5"/></filter>
+      </defs>
+    <g filter="url(#drop-shadow)" transform="translate(-380 80) rotate(0) scale(0.12 0.12)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><g fill="none" stroke="#372CD5" stroke-width="60"><path d="M1000 200H400V380M1000 800H400V620"/><path d="M200 380H600" stroke-width="60"/><path d="M280 460H520" stroke="#050033"/><path d="M200 540H600"/><path d="M280 620H520" stroke="#050033"/></g></svg>
+</g>
+<g transform="translate(500 -300) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+  shape-rendering="geometricPrecision" text-rendering="geometricPrecision" transform-origin="center center">
+  <rect rx="0" ry="0" width="1000" height="1000" fill="blue" stroke="blue" stroke-width="3"
+      vector-effect="non-scaling-stroke"></rect>
+</svg></g>
+<g transform="translate(500 300) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+  shape-rendering="geometricPrecision" text-rendering="geometricPrecision" transform-origin="center center">
+  <rect rx="0" ry="0" width="1000" height="1000" fill="#d2dbed" stroke="blue" stroke-width="3"
+      vector-effect="non-scaling-stroke"></rect>
+</svg></g>
+    <text x="500" y="1100" transform="rotate(0, 0, 600)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">battery</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(-270 270) rotate(0) scale(0.06 0.06)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" id="a" viewBox="0 0 1000 1000">
+  <defs>
+    <style>
+      .b{fill:none;stroke:#000;stroke-linejoin:round;stroke-width:8px}
+    </style>
+  </defs>
+  <path d="M51.03 502.05h910.5" class="b"/>
+  <path fill="none" stroke="#000" stroke-linejoin="round" stroke-width="8" d="M499.22 11.68v492.36"/>
+  <path d="M200.73 650.75h602.38M352.82 800.14h298.19" class="b"/>
+</svg>
+</g>
+<g transform="translate(0 -500) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+  shape-rendering="geometricPrecision" text-rendering="geometricPrecision" transform-origin="center center">
+  <rect rx="0" ry="0" width="1000" height="1000" fill="blue" stroke="blue" stroke-width="3"
+      vector-effect="non-scaling-stroke"></rect>
+</svg></g>
+    <text x="500" y="1005" transform="rotate(0, 0, 505)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">ground</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(-310 -210) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><g fill="none" stroke="#372CD5" stroke-width="60"><path d="M170 720A380 380 0 1 1 830 720"/><path d="M500 560L700 330" /><circle cx="500" cy="560" r="50" fill="#050033" stroke="none"/><path d="M740 180L900 340" stroke="#050033"/></g></svg>
+</g>
+<g transform="translate(-550 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(0,0,127)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+<g transform="translate(-550 300) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(0,0,127)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+<g transform="translate(550 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(255,255,255)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+    <text x="500" y="1100" transform="rotate(0, 0, 600)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">limiter</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(-90 60) rotate(0) scale(0.16 0.16)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><g fill="none" stroke="#372CD5" stroke-width="60"><path d="M0 200H200V330M0 800H200V670"/><rect x="110" y="330" width="290" height="340" rx="30"/><path d="M150 630L360 370" stroke-width="40"/><circle cx="670" cy="500" r="190"/><path d="M600 580V430L670 530L740 430V580" stroke-width="40"/><path d="M860 500H1000M670 690V1000" stroke-width="100"/><path d="M400 500H480"/></g></svg>
+</g>
+<g transform="translate(-500 -300) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+  shape-rendering="geometricPrecision" text-rendering="geometricPrecision" transform-origin="center center">
+  <rect rx="0" ry="0" width="1000" height="1000" fill="blue" stroke="blue" stroke-width="3"
+      vector-effect="non-scaling-stroke"></rect>
+</svg></g>
+<g transform="translate(-500 300) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+  shape-rendering="geometricPrecision" text-rendering="geometricPrecision" transform-origin="center center">
+  <rect rx="0" ry="0" width="1000" height="1000" fill="#d2dbed" stroke="blue" stroke-width="3"
+      vector-effect="non-scaling-stroke"></rect>
+</svg></g>
+<g transform="translate(-550 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(0,0,127)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+<g transform="translate(500 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+<g transform="translate(0 500) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+<g transform="translate(550 -300) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(255,255,255)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+    <text x="500" y="1100" transform="rotate(0, 0, 600)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">drive</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(100 -210) rotate(180) scale(0.08 0.08)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" id="a" viewBox="0 0 1000 1000">
+  <defs>
+    <style>
+      .b{stroke:#000;stroke-linejoin:round;fill:none;stroke-width:8px}
+    </style>
+  </defs>
+  <path fill="none" stroke="#5757db" stroke-miterlimit="10" stroke-width="8" d="M806.75 500h199.5"/>
+  <circle cx="500" cy="500" r="303.56" fill="#fff"/>
+  <circle cx="500" cy="500" r="303.56" class="b"/>
+  <path d="M-3.06 500h199.5M500 196.44v111m0-111v111m-162.75-64.57 55.5 96.13m-166.81 27.19 96.12 55.5m341.38-178.82L607.94 339m166.81 27.19-96.13 55.5M500 500l49.51-176.65" class="b"/>
+  <path stroke-width="0" d="M584.77 345.35 565 268.07l-57.05 55.75zM484.14 486.06h30v30h-30z"/>
+</svg>
+</g>
+<g transform="translate(-500 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+<g transform="translate(500 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(255,255,255)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+    <text x="500" y="1008" transform="rotate(180, 0, 508)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">motor_speed</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(30 270) rotate(0) scale(0.06 0.06)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <path fill="none" stroke="#443d4a" stroke-linejoin="round" stroke-width="8" d="M500 6.21v494.06"/>
+  <path fill="none" stroke="#443d4a" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="8" d="M751.24 702.09 849.66 500H150.8"/>
+  <path fill="none" stroke="#443d4a" stroke-linecap="square" stroke-miterlimit="10" stroke-width="8" d="M149.95 702.09 248.37 501m102.01 201.09L448.8 501m102.01 201.09L649.23 501"/>
+</svg>
+</g>
+<g transform="translate(0 -500) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+    <text x="500" y="906" transform="rotate(0, 0, 406)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">fixed</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(170 60) rotate(0) scale(0.12 0.12)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <rect x="8" y="8" width="984" height="984" rx="40" fill="#ffffff" stroke="#0f766e" stroke-width="12"/>
+  <path d="M0 500H330M650 500H1000M500 800V1000" stroke="#6b7280" stroke-width="60"/>
+  <g fill="#0f766e"><rect x="313" y="348" width="34" height="39" transform="rotate(0.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(36.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(72.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(108.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(144.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(180.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(216.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(252.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(288.0 330 500)"/><rect x="313" y="348" width="34" height="39" transform="rotate(324.0 330 500)"/><circle cx="330" cy="500" r="130"/><rect x="632" y="248" width="56" height="64" transform="rotate(0.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(22.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(45.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(67.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(90.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(112.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(135.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(157.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(180.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(202.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(225.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(247.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(270.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(292.5 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(315.0 660 500)"/><rect x="632" y="248" width="56" height="64" transform="rotate(337.5 660 500)"/><circle cx="660" cy="500" r="215"/></g>
+  <circle cx="330" cy="500" r="50" fill="#fff"/><circle cx="660" cy="500" r="80" fill="#fff"/>
+  <text x="500" y="170" font-family="Arial, Helvetica, sans-serif" font-size="120" text-anchor="middle" fill="#134e4a">η</text>
+</svg>
+</g>
+<g transform="translate(-500 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+<g transform="translate(500 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="462.5" fill="white" stroke="#aaa" stroke-width="75"/>
+</svg></g>
+<g transform="translate(0 500) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+    <text x="500" y="1100" transform="rotate(0, 0, 600)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">gear</text>
+    </svg></g>
+<g filter="url(#drop-shadow)" transform="translate(390 60) rotate(0) scale(0.14 0.14)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+    overflow="visible" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <style>
+    text {
+      transform-origin: center center;
+    }
+    </style><g transform="translate(0 0) scale(1.0) rotate(0)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><g fill="none" stroke="#372CD5" stroke-width="60"><path d="M110 640V500L260 470L370 320H640L760 470L890 510V640H800M620 640H380M200 640H110" stroke-linejoin="round"/><circle cx="290" cy="660" r="80"/><circle cx="710" cy="660" r="80"/></g></svg>
+</g>
+<g transform="translate(-500 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="500" fill="#aaa"/>
+</svg></g>
+<g transform="translate(550 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(255,255,255)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+    <text x="500" y="1100" transform="rotate(0, 0, 600)" fill="black" font-size="200" dominant-baseline="central" text-anchor="middle">car</text>
+    </svg></g>
+    <path d="M 180 544 L 260 544 L 260 512 L 330 512 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,255)" vector-effect="non-scaling-stroke"/>
+    <path d="M 180 616 L 230 616 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,255)" vector-effect="non-scaling-stroke"/>
+    <path d="M 230 616 L 280 616 L 280 608 L 330 608 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,255)" vector-effect="non-scaling-stroke"/>
+    <path d="M 230 616 L 230 740 L 230 740 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,255)" vector-effect="non-scaling-stroke"/>
+    <path d="M -50 500 L 60 500 L 60 290 L 135 290 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,127)" vector-effect="non-scaling-stroke"/>
+    <path d="M 245 290 L 300 290 L 300 560 L 322 560 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,127)" vector-effect="non-scaling-stroke"/>
+    <path d="M 490 560 L 570 560 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 570 560 L 610 560 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 570 560 L 570 400 L 670 400 L 670 290 L 640 290 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 560 290 L 520 290 L 520 400 L 110 400 L 110 320 L 135 320 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,127)" vector-effect="non-scaling-stroke"/>
+    <path d="M 410 640 L 410 700 L 530 700 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 530 700 L 670 700 L 670 620 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 530 700 L 530 740 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 730 560 L 820 560 " stroke-stroke="4" fill="transparent" stroke="#aaa" vector-effect="non-scaling-stroke"/>
+    <path d="M 967 560 L 980 560 L 980 500 L 1050 500 " stroke-stroke="4" fill="transparent" stroke="rgb(0,0,127)" vector-effect="non-scaling-stroke"/>
+<g  transform="translate(-550 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(0,0,127)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+<g  transform="translate(550 0) rotate(0) scale(0.1 0.1)" transform-origin="center center"><svg baseProfile="full" height="210" version="1.1" viewBox="0 0 210 210" width="210" xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink"><defs /><polygon fill="rgb(255,255,255)" fill-opacity="1" points="5.0,5.0 205.0,105.0 5.0,205.0" stroke="rgb(0,0,127)" stroke-width="2mm" /><defs /></svg></g>
+    <circle cx="230" cy="616" r="5" fill="rgb(0,0,255)" />
+    <circle cx="570" cy="560" r="5" fill="#aaa" />
+    <circle cx="530" cy="700" r="5" fill="#aaa" />
+      </svg>
