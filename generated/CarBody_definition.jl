@@ -5,12 +5,12 @@
 
 
 @doc Markdown.doc"""
-   CarBody(; name, m, CdA, Crr, radius, J_wheels, rho, g, __overrides)
+   CarBody(; name, m, CdA, Crr, radius, J_wheels, driven_share, rho, g, __overrides)
 
 Car on a level road: wheels, mass, air drag and rolling resistance.
 
-The wheels roll without slip. `traction_use` compares the drive force with the grip of all four
-tyres, so check that it stays below the friction coefficient of the driven axle's share.
+The wheels roll without slip. `friction_needed` is the friction coefficient that the driven tyres
+need for the present drive force. A dry road gives about 0.9, so a higher value means wheelspin.
 
 ## Parameters:
 
@@ -21,6 +21,7 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
 | `Crr`         | Rolling resistance coefficient                         | --  |   0.009 |
 | `radius`         | Rolling radius of the wheels                         | m  |   0.31 |
 | `J_wheels`         | Inertia of the four wheels                         | kg.m2  |   4 |
+| `driven_share`         | Share of the weight on the driven front axle while the car accelerates                         | --  |   0.5 |
 | `rho`         | Air density                         | kg/m3  |   1.2 |
 | `g`         | Gravity                         | m/s2  |   9.81 |
 
@@ -33,12 +34,12 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
 
 | Name         | Description                         | Units  | 
 | ------------ | ----------------------------------- | ------ |
-| `traction_use`         | Drive force over the weight of the car                         | --  |
+| `friction_needed`         | Friction coefficient that the driven tyres need                         | --  |
 | `P_drag`         | Power lost to air drag                         | W  |
 | `P_rolling`         | Power lost to rolling resistance                         | W  |
 | `E_kinetic`         | Kinetic energy of the body and wheels                         | J  |
 """
-@component function CarBody(; name = nothing, var"m"=Float64(1650), var"CdA"=0.66, var"Crr"=0.009, var"radius"=0.31, var"J_wheels"=Float64(4), var"rho"=1.2, var"g"=9.81, __overrides = Dict{String, Any}())
+@component function CarBody(; name = nothing, var"m"=Float64(1650), var"CdA"=0.66, var"Crr"=0.009, var"radius"=0.31, var"J_wheels"=Float64(4), var"driven_share"=0.5, var"rho"=1.2, var"g"=9.81, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -62,6 +63,7 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
   haskey(__overrides, "Crr") && (Crr = pop!(__overrides, "Crr"))
   haskey(__overrides, "radius") && (radius = pop!(__overrides, "radius"))
   haskey(__overrides, "J_wheels") && (J_wheels = pop!(__overrides, "J_wheels"))
+  haskey(__overrides, "driven_share") && (driven_share = pop!(__overrides, "driven_share"))
   haskey(__overrides, "rho") && (rho = pop!(__overrides, "rho"))
   haskey(__overrides, "g") && (g = pop!(__overrides, "g"))
 
@@ -94,6 +96,9 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
   __local__J_wheels = J_wheels
   append!(__params, @parameters (J_wheels::Real), [description = "Inertia of the four wheels"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, J_wheels, __local__J_wheels)
+  __local__driven_share = driven_share
+  append!(__params, @parameters (driven_share::Real), [description = "Share of the weight on the driven front axle while the car accelerates"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, driven_share, __local__driven_share)
   __local__rho = rho
   append!(__params, @parameters (rho::Real), [description = "Air density", bounds = (0, Inf)])
   __dyad_seed_parameter!(__initial_conditions, __bindings, rho, __local__rho)
@@ -108,15 +113,15 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
   append!(__vars, @variables (v(t)::Real), [output = true])
 
   ### Variables (declarations)
-  append!(__vars, @variables (traction_use(t)::Real), [description = "Drive force over the weight of the car"])
+  append!(__vars, @variables (friction_needed(t)::Real), [description = "Friction coefficient that the driven tyres need"])
   append!(__vars, @variables (P_drag(t)::Real), [description = "Power lost to air drag"])
   append!(__vars, @variables (P_rolling(t)::Real), [description = "Power lost to rolling resistance"])
   append!(__vars, @variables (E_kinetic(t)::Real), [description = "Kinetic energy of the body and wheels"])
 
   ### Variables (assignments)
-  __ovr_traction_use = pop!(__overrides, "traction_use", nothing); isnothing(__ovr_traction_use) || push!(__eqs, traction_use ~ __ovr_traction_use)
-  __ovr_traction_use__initial = pop!(__overrides, "traction_use.initial", nothing); isnothing(__ovr_traction_use__initial) || (__initial_conditions[traction_use] = __ovr_traction_use__initial)
-  __ovr_traction_use__guess = pop!(__overrides, "traction_use.guess", nothing)
+  __ovr_friction_needed = pop!(__overrides, "friction_needed", nothing); isnothing(__ovr_friction_needed) || push!(__eqs, friction_needed ~ __ovr_friction_needed)
+  __ovr_friction_needed__initial = pop!(__overrides, "friction_needed.initial", nothing); isnothing(__ovr_friction_needed__initial) || (__initial_conditions[friction_needed] = __ovr_friction_needed__initial)
+  __ovr_friction_needed__guess = pop!(__overrides, "friction_needed.guess", nothing)
   __ovr_P_drag = pop!(__overrides, "P_drag", nothing); isnothing(__ovr_P_drag) || push!(__eqs, P_drag ~ __ovr_P_drag)
   __ovr_P_drag__initial = pop!(__overrides, "P_drag.initial", nothing); isnothing(__ovr_P_drag__initial) || (__initial_conditions[P_drag] = __ovr_P_drag__initial)
   __ovr_P_drag__guess = pop!(__overrides, "P_drag.guess", nothing)
@@ -171,7 +176,7 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
 
   ### Guesses
-  isnothing(__ovr_traction_use__guess) || (__guesses[traction_use] = __ovr_traction_use__guess)
+  isnothing(__ovr_friction_needed__guess) || (__guesses[friction_needed] = __ovr_friction_needed__guess)
   isnothing(__ovr_P_drag__guess) || (__guesses[P_drag] = __ovr_P_drag__guess)
   isnothing(__ovr_P_rolling__guess) || (__guesses[P_rolling] = __ovr_P_rolling__guess)
   isnothing(__ovr_E_kinetic__guess) || (__guesses[E_kinetic] = __ovr_E_kinetic__guess)
@@ -182,7 +187,7 @@ tyres, so check that it stays below the friction coefficient of the driven axle'
   __assertions = []
 
   ### Equations
-  push!(__eqs, traction_use ~ body.flange_a.f / (m * g))
+  push!(__eqs, friction_needed ~ body.flange_a.f / (driven_share * m * g))
   push!(__eqs, P_drag ~ drag.f * body.v)
   push!(__eqs, P_rolling ~ rolling.f * body.v)
   push!(__eqs, E_kinetic ~ 0.5 * m * body.v ^ 2 + 0.5 * J_wheels * wheels.w ^ 2)

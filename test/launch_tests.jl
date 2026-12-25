@@ -16,12 +16,12 @@ function launch(; kw...)
         @test maximum(s[motor.tau_em]) ≈ 280 rtol = 0.02
         @test maximum(s[motor.i_s]) <= 355 * 1.001
         @test maximum(s[(motor.tau_em - motor.tau_fe) * motor.w]) <= 80e3 * 1.001
-        @test maximum(s[car.voltage_use]) <= 1
-        @test maximum(s[car.car.traction_use]) < 0.54
+        # The references plan with 98 % of the voltage. A drive that runs out of voltage uses 100 %
+        @test maximum(s[car.voltage_use]) <= 0.985
         # Each loss has the right sign and the energies add up
         parts = s(60.0, idxs = [car.E_inverter, car.E_copper, car.E_iron, car.E_gear, car.E_drag, car.E_rolling, car.E_stored])
         @test all(>(0), parts)
-        @test s(60.0, idxs = car.battery.E) ≈ sum(parts) rtol = 5e-3
+        @test s(60.0, idxs = car.battery.E) ≈ sum(parts) rtol = 1e-6
     end
     return (to_50 = time_to(t, v, 50), to_100 = time_to(t, v, 100), overtake = time_to(t, v, 120) - time_to(t, v, 80), top = maximum(v), s, car)
 end
@@ -38,6 +38,8 @@ end
 @testset "Battery voltage" begin
     normal = launch()
     @test normal.overtake ≈ 8.3 rtol = 0.05
+    # No gear from 6.5 to 9.5 comes near the overtaking time at 375 V
+    @test launch(V_battery = 280.0, gear_ratio = 6.5).overtake > 1.25 * normal.overtake
     for (V_battery, gear_ratio, to_50, overtake) in ((300.0, 7.94, 3.8, 10.0), (280.0, 7.94, 3.9, 11.1), (280.0, 9.5, nothing, 11.4))
         r = launch(; V_battery, gear_ratio)
         isnothing(to_50) || @test r.to_50 ≈ to_50 rtol = 0.05
@@ -51,6 +53,32 @@ end
     end
 end
 
+@testset "Friction that the driven tyres need" begin
+    # Motor torque over the gear, less what speeds up the wheels, on half of the weight
+    for gear_ratio in (7.94, 9.5)
+        r = EV.LaunchTransient(; gear_ratio)
+        force = r.sol(1.0, idxs = symbolic_container(r).car.car.body.flange_a.f)
+        wheel = 281.7 * gear_ratio * 0.97 / 0.31
+        @test 0.93wheel < force < wheel
+        @test maximum(r.sol[symbolic_container(r).car.car.friction_needed]) ≈ force / (0.5 * 1650 * 9.81) rtol = 0.02
+    end
+end
+
+@testset "The low-battery effect depends on the motor and the inverter" begin
+    function overtake(; kw...)
+        r = EV.MotorChoiceTransient(; kw...)
+        t = 0:0.01:60
+        v = r.sol(t, idxs = symbolic_container(r).car.v_kmh).u
+        return time_to(t, v, 120) - time_to(t, v, 80)
+    end
+    extra(; kw...) = overtake(; V_battery = 280.0, kw...) / overtake(; V_battery = 375.0, kw...) - 1
+    @test extra() ≈ 0.37 atol = 0.01
+    # A motor keeps its power at high speed best when psi_m / Ld is close to the current limit. It is
+    # 63 % of the limit for 0.07 Wb, 75 % for 0.08 Wb and 88 % for 0.09 Wb.
+    @test extra(psi_m = 0.07, i_max = 369.7) > extra() > extra(psi_m = 0.09, i_max = 340.7)
+    @test extra(m_max = 1.0) < 0.30
+end
+
 @testset "Air drag and rolling resistance slow the car" begin
     r = EV.LaunchTransient()
     s, body = r.sol, symbolic_container(r).car.car
@@ -62,8 +90,8 @@ end
 @testset "Current controller sampled at 5 kHz" begin
     r, c = EV.SampledLaunchTransient(), EV.LaunchTransient()
     a, b = symbolic_container(r).car, symbolic_container(c).car
-    t = 0:0.01:3
+    t = 0:0.01:12
     @test maximum(abs.(r.sol(t, idxs = a.v_kmh).u .- c.sol(t, idxs = b.v_kmh).u)) < 0.05
     @test maximum(r.sol[a.drive.machine.motor.i_s]) <= 355 * 1.005
-    @test maximum(r.sol[a.voltage_use]) <= 1
+    @test maximum(r.sol[a.voltage_use]) <= 0.985
 end

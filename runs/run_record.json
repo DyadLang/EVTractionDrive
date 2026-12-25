@@ -1,7 +1,9 @@
 {
  "dyad_version": "3.6.0",
+ "library_commit": "0609af5110d8e29ba25d576966bd56689c07fd9b",
+ "library_clean": true,
  "platform": "Linux",
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "tests": {
   "passed": true,
   "groups": [
@@ -11,7 +13,7 @@
    "Map"
   ],
   "log": "runs/tests.log",
-  "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd"
+  "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9"
  },
  "acceptance": [
   {
@@ -306,16 +308,16 @@
    "run": "launch_375V_gear7_94",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 6.110459e-08,
+   "limit": 0.0001,
+   "value": 2.390203e-08,
    "met": true
   },
   {
    "run": "launch_375V_gear7_94",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
-   "value": 0.9804035,
+   "limit": 0.985,
+   "value": 0.9806047,
    "met": true
   },
   {
@@ -330,15 +332,15 @@
    "run": "launch_375V_gear6_5",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 2.852808e-09,
+   "limit": 0.0001,
+   "value": 2.070262e-08,
    "met": true
   },
   {
    "run": "launch_375V_gear6_5",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
+   "limit": 0.985,
    "value": 0.9802712,
    "met": true
   },
@@ -354,15 +356,15 @@
    "run": "launch_375V_gear9_5",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 7.308501e-08,
+   "limit": 0.0001,
+   "value": 7.275857e-08,
    "met": true
   },
   {
    "run": "launch_375V_gear9_5",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
+   "limit": 0.985,
    "value": 0.9805749,
    "met": true
   },
@@ -378,16 +380,16 @@
    "run": "launch_300V_gear7_94",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 7.648226e-08,
+   "limit": 0.0001,
+   "value": 4.008335e-08,
    "met": true
   },
   {
    "run": "launch_300V_gear7_94",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
-   "value": 0.9809383,
+   "limit": 0.985,
+   "value": 0.9811967,
    "met": true
   },
   {
@@ -395,22 +397,22 @@
    "metric": "peak_shaft_power",
    "op": "<=",
    "limit": 80.0,
-   "value": 70.00813,
+   "value": 70.00812,
    "met": true
   },
   {
    "run": "launch_280V_gear7_94",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 1.644744e-07,
+   "limit": 0.0001,
+   "value": 1.717375e-07,
    "met": true
   },
   {
    "run": "launch_280V_gear7_94",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
+   "limit": 0.985,
    "value": 0.9806265,
    "met": true
   },
@@ -423,18 +425,42 @@
    "met": true
   },
   {
+   "run": "launch_280V_gear6_5",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.0001,
+   "value": 2.433864e-07,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear6_5",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 0.985,
+   "value": 0.9804232,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear6_5",
+   "metric": "peak_shaft_power",
+   "op": "<=",
+   "limit": 80.0,
+   "value": 65.24089,
+   "met": true
+  },
+  {
    "run": "launch_280V_gear9_5",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 1.501304e-07,
+   "limit": 0.0001,
+   "value": 1.699123e-07,
    "met": true
   },
   {
    "run": "launch_280V_gear9_5",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
+   "limit": 0.985,
    "value": 0.9808981,
    "met": true
   },
@@ -450,39 +476,39 @@
    "run": "torque_limit",
    "metric": "max_voltage_command_280V",
    "op": "<=",
-   "limit": 1.000001,
-   "value": 1.0,
+   "limit": 0.985,
+   "value": 0.9807374,
    "met": true
   },
   {
    "run": "torque_limit",
    "metric": "max_voltage_command_300V",
    "op": "<=",
-   "limit": 1.000001,
-   "value": 1.0,
+   "limit": 0.985,
+   "value": 0.9806837,
    "met": true
   },
   {
    "run": "torque_limit",
    "metric": "max_voltage_command_375V",
    "op": "<=",
-   "limit": 1.000001,
-   "value": 1.0,
+   "limit": 0.985,
+   "value": 0.9804548,
    "met": true
   },
   {
    "run": "highway",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 2.291815e-09,
+   "limit": 0.0001,
+   "value": 5.078731e-09,
    "met": true
   },
   {
    "run": "highway",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
+   "limit": 0.985,
    "value": 0.9800552,
    "met": true
   },
@@ -490,24 +516,32 @@
    "run": "highway_sic",
    "metric": "energy_error",
    "op": "<=",
-   "limit": 0.5,
-   "value": 1.224742e-07,
+   "limit": 0.0001,
+   "value": 9.517053e-08,
    "met": true
   },
   {
    "run": "highway_sic",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
-   "value": 0.9805188,
+   "limit": 0.985,
+   "value": 0.9800552,
    "met": true
   },
   {
    "run": "sampled",
    "metric": "max_voltage_command",
    "op": "<=",
-   "limit": 1.000001,
+   "limit": 0.985,
    "value": 0.9811036,
+   "met": true
+  },
+  {
+   "run": "sampled_280V",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 0.985,
+   "value": 0.9814618,
    "met": true
   },
   {
@@ -553,11 +587,15 @@
    "metrics": {
     "energy_error": {
      "unit": "%",
-     "value": 6.110459e-08
+     "value": 2.390203e-08
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.8283155
     },
     "max_voltage_command": {
      "unit": "of the limit",
-     "value": 0.9804035
+     "value": 0.9806047
     },
     "peak_current": {
      "unit": "A",
@@ -569,7 +607,7 @@
     },
     "peak_torque": {
      "unit": "N.m",
-     "value": 281.7162
+     "value": 281.7163
     },
     "time_0_100": {
      "unit": "s",
@@ -587,13 +625,13 @@
      "unit": "km/h",
      "value": 152.8454
     },
-    "traction_use": {
-     "unit": "of the weight",
-     "value": 0.4141577
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 34.49332
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_375V_gear7_94.csv"
   },
   {
@@ -605,7 +643,11 @@
    "metrics": {
     "energy_error": {
      "unit": "%",
-     "value": 2.852808e-09
+     "value": 2.070262e-08
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.6822778
     },
     "max_voltage_command": {
      "unit": "of the limit",
@@ -639,13 +681,13 @@
      "unit": "km/h",
      "value": 186.6352
     },
-    "traction_use": {
-     "unit": "of the weight",
-     "value": 0.3411389
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 42.02723
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_375V_gear6_5.csv"
   },
   {
@@ -657,7 +699,11 @@
    "metrics": {
     "energy_error": {
      "unit": "%",
-     "value": 7.308501e-08
+     "value": 7.275857e-08
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.9832137
     },
     "max_voltage_command": {
      "unit": "of the limit",
@@ -691,13 +737,13 @@
      "unit": "km/h",
      "value": 127.7718
     },
-    "traction_use": {
-     "unit": "of the weight",
-     "value": 0.4916068
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 28.86293
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_375V_gear9_5.csv"
   },
   {
@@ -709,11 +755,15 @@
    "metrics": {
     "energy_error": {
      "unit": "%",
-     "value": 7.648226e-08
+     "value": 4.008335e-08
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.8283155
     },
     "max_voltage_command": {
      "unit": "of the limit",
-     "value": 0.9809383
+     "value": 0.9811967
     },
     "peak_current": {
      "unit": "A",
@@ -721,7 +771,7 @@
     },
     "peak_shaft_power": {
      "unit": "kW",
-     "value": 70.00813
+     "value": 70.00812
     },
     "peak_torque": {
      "unit": "N.m",
@@ -743,13 +793,13 @@
      "unit": "km/h",
      "value": 152.8454
     },
-    "traction_use": {
-     "unit": "of the weight",
-     "value": 0.4141577
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 27.51575
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_300V_gear7_94.csv"
   },
   {
@@ -761,7 +811,11 @@
    "metrics": {
     "energy_error": {
      "unit": "%",
-     "value": 1.644744e-07
+     "value": 1.717375e-07
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.8283155
     },
     "max_voltage_command": {
      "unit": "of the limit",
@@ -795,14 +849,70 @@
      "unit": "km/h",
      "value": 152.8454
     },
-    "traction_use": {
-     "unit": "of the weight",
-     "value": 0.4141577
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 25.51967
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_280V_gear7_94.csv"
+  },
+  {
+   "id": "launch_280V_gear6_5",
+   "inputs": {
+    "V_battery": 280.0,
+    "gear_ratio": 6.5
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 2.433864e-07
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.6822778
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9804232
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0
+    },
+    "peak_shaft_power": {
+     "unit": "kW",
+     "value": 65.24089
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_100": {
+     "unit": "s",
+     "value": 13.52555
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 4.509866
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 11.04584
+    },
+    "top_speed": {
+     "unit": "km/h",
+     "value": 168.4513
+    },
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 31.20437
+    }
+   },
+   "model": "Launch",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
+   "csv": "launch_280V_gear6_5.csv"
   },
   {
    "id": "launch_280V_gear9_5",
@@ -813,7 +923,11 @@
    "metrics": {
     "energy_error": {
      "unit": "%",
-     "value": 1.501304e-07
+     "value": 1.699123e-07
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.9832137
     },
     "max_voltage_command": {
      "unit": "of the limit",
@@ -847,13 +961,13 @@
      "unit": "km/h",
      "value": 127.7718
     },
-    "traction_use": {
-     "unit": "of the weight",
-     "value": 0.4916068
+    "voltage_limit_from": {
+     "unit": "km/h",
+     "value": 21.38491
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_280V_gear9_5.csv"
   },
   {
@@ -864,15 +978,15 @@
    "metrics": {
     "max_voltage_command_280V": {
      "unit": "of the limit",
-     "value": 1.0
+     "value": 0.9807374
     },
     "max_voltage_command_300V": {
      "unit": "of the limit",
-     "value": 1.0
+     "value": 0.9806837
     },
     "max_voltage_command_375V": {
      "unit": "of the limit",
-     "value": 1.0
+     "value": 0.9804548
     },
     "peak_torque_280V": {
      "unit": "N.m",
@@ -900,7 +1014,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "torque_limit.csv"
   },
   {
@@ -931,11 +1045,11 @@
     },
     "map_wall_time": {
      "unit": "s",
-     "value": 235.7883
+     "value": 247.7388
     }
    },
    "model": "DriveBench",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "map.csv"
   },
   {
@@ -967,7 +1081,7 @@
     },
     "energy_error": {
      "unit": "%",
-     "value": 2.291815e-09
+     "value": 5.078731e-09
     },
     "energy_gear": {
      "unit": "Wh",
@@ -995,7 +1109,7 @@
     }
    },
    "model": "HighwayCycle",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "highway.csv"
   },
   {
@@ -1027,7 +1141,7 @@
     },
     "energy_error": {
      "unit": "%",
-     "value": 1.224742e-07
+     "value": 9.517053e-08
     },
     "energy_gear": {
      "unit": "Wh",
@@ -1047,7 +1161,7 @@
     },
     "max_voltage_command": {
      "unit": "of the limit",
-     "value": 0.9805188
+     "value": 0.9800552
     },
     "speed_error_rms": {
      "unit": "km/h",
@@ -1055,7 +1169,7 @@
     }
    },
    "model": "HighwayCycleSiC",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "highway_sic.csv"
   },
   {
@@ -1068,11 +1182,11 @@
    "metrics": {
     "largest_speed_difference": {
      "unit": "km/h",
-     "value": 0.003729429
+     "value": 0.003884707
     },
     "largest_torque_difference": {
      "unit": "N.m",
-     "value": 9.502146
+     "value": 8.010487
     },
     "max_voltage_command": {
      "unit": "of the limit",
@@ -1084,8 +1198,76 @@
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "sampled.csv"
+  },
+  {
+   "id": "sampled_280V",
+   "inputs": {
+    "V_battery": 280.0,
+    "digital": true,
+    "gear_ratio": 7.94
+   },
+   "metrics": {
+    "largest_speed_difference": {
+     "unit": "km/h",
+     "value": 0.003884707
+    },
+    "largest_torque_difference": {
+     "unit": "N.m",
+     "value": 8.010486
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9814618
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0739
+    }
+   },
+   "model": "Launch",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
+   "csv": "sampled_280V.csv"
+  },
+  {
+   "id": "motors",
+   "inputs": {
+    "V_battery": "375 and 280"
+   },
+   "metrics": {
+    "extra_time_chosen": {
+     "unit": "%",
+     "value": 37.22309
+    },
+    "extra_time_full_linear_range": {
+     "unit": "%",
+     "value": 27.32333
+    },
+    "extra_time_ideal_six_step": {
+     "unit": "%",
+     "value": 10.68162
+    },
+    "extra_time_less_flux": {
+     "unit": "%",
+     "value": 55.01966
+    },
+    "extra_time_lower_Ld": {
+     "unit": "%",
+     "value": 14.48571
+    },
+    "extra_time_lower_Lq": {
+     "unit": "%",
+     "value": 41.98789
+    },
+    "extra_time_more_flux": {
+     "unit": "%",
+     "value": 20.76499
+    }
+   },
+   "model": "LaunchMotorChoice",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
+   "csv": "motors.csv"
   },
   {
    "id": "timing_launch",
@@ -1095,15 +1277,15 @@
    "metrics": {
     "first_run": {
      "unit": "s",
-     "value": 10.38726
+     "value": 11.74469
     },
     "later_run": {
      "unit": "s",
-     "value": 0.4587683
+     "value": 0.3691316
     }
    },
    "model": "Launch",
-   "model_hash": "94190c81e85798571fbccc5db7f147f95e7b0c62f64803acae72c4ad5642dbdd"
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9"
   }
  ],
  "models": [
@@ -1128,6 +1310,12 @@
   {
    "id": "HighwayCycleSiC",
    "component": "EVTractionDrive.HighwayCycleSiC",
+   "library": ".",
+   "screenshots": []
+  },
+  {
+   "id": "LaunchMotorChoice",
+   "component": "EVTractionDrive.LaunchMotorChoice",
    "library": ".",
    "screenshots": []
   }

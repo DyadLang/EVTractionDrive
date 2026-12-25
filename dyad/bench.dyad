@@ -17,14 +17,14 @@ component DriveBench
   structural parameter inverter_loss::ElectricDriveComponents.InverterLossModel = ElectricDriveComponents.InverterLossModel.IGBT()
   "Battery voltage"
   parameter V_battery::Voltage = 375
-  "Torque request at the start"
+  "Torque request at the start. Requests are above the 280 N·m rating, so the drive sets the limit"
   parameter tau_start::Torque = 300
   "Torque request at the end"
   parameter tau_end::Torque = 300
   "Speed at the start"
   parameter w_start::AngularVelocity = 10
   "Speed at the end"
-  parameter w_end::AngularVelocity = 1088
+  parameter w_end::AngularVelocity = 10390 * 2 * pi / 60
   "Time before the ramps"
   parameter t_settle::Time = 0.1
   "Duration of the ramps"

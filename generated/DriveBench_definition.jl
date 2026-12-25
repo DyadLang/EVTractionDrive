@@ -19,10 +19,10 @@ efficiency map.
 | ------------ | ----------------------------------- | ------ | --------------- |
 | `inverter_loss`         | Inverter loss model                         | --  |   ElectricDri...odel.IGBT() |
 | `V_battery`         | Battery voltage                         | V  |   375 |
-| `tau_start`         | Torque request at the start                         | N.m  |   300 |
+| `tau_start`         | Torque request at the start. Requests are above the 280 N·m rating, so the drive sets the limit                         | N.m  |   300 |
 | `tau_end`         | Torque request at the end                         | N.m  |   300 |
 | `w_start`         | Speed at the start                         | rad/s  |   10 |
-| `w_end`         | Speed at the end                         | rad/s  |   1088 |
+| `w_end`         | Speed at the end                         | rad/s  |   10390 * 2 * pi / 60 |
 | `t_settle`         | Time before the ramps                         | s  |   0.1 |
 | `t_ramp`         | Duration of the ramps                         | s  |   10 |
 
@@ -36,7 +36,7 @@ efficiency map.
 | `P_motor_loss`         | Loss of the motor                         | W  |
 | `P_inverter_loss`         | Loss of the inverter                         | W  |
 """
-@component function DriveBench(; name = nothing, var"inverter_loss"=ElectricDriveComponents.InverterLossModel.IGBT(), var"V_battery"=Float64(375), var"tau_start"=Float64(300), var"tau_end"=Float64(300), var"w_start"=Float64(10), var"w_end"=Float64(1088), var"t_settle"=0.1, var"t_ramp"=Float64(10), var"inverter_loss__V_on"=nothing, var"inverter_loss__R_on"=nothing, var"inverter_loss__E_sw"=nothing, var"inverter_loss__V_ref"=nothing, var"inverter_loss__f_sw"=nothing, __overrides = Dict{String, Any}())
+@component function DriveBench(; name = nothing, var"inverter_loss"=ElectricDriveComponents.InverterLossModel.IGBT(), var"V_battery"=Float64(375), var"tau_start"=Float64(300), var"tau_end"=Float64(300), var"w_start"=Float64(10), var"w_end"=10390 * 2 * pi / 60, var"t_settle"=0.1, var"t_ramp"=Float64(10), var"inverter_loss__V_on"=nothing, var"inverter_loss__R_on"=nothing, var"inverter_loss__E_sw"=nothing, var"inverter_loss__V_ref"=nothing, var"inverter_loss__f_sw"=nothing, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -91,7 +91,7 @@ efficiency map.
   append!(__params, @parameters (V_battery::Real), [description = "Battery voltage"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, V_battery, __local__V_battery)
   __local__tau_start = tau_start
-  append!(__params, @parameters (tau_start::Real), [description = "Torque request at the start"])
+  append!(__params, @parameters (tau_start::Real), [description = "Torque request at the start. Requests are above the 280 N·m rating, so the drive sets the limit"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, tau_start, __local__tau_start)
   __local__tau_end = tau_end
   append!(__params, @parameters (tau_end::Real), [description = "Torque request at the end"])

@@ -13,6 +13,27 @@ analysis LowBatteryLaunchTransient
   extends LaunchTransient(V_battery = 280)
 end
 
+"""
+A launch with other motor data. When you change the flux or an inductance, change `i_max` too, so
+that the peak torque stays at 280 N·m. Otherwise the motors aren't comparable.
+"""
+analysis MotorChoiceTransient
+  extends TransientAnalysis(stop = 60, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Largest peak phase current"
+  parameter i_max::Current = 355
+  "Direct-axis inductance"
+  parameter Ld::Inductance = 0.30e-3
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance = 0.70e-3
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux = 0.08
+  "Usable part of the linear modulation range"
+  parameter m_max::Real = 0.95
+  model = LaunchMotorChoice(V_battery = V_battery, i_max = i_max, Ld = Ld, Lq = Lq, psi_m = psi_m, m_max = m_max)
+end
+
 "Largest torque from standstill to the speed limit, on the bench."
 analysis TorqueLimitTransient
   extends TransientAnalysis(stop = 10.1, abstol = 1e-6, reltol = 1e-6, saveat = 0.02)
@@ -21,7 +42,10 @@ analysis TorqueLimitTransient
   model = DriveBench(V_battery = V_battery)
 end
 
-"Losses from full braking to full drive torque at one speed. One column of the efficiency map."
+"""
+Losses from full braking to full drive torque at one speed. One column of the efficiency map.
+The request goes to 290 N·m in both directions, just above the rating.
+"""
 analysis TorqueSweepTransient
   extends TransientAnalysis(stop = 4.1, abstol = 1e-6, reltol = 1e-6, saveat = 0.02)
   "Motor speed"
@@ -43,8 +67,10 @@ analysis HighwaySiCTransient
   model = HighwayCycleSiC()
 end
 
-"The first 3 s of the launch with the current controller sampled at 5 kHz."
+"The first 12 s of the launch with the current controller sampled at 5 kHz."
 analysis SampledLaunchTransient
-  extends TransientAnalysis(stop = 3, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
-  model = Launch(digital = true)
+  extends TransientAnalysis(stop = 12, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  model = Launch(digital = true, V_battery = V_battery)
 end

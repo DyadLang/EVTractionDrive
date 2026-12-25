@@ -5,7 +5,7 @@
 
 
 @doc Markdown.doc"""
-   ElectricCar(; name, inverter_loss, digital, V_battery, gear_ratio, inverter_loss__V_on, inverter_loss__R_on, inverter_loss__E_sw, inverter_loss__V_ref, inverter_loss__f_sw, __overrides)
+   ElectricCar(; name, inverter_loss, digital, V_battery, gear_ratio, gear_efficiency, inverter_loss__V_on, inverter_loss__R_on, inverter_loss__E_sw, inverter_loss__V_ref, inverter_loss__f_sw, __overrides)
 
 Electric car from battery to road: battery, traction drive, 7.94:1 gear and car body.
 
@@ -21,6 +21,7 @@ balance: `battery.E` equals the inverter, copper, iron, gear, drag and rolling e
 | `digital`         | Samples the current controller at 5 kHz if true                         | --  |   false |
 | `V_battery`         | Battery voltage                         | V  |   375 |
 | `gear_ratio`         | Motor speed over wheel speed                         | --  |   7.94 |
+| `gear_efficiency`         | Gear efficiency, the same in both directions                         | --  |   0.97 |
 
 ## Connectors
 
@@ -41,7 +42,7 @@ balance: `battery.E` equals the inverter, copper, iron, gear, drag and rolling e
 | `E_rolling`         | Energy used against rolling resistance                         | J  |
 | `E_stored`         | Energy stored in moving parts and windings                         | J  |
 """
-@component function ElectricCar(; name = nothing, var"inverter_loss"=ElectricDriveComponents.InverterLossModel.IGBT(), var"digital"=false, var"V_battery"=Float64(375), var"gear_ratio"=7.94, var"inverter_loss__V_on"=nothing, var"inverter_loss__R_on"=nothing, var"inverter_loss__E_sw"=nothing, var"inverter_loss__V_ref"=nothing, var"inverter_loss__f_sw"=nothing, __overrides = Dict{String, Any}())
+@component function ElectricCar(; name = nothing, var"inverter_loss"=ElectricDriveComponents.InverterLossModel.IGBT(), var"digital"=false, var"V_battery"=Float64(375), var"gear_ratio"=7.94, var"gear_efficiency"=0.97, var"inverter_loss__V_on"=nothing, var"inverter_loss__R_on"=nothing, var"inverter_loss__E_sw"=nothing, var"inverter_loss__V_ref"=nothing, var"inverter_loss__f_sw"=nothing, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -64,6 +65,7 @@ balance: `battery.E` equals the inverter, copper, iron, gear, drag and rolling e
   haskey(__overrides, "digital") && (digital = pop!(__overrides, "digital"))
   haskey(__overrides, "V_battery") && (V_battery = pop!(__overrides, "V_battery"))
   haskey(__overrides, "gear_ratio") && (gear_ratio = pop!(__overrides, "gear_ratio"))
+  haskey(__overrides, "gear_efficiency") && (gear_efficiency = pop!(__overrides, "gear_efficiency"))
   haskey(__overrides, "inverter_loss.V_on") && (inverter_loss__V_on = pop!(__overrides, "inverter_loss.V_on"))
   haskey(__overrides, "inverter_loss.R_on") && (inverter_loss__R_on = pop!(__overrides, "inverter_loss.R_on"))
   haskey(__overrides, "inverter_loss.E_sw") && (inverter_loss__E_sw = pop!(__overrides, "inverter_loss.E_sw"))
@@ -94,6 +96,9 @@ balance: `battery.E` equals the inverter, copper, iron, gear, drag and rolling e
   __local__gear_ratio = gear_ratio
   append!(__params, @parameters (gear_ratio::Real), [description = "Motor speed over wheel speed"])
   __dyad_seed_parameter!(__initial_conditions, __bindings, gear_ratio, __local__gear_ratio)
+  __local__gear_efficiency = gear_efficiency
+  append!(__params, @parameters (gear_efficiency::Real), [description = "Gear efficiency, the same in both directions"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, gear_efficiency, __local__gear_efficiency)
   if __dyad_isa_variant(inverter_loss, ElectricDriveComponents.InverterLossModel.IGBT)
     __local__inverter_loss__V_on = isnothing(inverter_loss__V_on) ? inverter_loss.V_on : inverter_loss__V_on
     append!(__params, @parameters (inverter_loss__V_on::Real))
@@ -216,7 +221,7 @@ balance: `battery.E` equals the inverter, copper, iron, gear, drag and rolling e
   push!(__systems, @named fixed = RotationalComponents.Components.Fixed(; __overrides = __sub_fixed_overrides))
   # Subcomponent gear of type ElectricDriveComponents.LossyGear
   __sub_gear_overrides = __pop_subcomponent_overrides!(__overrides, "gear")
-  push!(__systems, @named gear = ElectricDriveComponents.LossyGear(; ratio=gear_ratio, efficiency=0.97, __overrides = __sub_gear_overrides))
+  push!(__systems, @named gear = ElectricDriveComponents.LossyGear(; ratio=gear_ratio, efficiency=gear_efficiency, __overrides = __sub_gear_overrides))
   # Subcomponent car of type EVTractionDrive.CarBody
   __sub_car_overrides = __pop_subcomponent_overrides!(__overrides, "car")
   push!(__systems, @named car = EVTractionDrive.CarBody(; __overrides = __sub_car_overrides))

@@ -16,7 +16,7 @@ component ElectricCar
   drive = TractionDrive(inverter_loss = inverter_loss, digital = digital) {^drive}
   motor_speed = RotationalComponents.Sensors.VelocitySensor() {^motor_speed}
   fixed = RotationalComponents.Components.Fixed() {^fixed}
-  gear = ElectricDriveComponents.LossyGear(ratio = gear_ratio, efficiency = 0.97) {^gear}
+  gear = ElectricDriveComponents.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}
   car = CarBody() {^car}
   "Inverter loss model"
   structural parameter inverter_loss::ElectricDriveComponents.InverterLossModel = ElectricDriveComponents.InverterLossModel.IGBT()
@@ -26,6 +26,8 @@ component ElectricCar
   parameter V_battery::Voltage = 375
   "Motor speed over wheel speed"
   parameter gear_ratio::Real = 7.94
+  "Gear efficiency, the same in both directions"
+  parameter gear_efficiency::Real = 0.97
   "Car speed in km/h"
   variable v_kmh::Real
   "Commanded phase voltage over the available one"
@@ -94,7 +96,8 @@ end
 
 "Full-throttle launch from standstill."
 component Launch
-  driver = FullThrottle() {^driver}
+  "Full throttle. It asks for more than the 280 N·m rating, so the drive sets the limit"
+  driver = BlockComponents.Sources.Ramp(height = 300, duration = 0.05) {^driver}
   car = ElectricCar(V_battery = V_battery, gear_ratio = gear_ratio, digital = digital) {^car}
   "Samples the current controller at 5 kHz if true"
   structural parameter digital::Boolean = false
@@ -103,7 +106,7 @@ component Launch
   "Motor speed over wheel speed"
   parameter gear_ratio::Real = 7.94
 relations
-  connect(driver.tau_ref, car.tau_ref) {^c1}
+  connect(driver.y, car.tau_ref) {^c1}
 metadata {
   "Dyad": {
     "icons": {"default": "dyad://EVTractionDrive/Launch.svg"},
@@ -157,6 +160,26 @@ metadata {
   "Dyad": {
     "icons": {"default": "dyad://EVTractionDrive/HighwayCycleSiC.svg"},
     "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
+  }
+}
+end
+
+"The launch with motor data set from outside, to see how the result depends on the motor."
+component LaunchMotorChoice
+  extends Launch(car(drive(i_max = i_max, Ld = Ld, Lq = Lq, psi_m = psi_m, m_max = m_max)))
+  "Largest peak phase current"
+  parameter i_max::Current = 355
+  "Direct-axis inductance"
+  parameter Ld::Inductance = 0.30e-3
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance = 0.70e-3
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux = 0.08
+  "Usable part of the linear modulation range"
+  parameter m_max::Real = 0.95
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://EVTractionDrive/Launch.svg"}
   }
 }
 end

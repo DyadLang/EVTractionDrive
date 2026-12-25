@@ -1,24 +1,3 @@
-"Driver who presses the pedal fully and holds it. The torque request rises to `tau` in `t_rise`."
-component FullThrottle
-  "Torque request"
-  tau_ref = RealOutput() {^tau_ref}
-  "Requested motor torque"
-  parameter tau::Torque = 300
-  "Time to press the pedal"
-  parameter t_rise::Time = 0.05
-relations
-  tau_ref = tau * min(time / t_rise, 1)
-metadata {
-  "Dyad": {
-    "icons": {"default": "dyad://EVTractionDrive/FullThrottle.svg"},
-    "labels": [{"label": "$(instance)", "x": 500, "y": 1100, "rot": 0}]
-  },
-  "_links": {
-    "tau_ref": {"Dyad": {"placement": {"icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550}}}}
-  }
-}
-end
-
 """
 Driver who follows the EPA Highway Fuel Economy Test, 765 s and 16.5 km.
 

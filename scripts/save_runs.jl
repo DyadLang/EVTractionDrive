@@ -3,7 +3,7 @@
 #
 #     julia +dyad-3.6.0 -O0 --project=. scripts/save_runs.jl launch
 #
-# Groups: launch, limit, map, highway, highway_sic, sampled.
+# Groups: launch, limit, map, highway, highway_sic, sampled, sampled_280V, motors.
 # After all of them, `scripts/run_record.py` collects the metrics in runs/run_record.json.
 using EVTractionDrive
 using DyadInterface: symbolic_container
@@ -47,7 +47,7 @@ end
 
 function save_launch()
     walls = Float64[]
-    for (V, ratio) in ((375.0, 7.94), (375.0, 6.5), (375.0, 9.5), (300.0, 7.94), (280.0, 7.94), (280.0, 9.5))
+    for (V, ratio) in ((375.0, 7.94), (375.0, 6.5), (375.0, 9.5), (300.0, 7.94), (280.0, 7.94), (280.0, 6.5), (280.0, 9.5))
         push!(walls, @elapsed r = E.LaunchTransient(V_battery = V, gear_ratio = ratio))
         s, car = r.sol, symbolic_container(r).car
         successful_retcode(s) || error("launch did not finish")
@@ -67,7 +67,8 @@ function save_launch()
             "peak_shaft_power" => metric(maximum(s[(motor.tau_em - motor.tau_fe) * motor.w]) / 1000, "kW"),
             "peak_current" => metric(maximum(s[motor.i_s]), "A"),
             "max_voltage_command" => metric(maximum(s[car.voltage_use]), "of the limit"),
-            "traction_use" => metric(maximum(s[car.car.traction_use]), "of the weight"),
+            "voltage_limit_from" => metric(t[findfirst(>=(0.979), s(t, idxs = car.voltage_use).u)] |> x -> s(x, idxs = car.v_kmh), "km/h"),
+            "friction_needed" => metric(maximum(s[car.car.friction_needed]), ""),
             "energy_error" => metric(energy_error(s, car, 60.0), "%")))
     end
     println("first launch $(round(walls[1], digits = 1)) s, later launches $(round(maximum(walls[2:end]), digits = 2)) s or less")
@@ -88,7 +89,7 @@ function save_limit()
             s(t, idxs = motor.i_d).u, s(t, idxs = motor.i_q).u, s(t, idxs = m.drive.machine.inverter.v_cmd / m.drive.machine.inverter.v_max).u))
         metrics["power_at_7000rpm_$(Int(V))V"] = metric(interpolate(w, s(t, idxs = m.P_shaft / 1000).u, 7000pi / 30), "kW")
         metrics["peak_torque_$(Int(V))V"] = metric(maximum(s[motor.tau_em]), "N.m")
-        metrics["max_voltage_command_$(Int(V))V"] = metric(maximum(s[m.drive.machine.inverter.v_cmd / m.drive.machine.inverter.v_max]), "of the limit")
+        metrics["max_voltage_command_$(Int(V))V"] = metric(maximum(s(t, idxs = m.drive.machine.inverter.v_cmd / m.drive.machine.inverter.v_max).u), "of the limit")
     end
     save_csv("torque_limit", [n => getindex.(rows, i) for (i, n) in enumerate(("battery_V", "motor_rpm", "torque_N_m", "power_kW", "i_d_A", "i_q_A", "voltage_use"))])
     save_metrics("torque_limit", "DriveBench", (V_battery = "375, 300 and 280",), metrics)
@@ -129,22 +130,52 @@ function save_highway(name, analysis, model)
     save_metrics(name, model, (V_battery = 375.0, gear_ratio = 7.94), metrics)
 end
 
-function save_sampled()
-    r, c = E.SampledLaunchTransient(), E.LaunchTransient()
+function save_sampled(name, V_battery)
+    r, c = E.SampledLaunchTransient(; V_battery), E.LaunchTransient(; V_battery)
     a, b = symbolic_container(r).car, symbolic_container(c).car
-    t = 0:0.002:3
+    t = 0:0.005:12
     difference(x, y) = maximum(abs.(r.sol(t, idxs = x).u .- c.sol(t, idxs = y).u))
-    save_csv("sampled", ["time_s" => t, "speed_km_h" => r.sol(t, idxs = a.v_kmh).u, "torque_N_m" => r.sol(t, idxs = a.drive.machine.motor.tau_em).u,
+    save_csv(name, ["time_s" => t, "speed_km_h" => r.sol(t, idxs = a.v_kmh).u, "torque_N_m" => r.sol(t, idxs = a.drive.machine.motor.tau_em).u,
         "torque_continuous_N_m" => c.sol(t, idxs = b.drive.machine.motor.tau_em).u])
-    save_metrics("sampled", "Launch", (V_battery = 375.0, gear_ratio = 7.94, digital = true), Dict(
+    save_metrics(name, "Launch", (V_battery = V_battery, gear_ratio = 7.94, digital = true), Dict(
         "largest_speed_difference" => metric(difference(a.v_kmh, b.v_kmh), "km/h"),
         "largest_torque_difference" => metric(difference(a.drive.machine.motor.tau_em, b.drive.machine.motor.tau_em), "N.m"),
         "peak_current" => metric(maximum(r.sol[a.drive.machine.motor.i_s]), "A"),
         "max_voltage_command" => metric(maximum(r.sol[a.voltage_use]), "of the limit")))
 end
 
+# Motors with the same 281.7 N·m peak torque. The current limit makes up for the other data.
+const MOTORS = ["chosen" => (;), "less_flux" => (psi_m = 0.07, i_max = 369.7), "more_flux" => (psi_m = 0.09, i_max = 340.7),
+    "lower_Ld" => (Ld = 0.20e-3, i_max = 328.6), "lower_Lq" => (Lq = 0.50e-3, i_max = 437.8),
+    "full_linear_range" => (m_max = 1.0,), "ideal_six_step" => (m_max = 2sqrt(3) / pi,)]
+
+"How the overtaking time depends on the motor data and on the voltage that the inverter can use."
+function save_motors()
+    metrics = Dict{String, Any}()
+    open(joinpath(RUNS, "motors.csv"), "w") do io
+        println(io, "case,battery_V,time_80_120_s,peak_torque_N_m,peak_power_kW")
+        for (case, change) in MOTORS
+            times = map((375.0, 280.0)) do V_battery
+                r = E.MotorChoiceTransient(; V_battery, change...)
+                s, car = r.sol, symbolic_container(r).car
+                motor = car.drive.machine.motor
+                t = 0:0.01:60
+                v = s(t, idxs = car.v_kmh).u
+                overtake = maximum(v) > 120 ? time_to(t, v, 120) - time_to(t, v, 80) : NaN
+                values = (overtake, maximum(s[motor.tau_em]), maximum(s[(motor.tau_em - motor.tau_fe) * motor.w]) / 1000)
+                println(io, join((case, V_battery, (round(x, sigdigits = 5) for x in values)...), ","))
+                overtake
+            end
+            metrics["extra_time_$case"] = metric(100 * (times[2] / times[1] - 1), "%")
+        end
+    end
+    save_metrics("motors", "LaunchMotorChoice", (V_battery = "375 and 280",), metrics)
+    print(read(joinpath(RUNS, "motors.csv"), String))
+end
+
 mkpath(RUNS)
-const GROUPS = Dict("launch" => save_launch, "limit" => save_limit, "map" => save_map, "sampled" => save_sampled,
+const GROUPS = Dict("launch" => save_launch, "limit" => save_limit, "map" => save_map, "sampled" => () -> save_sampled("sampled", 375.0),
+    "sampled_280V" => () -> save_sampled("sampled_280V", 280.0), "motors" => save_motors,
     "highway" => () -> save_highway("highway", E.HighwayTransient, "HighwayCycle"),
     "highway_sic" => () -> save_highway("highway_sic", E.HighwaySiCTransient, "HighwayCycleSiC"))
 GROUPS[ARGS[1]]()

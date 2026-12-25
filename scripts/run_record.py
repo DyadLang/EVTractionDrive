@@ -6,15 +6,15 @@ The hash identifies the Dyad source that the runs came from. Pass --tests-passed
 test group passed on that source. Without it, an earlier pass counts only if the hash is the same.
 Needs only the Python standard library. Run every group of scripts/save_runs.jl first.
 """
-import datetime, json, pathlib, platform, re, sys
+import datetime, json, pathlib, platform, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 HASH = sys.argv[1] if len(sys.argv) > 1 else ""
 if not re.fullmatch("[0-9a-f]{64}", HASH):
     sys.exit("The first argument must be the model hash")
-LAUNCHES = ["375V_gear7_94", "375V_gear6_5", "375V_gear9_5", "300V_gear7_94", "280V_gear7_94", "280V_gear9_5"]
-ORDER = [f"launch_{n}" for n in LAUNCHES] + ["torque_limit", "map", "highway", "highway_sic", "sampled", "timing_launch"]
+LAUNCHES = ["375V_gear7_94", "375V_gear6_5", "375V_gear9_5", "300V_gear7_94", "280V_gear7_94", "280V_gear6_5", "280V_gear9_5"]
+ORDER = [f"launch_{n}" for n in LAUNCHES] + ["torque_limit", "map", "highway", "highway_sic", "sampled", "sampled_280V", "motors", "timing_launch"]
 # Hand estimates made before any run: run, metric, estimate, tolerance
 ESTIMATES = [(f"launch_{n}", metric, value, tolerance)
              for n, times in {"375V_gear7_94": (3.6, 10.7, 8.3, 153), "375V_gear6_5": (4.3, 11.4, None, 187), "375V_gear9_5": (3.2, 10.4, None, 128),
@@ -43,9 +43,10 @@ check("torque_limit", "power_at_7000rpm_375V", "<=", 80.0)
 for run in metrics:
     for metric in metrics[run]:
         if metric.startswith("max_voltage_command"):
-            check(run, metric, "<=", 1 + 1e-6)
+            # The references plan with 98 % of the voltage. A drive that runs out of voltage uses 100 %
+            check(run, metric, "<=", 0.985)
         if metric == "energy_error":
-            check(run, metric, "<=", 0.5)
+            check(run, metric, "<=", 1e-4)
         if metric == "peak_shaft_power":
             check(run, metric, "<=", 80.0)
 check("highway", "speed_error_rms", "<=", 1.0)
@@ -70,6 +71,10 @@ if "--tests-passed" in sys.argv:
 elif tests.get("model_hash") != HASH:
     tests = {"passed": False, "note": "the model changed after the last test run"}
 kernel = re.search(r'kernel = "(.*?)"', (ROOT / "Project.toml").read_text()).group(1)
-record = {"dyad_version": kernel, "platform": platform.system(), "date": datetime.date.today().isoformat(),
+library = ROOT.parent / "ElectricDriveComponents"
+git = lambda *a: subprocess.run(["git", "-C", str(library), *a], capture_output=True, text=True, check=True).stdout.strip()
+if git("status", "--porcelain"):
+    print("WARNING: ElectricDriveComponents has changes that aren't committed")
+record = {"dyad_version": kernel, "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"), "platform": platform.system(), "date": datetime.date.today().isoformat(),
           "tests": tests, "acceptance": acceptance, "runs": runs, "models": models}
 (RUNS / "run_record.json").write_text(json.dumps(record, indent=1) + "\n")

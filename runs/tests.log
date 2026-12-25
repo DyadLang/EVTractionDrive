@@ -1,20 +1,24 @@
 Test Summary:       | Pass  Total   Time
-Gear ratio at 375 V |   33     33  14.5s
+Gear ratio at 375 V |   30     30  15.6s
 Test Summary:   | Pass  Total  Time
-Battery voltage |   42     42  2.6s
+Battery voltage |   46     46  3.9s
+Test Summary:                       | Pass  Total  Time
+Friction that the driven tyres need |    4      4  1.5s
+Test Summary:                                                | Pass  Total   Time
+The low-battery effect depends on the motor and the inverter |    3      3  14.4s
 Test Summary:                                | Pass  Total  Time
 Air drag and rolling resistance slow the car |    2      2  0.5s
 Test Summary:                       | Pass  Total   Time
-Current controller sampled at 5 kHz |    3      3  30.8s
+Current controller sampled at 5 kHz |    3      3  45.8s
 Test Summary:     | Pass  Total     Time
-EPA highway cycle |   15     15  1m26.8s
+EPA highway cycle |   15     15  1m33.4s
 Test Summary:                            | Pass  Total   Time
-Torque limit at 375.0 V against a search |   12     12  35.9s
+Torque limit at 375.0 V against a search |   12     12  37.0s
 Test Summary:                            | Pass  Total  Time
-Torque limit at 300.0 V against a search |   10     10  6.3s
+Torque limit at 300.0 V against a search |   10     10  6.5s
 Test Summary:                            | Pass  Total  Time
-Torque limit at 280.0 V against a search |   10     10  5.4s
+Torque limit at 280.0 V against a search |   10     10  5.3s
 Test Summary:                                           | Pass  Total   Time
-Least current below and above the field-weakening speed |    6      6  33.7s
+Least current below and above the field-weakening speed |    6      6  36.8s
 Test Summary:  | Pass  Total     Time
-Efficiency map |    4      4  5m06.1s
+Efficiency map |    4      4  5m15.3s

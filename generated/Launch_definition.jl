@@ -72,9 +72,9 @@ Full-throttle launch from standstill.
   __constants = Any[]
 
   ### Components
-  # Subcomponent driver of type EVTractionDrive.FullThrottle
+  # Subcomponent driver of type BlockComponents.Sources.Ramp
   __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = EVTractionDrive.FullThrottle(; __overrides = __sub_driver_overrides))
+  push!(__systems, @named driver = BlockComponents.Sources.Ramp(; height=Float64(300), duration=0.05, __overrides = __sub_driver_overrides))
   # Subcomponent car of type EVTractionDrive.ElectricCar
   __sub_car_overrides = __pop_subcomponent_overrides!(__overrides, "car")
   push!(__systems, @named car = EVTractionDrive.ElectricCar(; V_battery=V_battery, gear_ratio=gear_ratio, digital=digital, __overrides = __sub_car_overrides))
@@ -90,7 +90,7 @@ Full-throttle launch from standstill.
   __assertions = []
 
   ### Equations
-  push!(__eqs, connect(driver.tau_ref, car.tau_ref))
+  push!(__eqs, connect(driver.y, car.tau_ref))
 
   # Return completely constructed System
   return System(__eqs, ModelingToolkit.t_nounits, __vars, __params; systems=__systems, initial_conditions=__initial_conditions, guesses=__guesses, name, initialization_eqs=__initialization_eqs, bindings=__bindings, assertions=__assertions)

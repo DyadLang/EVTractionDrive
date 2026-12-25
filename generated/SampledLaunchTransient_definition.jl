@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
-@component function SampledLaunchTransient__System(; name = nothing, var"alg"=ODEAlg.AutoImplicit(), var"start"=0, var"stop"=3, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0.01, var"dtmax"=0, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, __overrides = Dict{String, Any}())
+@component function SampledLaunchTransient__System(; name = nothing, var"alg"=ODEAlg.AutoImplicit(), var"start"=0, var"stop"=12, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0.01, var"dtmax"=0, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, var"V_battery"=375, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -43,6 +43,7 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   haskey(__overrides, "log_file") && (log_file = pop!(__overrides, "log_file"))
   haskey(__overrides, "maxiters") && (maxiters = pop!(__overrides, "maxiters"))
   haskey(__overrides, "inline_linear_sccs") && (inline_linear_sccs = pop!(__overrides, "inline_linear_sccs"))
+  haskey(__overrides, "V_battery") && (V_battery = pop!(__overrides, "V_battery"))
 
   ### Structural Parameters (functions)
 
@@ -111,6 +112,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __local__inline_linear_sccs = inline_linear_sccs
   append!(__params, @parameters (inline_linear_sccs::Bool), [description = "Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, inline_linear_sccs, __local__inline_linear_sccs)
+  __local__V_battery = V_battery
+  append!(__params, @parameters (V_battery::Float64), [description = "Battery voltage"])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, V_battery, __local__V_battery)
 
   ### Final Parameters (assignments)
 
@@ -126,7 +130,7 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   ### Components
   # Subcomponent model of type EVTractionDrive.Launch
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = EVTractionDrive.Launch(; digital=true, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = EVTractionDrive.Launch(; digital=true, V_battery=V_battery, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -153,7 +157,7 @@ export SampledLaunchTransient__System
   # Start time of the simulation.
   var"start"::Float64 = 0
   # End time of the simulation.
-  var"stop"::Float64 = 3
+  var"stop"::Float64 = 12
   # Absolute error tolerance of the adaptive step size control. Unused by the fixed time step solvers (`Euler`, `BS3`, `RK4`).
   var"abstol"::Float64 = 0.000001
   # Relative error tolerance of the adaptive step size control. Unused by the fixed time step solvers (`Euler`, `BS3`, `RK4`).
@@ -184,15 +188,17 @@ export SampledLaunchTransient__System
   var"maxiters"::Int = 0
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
+  # Battery voltage
+  var"V_battery"::Float64 = 375
   # Full-throttle launch from standstill.
   var"model"::Union{Nothing, System} = EVTractionDrive.Launch(; name=:Launch, digital=true)
-  __system::System = SampledLaunchTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
+  __system::System = SampledLaunchTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"V_battery"=var"V_battery")
 end
 
 function __dyad_base_analysis_spec(spec::SampledLaunchTransient__Spec)
   overrides = Dict{SymbolicT, SymbolicT}()
   no_namespace_model = toggle_namespacing(spec.model, false)
-  
+  push!(overrides, no_namespace_model.V_battery => spec.var"V_battery")
   merge!(overrides, spec.__overrides)
   TransientAnalysisSpec(;
     name=spec.name, overrides, __system=spec.__system, var"alg"=spec.var"alg", var"start"=spec.var"start", var"stop"=spec.var"stop", var"abstol"=spec.var"abstol", var"reltol"=spec.var"reltol", var"saveat"=spec.var"saveat", var"dtmax"=spec.var"dtmax", var"dt"=spec.var"dt", var"tstops"=spec.var"tstops", var"automatic_discontinuity_detection"=spec.var"automatic_discontinuity_detection", var"optimize"=spec.var"optimize", var"progress"=spec.var"progress", var"respecialize"=spec.var"respecialize", var"specialization"=spec.var"specialization", var"verbose"=spec.var"verbose", var"log_file"=spec.var"log_file", var"maxiters"=spec.var"maxiters", var"inline_linear_sccs"=spec.var"inline_linear_sccs", var"model"=spec.var"model"

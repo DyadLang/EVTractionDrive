@@ -1,8 +1,8 @@
 """
 Car on a level road: wheels, mass, air drag and rolling resistance.
 
-The wheels roll without slip. `traction_use` compares the drive force with the grip of all four
-tyres, so check that it stays below the friction coefficient of the driven axle's share.
+The wheels roll without slip. `friction_needed` is the friction coefficient that the driven tyres
+need for the present drive force. A dry road gives about 0.9, so a higher value means wheelspin.
 """
 component CarBody
   "Driven axle"
@@ -29,14 +29,16 @@ component CarBody
   parameter radius::Length = 0.31
   "Inertia of the four wheels"
   parameter J_wheels::MomentOfInertia = 4
+  "Share of the weight on the driven front axle while the car accelerates"
+  parameter driven_share::Real = 0.5
   "Air density"
   parameter rho::Density = 1.2
   "Gravity"
   parameter g::Acceleration = 9.81
   "Speed at which the drag force is specified"
   final parameter v_drag::Velocity = 10
-  "Drive force over the weight of the car"
-  variable traction_use::Real
+  "Friction coefficient that the driven tyres need"
+  variable friction_needed::Real
   "Power lost to air drag"
   variable P_drag::Power
   "Power lost to rolling resistance"
@@ -53,7 +55,7 @@ relations
   connect(c_rr.y, rolling.cr) {^c7}
   connect(slope.y, rolling.inclination) {^c8}
   connect(speed.v, v) {^c9}
-  traction_use = body.flange_a.f / (m * g)
+  friction_needed = body.flange_a.f / (driven_share * m * g)
   P_drag = drag.f * body.v
   P_rolling = rolling.f * body.v
   E_kinetic = 0.5 * m * body.v ^ 2 + 0.5 * J_wheels * wheels.w ^ 2

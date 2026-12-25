@@ -6,10 +6,10 @@ function check_cycle(r)
     @test at_end(car.car.body.s) ≈ 16_507 rtol = 5e-3
     err = s(0:0.5:765, idxs = m.speed_error).u
     @test sqrt(sum(abs2, err) / length(err)) <= 1
-    @test maximum(s[car.voltage_use]) <= 1
+    @test maximum(s[car.voltage_use]) <= 0.985
     losses = at_end([car.E_inverter, car.E_copper, car.E_iron, car.E_gear, car.E_drag, car.E_rolling])
     @test all(>(0), losses)
-    @test at_end(car.battery.E) ≈ sum(losses) + at_end(car.E_stored) rtol = 5e-3
+    @test at_end(car.battery.E) ≈ sum(losses) + at_end(car.E_stored) rtol = 1e-6
     return at_end(car.battery.E) / 3600, at_end(car.E_inverter) / 3600
 end
 

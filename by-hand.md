@@ -15,7 +15,7 @@ Drag each part onto the diagram, then set its name and values.
 
 | Step | Part | Name | Values to set |
 |---|---|---|---|
-| 5 | `FullThrottle` | `driver` | |
+| 5 | `BlockComponents.Sources.Ramp` | `driver` | `height = 300`, `duration = 0.05` |
 | 6 | `SpeedLimiter` | `limiter` | |
 | 7 | `Battery` | `battery` | `V = V_battery` |
 | 8 | `ElectricalComponents.Analog.Basic.Ground` | `ground` | |
@@ -27,7 +27,7 @@ Drag each part onto the diagram, then set its name and values.
 
 ## Connect them
 
-14. Connect `driver.tau_ref` to `limiter.tau_in`.
+14. Connect `driver.y` to `limiter.tau_in`.
 15. Connect `limiter.tau_out` to `drive.tau_ref`.
 16. Connect `battery.dc_p` to `drive.dc_p`.
 17. Connect `battery.dc_n` to `drive.dc_n` and `ground.g`.
@@ -55,3 +55,4 @@ end
 27. Run `MyLaunch(V_battery = 280)`. The model doesn't compile again.
 28. Read the same time. It is now 11.5 s.
 29. Plot `drive.machine.motor.i_d` and `drive.machine.motor.i_q` for both runs. At 280 V, field weakening starts earlier.
+30. To remove your model, delete `dyad/MyCar.dyad` and compile again.
