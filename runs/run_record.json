@@ -553,6 +553,134 @@
    "met": true
   },
   {
+   "run": "sampled",
+   "metric": "largest_speed_difference",
+   "op": "<=",
+   "limit": 0.01,
+   "value": 0.003884707,
+   "met": true
+  },
+  {
+   "run": "sampled_280V",
+   "metric": "largest_speed_difference",
+   "op": "<=",
+   "limit": 0.01,
+   "value": 0.003884707,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_chosen",
+   "op": ">=",
+   "limit": 36,
+   "value": 37.22309,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_chosen",
+   "op": "<=",
+   "limit": 38,
+   "value": 37.22309,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_less_flux",
+   "op": ">=",
+   "limit": 54,
+   "value": 55.01966,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_less_flux",
+   "op": "<=",
+   "limit": 56,
+   "value": 55.01966,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_more_flux",
+   "op": ">=",
+   "limit": 20,
+   "value": 20.76499,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_more_flux",
+   "op": "<=",
+   "limit": 22,
+   "value": 20.76499,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_lower_Ld",
+   "op": ">=",
+   "limit": 13,
+   "value": 14.48571,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_lower_Ld",
+   "op": "<=",
+   "limit": 15,
+   "value": 14.48571,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_lower_Lq",
+   "op": ">=",
+   "limit": 41,
+   "value": 41.98789,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_lower_Lq",
+   "op": "<=",
+   "limit": 43,
+   "value": 41.98789,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_full_linear_range",
+   "op": ">=",
+   "limit": 26,
+   "value": 27.32333,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_full_linear_range",
+   "op": "<=",
+   "limit": 28,
+   "value": 27.32333,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_ideal_six_step",
+   "op": ">=",
+   "limit": 10,
+   "value": 10.68162,
+   "met": true
+  },
+  {
+   "run": "motors",
+   "metric": "extra_time_ideal_six_step",
+   "op": "<=",
+   "limit": 12,
+   "value": 10.68162,
+   "met": true
+  },
+  {
    "run": "map",
    "metric": "difference_from_direct_percent",
    "op": "<=",

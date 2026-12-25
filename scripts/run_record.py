@@ -50,6 +50,12 @@ for run in metrics:
         if metric == "peak_shaft_power":
             check(run, metric, "<=", 80.0)
 check("highway", "speed_error_rms", "<=", 1.0)
+for run in ("sampled", "sampled_280V"):
+    check(run, "largest_speed_difference", "<=", 0.01)
+# These guard the README table against changes. They were set after the first run
+for case, extra in {"chosen": 37, "less_flux": 55, "more_flux": 21, "lower_Ld": 14, "lower_Lq": 42, "full_linear_range": 27, "ideal_six_step": 11}.items():
+    check("motors", f"extra_time_{case}", ">=", extra - 1)
+    check("motors", f"extra_time_{case}", "<=", extra + 1)
 direct, from_map = metrics["highway"]["battery_energy"]["value"], metrics["map"]["cycle_energy_from_map"]["value"]
 check("map", "difference_from_direct_percent", "<=", 1.0, round(100 * abs(from_map / direct - 1), 4))
 check("map", "best_motor_efficiency", ">=", 97.0)

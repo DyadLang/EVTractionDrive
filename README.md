@@ -20,7 +20,7 @@ With this motor at 280 V, the car leaves the lights almost as fast, but overtaki
 | 7.94 | 3.64 s | 10.79 s | 153 km/h | 3.94 s | 11.45 s | 0.83 |
 | 9.5 | 3.23 s | 10.45 s | 128 km/h | 3.60 s | 11.82 s | 0.98 |
 
-Top speed is where the motor reaches 10,390 rpm. The model has no tyre slip. A dry road gives a friction coefficient of about 0.9, so with the 9.5 gear a real front-driven car would spin its wheels, and its launch would be slower than shown.
+At 375 V, top speed is where the motor reaches 10,390 rpm. At 280 V, the 6.5 gear runs out of power earlier, at 168 km/h. The model has no tyre slip. A dry road gives a friction coefficient of about 0.9, so with the 9.5 gear a real front-driven car would spin its wheels, and its launch would be slower than shown.
 
 ### The size of the effect depends on the motor
 
@@ -36,7 +36,7 @@ Public ratings give the torque and power of a motor, but not its flux and induct
 | Inverter uses the full linear range instead of 95 % | 27 % |
 | Ideal six-step operation | 11 % |
 
-So 37 % isn't a value for electric cars in general. Use your own motor data in `MotorChoiceTransient`. All numbers come from `runs/run_record.json`.
+So 37 % isn't a value for electric cars in general. Use your own motor data in `MotorChoiceTransient`. The result tables come from `runs/run_record.json`. Other figures in the text are hand calculations.
 
 ## The model
 
