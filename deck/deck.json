@@ -229,10 +229,9 @@
    ]
   },
   {
-   "type": "result",
-   "eyebrow": "Effect of battery voltage",
-   "title": "High-speed acceleration decreases at 280 V",
-   "start": 0,
+   "type": "live",
+   "eyebrow": "Live demonstration",
+   "title": "Effect of a 280 V battery on vehicle acceleration",
    "chart": {
     "xlabel": "Time (s)",
     "ylabel": "Vehicle speed (km/h)",
@@ -240,8 +239,8 @@
     "ymax": 160,
     "variants": [
      {
-      "label": "375 V",
-      "say": "Nominal battery voltage.",
+      "label": "Before",
+      "say": "The battery voltage is 375 V.",
       "metrics": [
        {
         "value": "{{launch_375V_gear7_94.time_0_50|1}}",
@@ -264,8 +263,8 @@
       ]
      },
      {
-      "label": "280 V",
-      "say": "The time from 80 to 120 km/h increases by {{motors.extra_time_chosen|0}} %. The time to 50 km/h increases by 0.3 s.",
+      "label": "After",
+      "say": "The time from 80 to 120 km/h increases by {{motors.extra_time_chosen|0}} %.",
       "metrics": [
        {
         "value": "{{launch_280V_gear7_94.time_0_50|1}}",
@@ -295,7 +294,9 @@
       ]
      }
     ]
-   }
+   },
+   "form": "agent",
+   "action": "In EVTractionDrive, run the transient analysis LaunchTransient. Change V_battery from 375 V to 280 V and run the analysis again. For each run, report the time from 80 to 120 km/h. Plot the two vehicle speeds."
   },
   {
    "type": "explore",
