@@ -14,7 +14,7 @@ HASH = sys.argv[1] if len(sys.argv) > 1 else ""
 if not re.fullmatch("[0-9a-f]{64}", HASH):
     sys.exit("The first argument must be the model hash")
 LAUNCHES = ["375V_gear7_94", "375V_gear6_5", "375V_gear9_5", "300V_gear7_94", "280V_gear7_94", "280V_gear6_5", "280V_gear9_5"]
-ORDER = [f"launch_{n}" for n in LAUNCHES] + ["torque_limit", "map", "highway", "highway_sic", "sampled", "sampled_280V", "motors", "timing_launch"]
+ORDER = [f"launch_{n}" for n in LAUNCHES] + ["torque_limit", "map", "highway", "highway_sic", "sampled", "sampled_280V", "motors", "timing_launch", "launch_280V_lower_Ld", "launch_280V_gear5_5"]
 # Hand estimates made before any run: run, metric, estimate, tolerance
 ESTIMATES = [(f"launch_{n}", metric, value, tolerance)
              for n, times in {"375V_gear7_94": (3.6, 10.7, 8.3, 153), "375V_gear6_5": (4.3, 11.4, None, 187), "375V_gear9_5": (3.2, 10.4, None, 128),

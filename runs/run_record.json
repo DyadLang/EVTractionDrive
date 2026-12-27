@@ -1,9 +1,9 @@
 {
  "dyad_version": "3.6.0",
- "library_commit": "0609af5110d8e29ba25d576966bd56689c07fd9b",
+ "library_commit": "8cf57c7b42a79e237929700b9fc83f54aba87191",
  "library_clean": true,
  "platform": "Linux",
- "date": "2026-12-25",
+ "date": "2026-12-27",
  "tests": {
   "passed": true,
   "groups": [
@@ -542,6 +542,38 @@
    "op": "<=",
    "limit": 0.985,
    "value": 0.9814618,
+   "met": true
+  },
+  {
+   "run": "launch_280V_lower_Ld",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.0001,
+   "value": 1.250325e-07,
+   "met": true
+  },
+  {
+   "run": "launch_280V_lower_Ld",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 0.985,
+   "value": 0.9803491,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear5_5",
+   "metric": "energy_error",
+   "op": "<=",
+   "limit": 0.0001,
+   "value": 3.337808e-08,
+   "met": true
+  },
+  {
+   "run": "launch_280V_gear5_5",
+   "metric": "max_voltage_command",
+   "op": "<=",
+   "limit": 0.985,
+   "value": 0.980339,
    "met": true
   },
   {
@@ -1414,6 +1446,87 @@
    },
    "model": "Launch",
    "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9"
+  },
+  {
+   "id": "launch_280V_lower_Ld",
+   "inputs": {
+    "Ld": 0.0002,
+    "V_battery": 280.0,
+    "i_max": 328.6
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 1.250325e-07
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.828212
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.9803491
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 328.6
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.681
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 3.834192
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 9.556628
+    }
+   },
+   "model": "LaunchMotorChoice",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
+   "csv": "launch_280V_lower_Ld.csv"
+  },
+  {
+   "id": "launch_280V_gear5_5",
+   "inputs": {
+    "V_battery": 280.0,
+    "gear_ratio": 5.5
+   },
+   "metrics": {
+    "energy_error": {
+     "unit": "%",
+     "value": 3.337808e-08
+    },
+    "friction_needed": {
+     "unit": "",
+     "value": 0.5794
+    },
+    "max_voltage_command": {
+     "unit": "of the limit",
+     "value": 0.980339
+    },
+    "peak_current": {
+     "unit": "A",
+     "value": 355.0059
+    },
+    "peak_torque": {
+     "unit": "N.m",
+     "value": 281.7162
+    },
+    "time_0_50": {
+     "unit": "s",
+     "value": 5.173376
+    },
+    "time_80_120": {
+     "unit": "s",
+     "value": 10.75181
+    }
+   },
+   "model": "Launch",
+   "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
+   "csv": "launch_280V_gear5_5.csv"
   },
   {
    "id": "torque_search",

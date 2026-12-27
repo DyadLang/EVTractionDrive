@@ -12,7 +12,7 @@ An electric car's drive from battery to road, in [Dyad](https://juliahub.com/pro
 
 With this motor at 280 V, the car leaves the lights almost as fast, but overtaking takes 37 % longer. At low speed the current limit sets the torque, and that doesn't depend on the battery. At high speed the motor's own voltage uses up what the battery offers. The drive then spends current on weakening the magnet field instead of making torque. The voltage limit starts at 34 km/h with 375 V, and at 26 km/h with 280 V.
 
-**Another gear doesn't fix it.** From 6.5 to 9.5, the overtaking time at 280 V changes by less than 0.8 s, and 3.1 s were lost.
+**Another gear doesn't fix it.** From 5.5 to 9.5, the overtaking time at 280 V changes by about 1.1 s, and 3.1 s were lost. The lowest ratio is best, at 10.75 s, but then the car needs 5.17 s to reach 50 km/h.
 
 | Gear ratio | 0–50 km/h, 375 V | 0–100 km/h, 375 V | Top speed, 375 V | 0–50 km/h, 280 V | 80–120 km/h, 280 V | Tyre friction needed |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ MotorChoiceTransient(V_battery = 280, psi_m = 0.09, i_max = 340.7)  # another mo
 
 Useful ranges are 280 to 400 V and gear ratios from 5.5 to 9.5. Above 375 V almost nothing changes, because the 80 kW limit already sets the power.
 
-Voltage and gear ratio change without compiling again. On a shared Linux server, the first launch took 12 s and each later one 0.4 s or less. The efficiency map, 21 torque sweeps, took 250 s. These times don't include loading the package.
+In an open Julia session, you can change the voltage and the gear ratio and run again quickly. On a shared Linux server, the first launch took 12 s and each later one 0.4 s or less. The efficiency map, 21 torque sweeps, took 250 s. These times don't include loading the package.
 
 [by-hand.md](by-hand.md) builds the launch from a blank model.
 
@@ -133,7 +133,7 @@ PWM ripple, overmodulation, magnetic saturation, motor and inverter heating, tyr
 | Parameter | Value | Basis |
 |---|---|---|
 | Ratings | 280 N·m, 80 kW, 10,390 rpm, 8 poles | Public benchmark |
-| Gear ratio | 7.94, compared with 6.5 and 9.5 | Public for 7.94, design choice for the others |
+| Gear ratio | 7.94, compared with 5.5, 6.5 and 9.5 | Public for 7.94, design choice for the others |
 | Battery | 375 V, compared with 300 V and 280 V | Public for 375 V, design choice for the others |
 | Motor | 12 mΩ, 0.30 mH (d), 0.70 mH (q), 0.08 Wb, 355 A peak | Design choice that reaches the public ratings |
 | Usable voltage | 95 % of the linear modulation range, and the current references plan with 98 % of that | Design choice, see the table above |

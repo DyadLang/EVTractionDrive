@@ -173,9 +173,31 @@ function save_motors()
     print(read(joinpath(RUNS, "motors.csv"), String))
 end
 
+"The 280 V launch with other motor data, and with a gear below the range of the comparison."
+function save_changes()
+    changed = last(MOTORS[findfirst(==("lower_Ld") ∘ first, MOTORS)])
+    for (name, model, inputs, r) in (
+            ("launch_280V_lower_Ld", "LaunchMotorChoice", (V_battery = 280.0, changed...), E.MotorChoiceTransient(; V_battery = 280.0, changed...)),
+            ("launch_280V_gear5_5", "Launch", (V_battery = 280.0, gear_ratio = 5.5), E.LaunchTransient(V_battery = 280.0, gear_ratio = 5.5)))
+        s, car = r.sol, symbolic_container(r).car
+        successful_retcode(s) || error("$name did not finish")
+        motor = car.drive.machine.motor
+        t, shown = 0:0.01:60, 0:0.05:30
+        v = s(t, idxs = car.v_kmh).u
+        save_csv(name, ["time_s" => shown, "speed_km_h" => s(shown, idxs = car.v_kmh).u,
+            "motor_rpm" => s(shown, idxs = motor.w * 30 / pi).u, "torque_N_m" => s(shown, idxs = motor.tau_em).u])
+        save_metrics(name, model, inputs, Dict("time_0_50" => metric(time_to(t, v, 50), "s"),
+            "time_80_120" => metric(time_to(t, v, 120) - time_to(t, v, 80), "s"),
+            "peak_torque" => metric(maximum(s[motor.tau_em]), "N.m"), "peak_current" => metric(maximum(s[motor.i_s]), "A"),
+            "max_voltage_command" => metric(maximum(s[car.voltage_use]), "of the limit"),
+            "energy_error" => metric(energy_error(s, car, s.t[end]), "%"),
+            "friction_needed" => metric(maximum(s[car.car.friction_needed]), "")))
+    end
+end
+
 mkpath(RUNS)
 const GROUPS = Dict("launch" => save_launch, "limit" => save_limit, "map" => save_map, "sampled" => () -> save_sampled("sampled", 375.0),
-    "sampled_280V" => () -> save_sampled("sampled_280V", 280.0), "motors" => save_motors,
+    "sampled_280V" => () -> save_sampled("sampled_280V", 280.0), "motors" => save_motors, "changes" => save_changes,
     "highway" => () -> save_highway("highway", E.HighwayTransient, "HighwayCycle"),
     "highway_sic" => () -> save_highway("highway_sic", E.HighwaySiCTransient, "HighwayCycleSiC"))
 GROUPS[ARGS[1]]()

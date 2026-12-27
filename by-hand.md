@@ -51,8 +51,8 @@ end
 23. Compile the library.
 24. Run `MyLaunch`. The first run takes a few minutes, mostly to load the package.
 25. Plot `car.v`. The car reaches 13.9 m/s (50 km/h) at 3.6 s.
-26. Read the time from 22.2 m/s to 33.3 m/s (80 to 120 km/h). It is 8.3 s.
-27. Run `MyLaunch(V_battery = 280)`. The model does not compile again.
-28. Read the same time. It is now 11.5 s.
+26. Read the time from 22.2 m/s to 33.3 m/s (80 to 120 km/h). The time is 8.35 s.
+27. Run `MyLaunch(V_battery = 280)`. In the same session, the run is much faster.
+28. Read the same time. The time is now 11.45 s.
 29. Plot `drive.machine.motor.i_d` and `drive.machine.motor.i_q` for both runs. At 280 V, field weakening starts earlier.
 30. To remove your model, delete `dyad/MyCar.dyad` and compile again.
