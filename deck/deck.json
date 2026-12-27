@@ -588,7 +588,7 @@
   },
   {
    "type": "conclusion",
-   "title": "At 280 V, the motor voltage limit increases the 80 to 120 km/h time by {{motors.extra_time_chosen|0}} %",
+   "title": "At 280 V, the 80 to 120 km/h time increases by {{motors.extra_time_chosen|0}} %. No tested gear ratio removes the increase",
    "findings": [
     {
      "value": "{{launch_375V_gear7_94.time_80_120|2}}",
@@ -606,7 +606,7 @@
      "label": "Shortest time at 280 V with the four gear ratios"
     }
    ],
-   "meaning": "None of the four gear ratios removes the increase. The motor data have a larger effect: a motor with less d-axis inductance needs {{launch_280V_lower_Ld.time_80_120|2}} s. For seven sets of motor and inverter data, the increase is {{motors.extra_time_ideal_six_step|0}} % to {{motors.extra_time_less_flux|0}} %."
+   "meaning": "At a low battery voltage, the motor voltage limit decreases the vehicle acceleration. The motor data have a larger effect than the gear ratio: a motor with less d-axis inductance needs {{launch_280V_lower_Ld.time_80_120|2}} s. For seven sets of motor and inverter data, the increase is {{motors.extra_time_ideal_six_step|0}} % to {{motors.extra_time_less_flux|0}} %."
   }
  ]
 }
