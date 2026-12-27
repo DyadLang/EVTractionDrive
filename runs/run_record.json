@@ -1527,20 +1527,6 @@
    "model": "Launch",
    "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9",
    "csv": "launch_280V_gear5_5.csv"
-  },
-  {
-   "id": "torque_search",
-   "csv": "torque_search.csv",
-   "kind": "reference",
-   "inputs": {
-    "V_battery": "375 and 280"
-   },
-   "metrics": {
-    "largest_difference_percent": {
-     "value": 0.4935249398148267,
-     "unit": "%"
-    }
-   }
   }
  ],
  "models": [

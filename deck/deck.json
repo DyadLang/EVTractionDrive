@@ -21,7 +21,9 @@
   "280": "input of the run",
   "0.20e-3": "input of the run",
   "328.6": "input of the run, same peak torque",
-  "1.1 %": "battery_energy of highway_sic against highway, runs/run_record.json"
+  "1.1 %": "battery_energy of highway_sic against highway, runs/run_record.json",
+  "280 N·m": "published rating, README",
+  "2012": "year of the benchmark car, README"
  },
  "slides": [
   {
@@ -99,8 +101,7 @@
      "runs": [
       "launch_375V_gear7_94",
       "launch_280V_gear7_94",
-      "timing_launch",
-      "torque_search"
+      "timing_launch"
      ]
     },
     {
@@ -546,17 +547,22 @@
   },
   {
    "type": "proof",
-   "eyebrow": "Verification",
-   "title": "Independent calculation of the torque limit",
+   "eyebrow": "Data and limits",
+   "title": "Comparison with published ratings of an electric car",
    "metrics": [
     {
-     "value": "{{torque_search.largest_difference_percent|1}}",
-     "label": "Maximum difference in torque",
-     "unit": "%"
+     "value": "{{launch_375V_gear7_94.peak_torque|0}}",
+     "unit": "N·m",
+     "label": "Peak torque (published: 280 N·m)"
+    },
+    {
+     "value": "{{launch_375V_gear7_94.peak_shaft_power|1}}",
+     "unit": "kW",
+     "label": "Peak power (published: 80 kW)"
     }
    ],
-   "reference": "A Python search of all motor currents, with the same motor equations, the same limits and no Dyad code.",
-   "limits": "No road test data. The time increase is {{motors.extra_time_ideal_six_step|0}} % to {{motors.extra_time_less_flux|0}} % for seven data sets. The battery voltage is constant. The motor model has no magnetic saturation.",
+   "reference": "Public benchmark of a 2012 electric car, Oak Ridge National Laboratory.",
+   "limits": "We selected the motor data to give the published torque and power. The device losses are assumptions. No road test data. The model has constant battery voltage and no magnetic saturation.",
    "chart": {
     "xlabel": "Motor speed (rpm)",
     "ylabel": "Motor torque (N·m)",
@@ -575,15 +581,12 @@
       "y": "torque_N_m",
       "label": "Dyad, 375 V",
       "muted": true
-     },
-     {
-      "run": "torque_search",
-      "x": "motor_rpm",
-      "y": "torque_N_m",
-      "label": "Python search",
-      "points_only": true
      }
-    ]
+    ],
+    "target": {
+     "value": 280,
+     "label": "Published peak torque"
+    }
    }
   },
   {

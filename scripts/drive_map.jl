@@ -53,7 +53,7 @@ end
 """
 Battery energy (J) over the highway cycle from the map and the published speeds, working
 backwards from the road to the battery. The car data are repeated here on purpose, so this is
-an independent check of the Dyad model of the car.
+an internal check of the Dyad model of the car.
 """
 function cycle_energy(map)
     m, CdA, Crr, r, J_wheels, rho, g = 1650, 0.66, 0.009, 0.31, 4, 1.2, 9.81

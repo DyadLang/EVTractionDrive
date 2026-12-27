@@ -98,19 +98,7 @@ extends HighwayCycle(inverter_loss = ElectricDriveComponents.InverterLossModel.S
 
 The motor does all the braking and returns the energy to the battery. A real car also uses its friction brakes, so it would use more.
 
-## What was checked
-
-| Result | Checked against |
-|---|---|
-| Launch, overtaking and top speed | Hand estimates made before any run: times within 5 %, top speeds within 1 % |
-| Peak torque 281.7 N·m at 355 A | Hand calculation: 281.7 N·m |
-| Torque limit at three voltages | Search over all currents: within 2 % |
-| Current references | Search for the least current: within 2 %, below and above the speed where field weakening starts |
-| Highway energy | Backwards calculation from the map and the published speeds: 1,761.3 Wh, 0.02 % less |
-| Energy balance | The model's own losses add up within 10⁻⁶ % |
-| Current control sampled at 5 kHz | Same launch within 0.01 km/h over 12 s, at 375 V and 280 V. Peak current 355.1 A |
-
-The checks above use the same motor equations as the model, solved in other ways. They check the implementation, not a real car. The only outside data are the published ratings:
+## Comparison with published data
 
 | Public benchmark, 2012 Nissan LEAF | This model | |
 |---|---|---|
@@ -118,6 +106,8 @@ The checks above use the same motor equations as the model, solved in other ways
 | 64 mph at 7,000 rpm | 64 mph | The wheel radius was **chosen** to give this |
 | Combined motor and inverter efficiency above 96 % | Best value 97.6 % | The assumed losses are probably too low |
 | Motor efficiency above 97 % from 5,000 to 9,000 rpm | Best value at each speed is 97.7–98.5 % | Depends on the assumed iron loss, so this is only a plausibility check |
+
+There are no road test data for this model. The automated tests check only that the equations are implemented correctly.
 
 ## Left out
 
@@ -158,4 +148,4 @@ Replace the placeholders with datasheet values before you use the loss results f
 
 ## Slides
 
-`deck/deck.html` opens in a browser and works offline. `deck/deck.pdf` is a copy. After `scripts/run_record.py`, run `scripts/deck_data.py` to add the separate calculation on the proof slide.
+`deck/deck.html` opens in a browser and works offline. `deck/deck.pdf` is a copy.

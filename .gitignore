@@ -16,3 +16,6 @@
 # Presenter and planning files stay local
 /talk-track.md
 /diagram-report.json
+
+# Internal calculation checks stay local
+/checks/

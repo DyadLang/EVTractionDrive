@@ -86,4 +86,3 @@ record = {"dyad_version": kernel, "library_commit": git("rev-parse", "HEAD"), "l
 for m in models:
     m["screenshots"] = next((o["screenshots"] for o in old.get("models", []) if o["id"] == m["id"]), [])
 (RUNS / "run_record.json").write_text(json.dumps(record, indent=1) + "\n")
-print("Now run scripts/deck_data.py, which adds the data that only the deck needs")
