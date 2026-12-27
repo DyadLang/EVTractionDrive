@@ -3,35 +3,35 @@
   "model": "Launch",
   "component": "EVTractionDrive.Launch",
   "how": "dyad render",
-  "source_hash": "1476ed0b0ed70cbf84706e648694e9ee17d25080ee905932e81f16ed189f98f8",
-  "sha256": "4c38fe008232eaceaae8e75b53fcb8478dc2805dce42dac2ac11448aa30243ee"
+  "source_hash": "aeb0256c4555454a5083eeb04d8d66827fc347e7af0987448a3624de3afe5b8f",
+  "sha256": "437f8504f828d4abe34e410ee2b2dee998e86fa0be2d5da1dc990a77adb551bf"
  },
  "media/diagrams/ElectricCar.png": {
   "model": "Launch",
   "component": "EVTractionDrive.ElectricCar",
   "how": "dyad render",
-  "source_hash": "1476ed0b0ed70cbf84706e648694e9ee17d25080ee905932e81f16ed189f98f8",
-  "sha256": "0cd2f8cf2bff07f761b7250b75ef96548f54016b4832b89b959a4ee4da4bb0d7"
+  "source_hash": "aeb0256c4555454a5083eeb04d8d66827fc347e7af0987448a3624de3afe5b8f",
+  "sha256": "1ea77c6cef45a561811d01ac4e7c34daa5130aa87a087014a1494bf6119a02a2"
  },
  "media/diagrams/HighwayCycle.png": {
   "model": "HighwayCycle",
   "component": "EVTractionDrive.HighwayCycle",
   "how": "dyad render",
-  "source_hash": "1476ed0b0ed70cbf84706e648694e9ee17d25080ee905932e81f16ed189f98f8",
-  "sha256": "fcba3eec74ff6b3adfce7787f2e4acb5a15ac841b2d6e9f01adf4b872df5a3eb"
+  "source_hash": "aeb0256c4555454a5083eeb04d8d66827fc347e7af0987448a3624de3afe5b8f",
+  "sha256": "bfaf8f998947615d47cd99867e23e96dfd149397e3f3658d128546a2c3231040"
  },
  "media/diagrams/HighwayCycleSiC.png": {
   "model": "HighwayCycleSiC",
   "component": "EVTractionDrive.HighwayCycleSiC",
   "how": "dyad render",
-  "source_hash": "1476ed0b0ed70cbf84706e648694e9ee17d25080ee905932e81f16ed189f98f8",
-  "sha256": "fcba3eec74ff6b3adfce7787f2e4acb5a15ac841b2d6e9f01adf4b872df5a3eb"
+  "source_hash": "aeb0256c4555454a5083eeb04d8d66827fc347e7af0987448a3624de3afe5b8f",
+  "sha256": "bfaf8f998947615d47cd99867e23e96dfd149397e3f3658d128546a2c3231040"
  },
  "media/diagrams/LaunchMotorChoice.png": {
   "model": "LaunchMotorChoice",
   "component": "EVTractionDrive.LaunchMotorChoice",
   "how": "dyad render",
-  "source_hash": "1476ed0b0ed70cbf84706e648694e9ee17d25080ee905932e81f16ed189f98f8",
-  "sha256": "4c38fe008232eaceaae8e75b53fcb8478dc2805dce42dac2ac11448aa30243ee"
+  "source_hash": "aeb0256c4555454a5083eeb04d8d66827fc347e7af0987448a3624de3afe5b8f",
+  "sha256": "437f8504f828d4abe34e410ee2b2dee998e86fa0be2d5da1dc990a77adb551bf"
  }
 }

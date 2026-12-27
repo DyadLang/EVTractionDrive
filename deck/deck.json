@@ -18,28 +18,26 @@
   {
    "type": "title",
    "title": "See why a low battery slows overtaking",
-   "subtitle": "A Dyad overview with an electric car",
-   "chart": {
-    "xlabel": "Time (s)",
-    "ylabel": "Car speed (km/h)",
-    "ymin": 0,
-    "ymax": 160,
-    "series": [
-     {
-      "run": "launch_280V_gear7_94",
-      "x": "time_s",
-      "y": "speed_km_h",
-      "label": "280 V"
-     },
-     {
-      "run": "launch_375V_gear7_94",
-      "x": "time_s",
-      "y": "speed_km_h",
-      "label": "375 V",
-      "muted": true
-     }
-    ]
-   }
+   "subtitle": "An electric car in Dyad",
+   "image": "media/diagrams/ElectricCar.png",
+   "alt": "Diagram of the electric car model",
+   "intro": [
+    {
+     "name": "The model",
+     "say": [
+      "A battery, a motor drive, one gear and a car body."
+     ]
+    },
+    {
+     "name": "The analyses",
+     "say": [
+      "Full throttle at 375 V and at 280 V",
+      "Three gear ratios at 280 V",
+      "A highway cycle with two inverters",
+      "A separate check of the torque limit"
+     ]
+    }
+   ]
   },
   {
    "type": "product",
@@ -500,12 +498,13 @@
   },
   {
    "type": "next",
-   "eyebrow": "Your turn",
-   "question": "Which limit in your car model comes from a fixed table?",
+   "eyebrow": "Conclusion",
+   "question": "The voltage limit slows overtaking, and another gear does not fix it",
    "points": [
-    "Send your motor data, inverter data and lowest battery voltage",
-    "On the next call, run your launch in Dyad and read the overtaking time",
-    "Best test: a car with measured times, and an error limit that we agree first"
+    "At 280 V, 80 to 120 km/h takes {{launch_280V_gear7_94.time_80_120|1}} s instead of {{launch_375V_gear7_94.time_80_120|1}} s.",
+    "The motor reaches its voltage limit at {{launch_280V_gear7_94.voltage_limit_from|0}} km/h instead of {{launch_375V_gear7_94.voltage_limit_from|0}} km/h.",
+    "The best of the three gears still needs {{launch_280V_gear6_5.time_80_120|1}} s, and it slows the start.",
+    "A silicon carbide inverter saves only 1.1 % of the battery energy on the highway cycle."
    ]
   }
  ]
