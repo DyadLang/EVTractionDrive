@@ -1414,6 +1414,20 @@
    },
    "model": "Launch",
    "model_hash": "5e03057789ba2abedde31e805affcca526c785ed328b396f83d84588c7870fd9"
+  },
+  {
+   "id": "torque_search",
+   "csv": "torque_search.csv",
+   "kind": "reference",
+   "inputs": {
+    "V_battery": "375 and 280"
+   },
+   "metrics": {
+    "largest_difference_percent": {
+     "value": 0.4935249398148267,
+     "unit": "%"
+    }
+   }
   }
  ],
  "models": [
@@ -1421,7 +1435,10 @@
    "id": "Launch",
    "component": "EVTractionDrive.Launch",
    "library": ".",
-   "screenshots": []
+   "screenshots": [
+    "media/diagrams/Launch.png",
+    "media/diagrams/ElectricCar.png"
+   ]
   },
   {
    "id": "DriveBench",
@@ -1433,19 +1450,25 @@
    "id": "HighwayCycle",
    "component": "EVTractionDrive.HighwayCycle",
    "library": ".",
-   "screenshots": []
+   "screenshots": [
+    "media/diagrams/HighwayCycle.png"
+   ]
   },
   {
    "id": "HighwayCycleSiC",
    "component": "EVTractionDrive.HighwayCycleSiC",
    "library": ".",
-   "screenshots": []
+   "screenshots": [
+    "media/diagrams/HighwayCycleSiC.png"
+   ]
   },
   {
    "id": "LaunchMotorChoice",
    "component": "EVTractionDrive.LaunchMotorChoice",
    "library": ".",
-   "screenshots": []
+   "screenshots": [
+    "media/diagrams/LaunchMotorChoice.png"
+   ]
   }
  ]
 }

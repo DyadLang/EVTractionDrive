@@ -12,3 +12,7 @@
 /.agents/
 /.claude/
 /diagram-report.json
+
+# Presenter and planning files stay local
+/talk-track.md
+/diagram-report.json

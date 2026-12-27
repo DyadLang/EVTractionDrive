@@ -1,0 +1,512 @@
+{
+ "domain": "automotive",
+ "call": "discovery",
+ "forbidden_words": [],
+ "typed_numbers": {
+  "375 V": "V_battery, dyad/electric_car.dyad",
+  "280 V": "input of the runs",
+  "6.5": "input of the runs",
+  "7.94": "gear_ratio, dyad/electric_car.dyad",
+  "9.5": "input of the runs",
+  "0 to 50 km/h": "definition of the metric",
+  "80 to 120 km/h": "definition of the metric",
+  "50 km/h": "definition of the metric",
+  "1.1 %": "battery_energy of highway_sic against highway, runs/run_record.json",
+  "0.9": "typical dry road, README"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "See why a low battery slows overtaking",
+   "subtitle": "A Dyad overview with an electric car",
+   "chart": {
+    "xlabel": "Time (s)",
+    "ylabel": "Car speed (km/h)",
+    "ymin": 0,
+    "ymax": 160,
+    "series": [
+     {
+      "run": "launch_280V_gear7_94",
+      "x": "time_s",
+      "y": "speed_km_h",
+      "label": "280 V"
+     },
+     {
+      "run": "launch_375V_gear7_94",
+      "x": "time_s",
+      "y": "speed_km_h",
+      "label": "375 V",
+      "muted": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "product",
+   "eyebrow": "What Dyad is",
+   "title": "One electric car, as a diagram and as text",
+   "model": "Launch",
+   "image": "media/diagrams/ElectricCar.png",
+   "source": "dyad/electric_car.dyad",
+   "alt": "Dyad model of an electric car with battery, drive, gear and car body",
+   "parts": [
+    {
+     "name": "Battery",
+     "box": [
+      17,
+      50,
+      11,
+      24
+     ],
+     "say": "The battery has a constant voltage. You set the voltage with one value.",
+     "code": "battery = Battery(V = V_battery) {^battery}",
+     "ask": "Run the launch again with a 280 V battery."
+    },
+    {
+     "name": "Drive",
+     "box": [
+      35.5,
+      45,
+      15,
+      31
+     ],
+     "say": "The drive holds the motor, the inverter and the current control. Its torque limit comes from equations, not from a table.",
+     "code": "drive = TractionDrive(inverter_loss = inverter_loss, digital = digital) {^drive}",
+     "ask": "Show me what limits the torque at high speed."
+    },
+    {
+     "name": "Gear",
+     "box": [
+      57,
+      45,
+      11.5,
+      27
+     ],
+     "say": "One gear connects the motor to the wheels.",
+     "code": "gear = ElectricDriveComponents.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}",
+     "ask": "Compare three gear ratios on a low battery."
+    }
+   ]
+  },
+  {
+   "type": "workflow",
+   "eyebrow": "How you work in Dyad",
+   "title": "Go from a slow car to the cause in four steps",
+   "steps": [
+    {
+     "name": "Connect the car",
+     "feature": "Component libraries",
+     "say": "Connect the battery, drive, gear and car body. We built some of these parts for this example.",
+     "image": "media/diagrams/ElectricCar.png",
+     "alt": "The connected electric car"
+    },
+    {
+     "name": "Run full throttle",
+     "feature": "Transient analysis",
+     "say": "At 375 V, the car reaches 50 km/h in {{launch_375V_gear7_94.time_0_50|1}} s.",
+     "chart": {
+      "xlabel": "Time (s)",
+      "ylabel": "Car speed (km/h)",
+      "ymin": 0,
+      "ymax": 160,
+      "series": [
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Lower the battery",
+     "feature": "Parameters",
+     "say": "Change one value and run again. The model does not compile again.",
+     "do": "LaunchTransient(V_battery = 280)",
+     "chart": {
+      "xlabel": "Time (s)",
+      "ylabel": "Car speed (km/h)",
+      "ymin": 0,
+      "ymax": 160,
+      "series": [
+       {
+        "run": "launch_280V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "280 V"
+       },
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V",
+        "muted": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "Find the cause",
+     "feature": "Every signal in one run",
+     "say": "At 280 V, the motor reaches its voltage limit sooner. It then makes less torque at the same speed.",
+     "chart": {
+      "xlabel": "Motor speed (rpm)",
+      "ylabel": "Motor torque (N·m)",
+      "ymin": 0,
+      "ymax": 300,
+      "series": [
+       {
+        "run": "launch_280V_gear7_94",
+        "x": "motor_rpm",
+        "y": "torque_N_m",
+        "label": "280 V"
+       },
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "motor_rpm",
+        "y": "torque_N_m",
+        "label": "375 V",
+        "muted": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "result",
+   "eyebrow": "See the effect",
+   "title": "The start is almost the same, but overtaking takes longer",
+   "start": 0,
+   "chart": {
+    "xlabel": "Time (s)",
+    "ylabel": "Car speed (km/h)",
+    "ymin": 0,
+    "ymax": 160,
+    "variants": [
+     {
+      "label": "375 V",
+      "say": "The battery gives its normal voltage.",
+      "metrics": [
+       {
+        "value": "{{launch_375V_gear7_94.time_0_50|1}}",
+        "unit": "s",
+        "label": "0 to 50 km/h"
+       },
+       {
+        "value": "{{launch_375V_gear7_94.time_80_120|1}}",
+        "unit": "s",
+        "label": "80 to 120 km/h"
+       }
+      ],
+      "series": [
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V"
+       }
+      ]
+     },
+     {
+      "label": "280 V",
+      "say": "With this motor, overtaking takes {{motors.extra_time_chosen|0}} % longer. The time to 50 km/h changes much less.",
+      "metrics": [
+       {
+        "value": "{{launch_280V_gear7_94.time_0_50|1}}",
+        "unit": "s",
+        "label": "0 to 50 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear7_94.time_80_120|1}}",
+        "unit": "s",
+        "label": "80 to 120 km/h"
+       }
+      ],
+      "series": [
+       {
+        "run": "launch_280V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "280 V"
+       },
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V",
+        "muted": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "explore",
+   "eyebrow": "Make the decision",
+   "title": "Another gear does not give the time back",
+   "knob": "Gear ratio at 280 V",
+   "start": 1,
+   "say": "A higher ratio starts faster, but it needs more tire grip. A dry road gives about 0.9.",
+   "chart": {
+    "xlabel": "Time (s)",
+    "ylabel": "Car speed (km/h)",
+    "ymin": 0,
+    "ymax": 160,
+    "variants": [
+     {
+      "label": "6.5",
+      "say": "",
+      "metrics": [
+       {
+        "value": "{{launch_280V_gear6_5.time_0_50|1}}",
+        "unit": "s",
+        "label": "0 to 50 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear6_5.time_80_120|1}}",
+        "unit": "s",
+        "label": "80 to 120 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear6_5.friction_needed|2}}",
+        "unit": "",
+        "label": "Tire friction needed"
+       }
+      ],
+      "series": [
+       {
+        "run": "launch_280V_gear6_5",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "280 V, gear 6.5"
+       },
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V, gear 7.94",
+        "muted": true
+       }
+      ]
+     },
+     {
+      "label": "7.94",
+      "say": "",
+      "metrics": [
+       {
+        "value": "{{launch_280V_gear7_94.time_0_50|1}}",
+        "unit": "s",
+        "label": "0 to 50 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear7_94.time_80_120|1}}",
+        "unit": "s",
+        "label": "80 to 120 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear7_94.friction_needed|2}}",
+        "unit": "",
+        "label": "Tire friction needed"
+       }
+      ],
+      "series": [
+       {
+        "run": "launch_280V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "280 V, gear 7.94"
+       },
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V, gear 7.94",
+        "muted": true
+       }
+      ]
+     },
+     {
+      "label": "9.5",
+      "say": "",
+      "metrics": [
+       {
+        "value": "{{launch_280V_gear9_5.time_0_50|1}}",
+        "unit": "s",
+        "label": "0 to 50 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear9_5.time_80_120|1}}",
+        "unit": "s",
+        "label": "80 to 120 km/h"
+       },
+       {
+        "value": "{{launch_280V_gear9_5.friction_needed|2}}",
+        "unit": "",
+        "label": "Tire friction needed"
+       }
+      ],
+      "series": [
+       {
+        "run": "launch_280V_gear9_5",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "280 V, gear 9.5"
+       },
+       {
+        "run": "launch_375V_gear7_94",
+        "x": "time_s",
+        "y": "speed_km_h",
+        "label": "375 V, gear 7.94",
+        "muted": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "model",
+   "eyebrow": "Look inside",
+   "title": "Every result comes from a model that you can open",
+   "views": [
+    {
+     "name": "Electric car",
+     "model": "Launch",
+     "image": "media/diagrams/ElectricCar.png",
+     "say": "One model goes from the battery to the road.",
+     "alt": "The electric car model"
+    },
+    {
+     "name": "Launch test",
+     "model": "LaunchMotorChoice",
+     "image": "media/diagrams/LaunchMotorChoice.png",
+     "say": "The launch test gives the car full throttle. This version also takes data for other motors.",
+     "alt": "The launch test"
+    },
+    {
+     "name": "Highway test",
+     "model": "HighwayCycle",
+     "image": "media/diagrams/HighwayCycle.png",
+     "say": "The highway test uses the same car. A driver model follows the EPA highway cycle.",
+     "alt": "The highway test"
+    },
+    {
+     "name": "Highway, new inverter",
+     "model": "HighwayCycleSiC",
+     "image": "media/diagrams/HighwayCycleSiC.png",
+     "say": "The same test with a silicon carbide inverter. Only one line is different.",
+     "alt": "The highway test with a silicon carbide inverter"
+    }
+   ]
+  },
+  {
+   "type": "usp",
+   "eyebrow": "Why Dyad",
+   "title": "Three reasons to do this in Dyad",
+   "items": [
+    {
+     "name": "Limits with a cause",
+     "claim": "You see why the torque falls, not only that it falls",
+     "metrics": [
+      {
+       "value": "{{launch_375V_gear7_94.voltage_limit_from|0}} km/h",
+       "label": "Voltage limit starts, 375 V"
+      },
+      {
+       "value": "{{launch_280V_gear7_94.voltage_limit_from|0}} km/h",
+       "label": "Voltage limit starts, 280 V"
+      }
+     ],
+     "say": "The limits come from the motor and inverter equations. A new motor needs new data, not a new torque table.",
+     "proof": "The speed, torque, voltage and currents come from the same run."
+    },
+    {
+     "name": "Fast changes",
+     "claim": "You change a value and run again in less than a second",
+     "metrics": [
+      {
+       "value": "{{timing_launch.first_run|0}} s",
+       "label": "First launch, with compile time"
+      },
+      {
+       "value": "{{timing_launch.later_run|1}} s",
+       "label": "Each later launch"
+      }
+     ],
+     "say": "Battery voltage and gear ratio change without a new compile.",
+     "proof": "We measured the times on a shared Linux server, after Dyad loaded the package."
+    },
+    {
+     "name": "Swap one part",
+     "claim": "You see what a better inverter gives the whole car",
+     "metrics": [
+      {
+       "value": "{{highway.energy_inverter|0}} to {{highway_sic.energy_inverter|0}} Wh",
+       "label": "Inverter loss, IGBT to silicon carbide"
+      },
+      {
+       "value": "1.1 %",
+       "label": "Less energy from the battery"
+      }
+     ],
+     "say": "One line changes the inverter. On the highway cycle, its loss falls a lot, but the car uses only a little less energy.",
+     "proof": "The device data are examples. Use your datasheet values before you decide."
+    }
+   ]
+  },
+  {
+   "type": "proof",
+   "eyebrow": "Is it true?",
+   "title": "A separate search finds the same torque limit",
+   "metrics": [
+    {
+     "value": "{{torque_search.largest_difference_percent|1}} %",
+     "label": "Largest difference in torque"
+    }
+   ],
+   "reference": "A Python program that tries all motor currents. It uses the same motor equations, but no Dyad code.",
+   "limits": "No road test. The loss of time depends on the motor and inverter data: {{motors.extra_time_ideal_six_step|0}} % to {{motors.extra_time_less_flux|0}} % in seven cases. The battery voltage is constant. No magnetic saturation.",
+   "chart": {
+    "xlabel": "Motor speed (rpm)",
+    "ylabel": "Motor torque (N·m)",
+    "ymin": 0,
+    "ymax": 300,
+    "series": [
+     {
+      "run": "launch_280V_gear7_94",
+      "x": "motor_rpm",
+      "y": "torque_N_m",
+      "label": "Dyad, 280 V"
+     },
+     {
+      "run": "launch_375V_gear7_94",
+      "x": "motor_rpm",
+      "y": "torque_N_m",
+      "label": "Dyad, 375 V",
+      "muted": true
+     },
+     {
+      "run": "torque_search",
+      "x": "motor_rpm",
+      "y": "torque_N_m",
+      "label": "Python search",
+      "points_only": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "next",
+   "eyebrow": "Your turn",
+   "question": "Which limit in your car model comes from a fixed table?",
+   "points": [
+    "Send your motor data, inverter data and lowest battery voltage",
+    "On the next call, run your launch in Dyad and read the overtaking time",
+    "Best test: a car with measured times, and an error limit that we agree first"
+   ]
+  }
+ ]
+}

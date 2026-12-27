@@ -155,3 +155,7 @@ Replace the placeholders with datasheet values before you use the loss results f
 
 - T. Burress, *Benchmarking State-of-the-Art Technologies*, Oak Ridge National Laboratory, 2013, [APE006](https://www.energy.gov/sites/prod/files/2014/03/f13/ape006_burress_2013_o.pdf). Ratings, gear ratio, test conditions and motor efficiency.
 - U.S. EPA, [Highway Fuel Economy Test data](https://www.epa.gov/sites/default/files/2015-10/hwycol.txt), a U.S. government publication. `assets/data/highway_cycle.csv` holds the same speeds converted to m/s.
+
+## Slides
+
+`deck/deck.html` opens in a browser and works offline. `deck/deck.pdf` is a copy. After `scripts/run_record.py`, run `scripts/deck_data.py` to add the separate calculation on the proof slide.
