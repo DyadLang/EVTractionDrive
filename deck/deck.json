@@ -13,7 +13,8 @@
   "50 km/h": "definition of the metric",
   "1.1 %": "battery_energy of highway_sic against highway, runs/run_record.json",
   "0.9": "typical dry road, README",
-  "0.3 s": "time_0_50 at 280 V less 375 V, runs/run_record.json"
+  "0.3 s": "time_0_50 at 280 V less 375 V, runs/run_record.json",
+  "3": "square root of three in the voltage limit equation"
  },
  "slides": [
   {
@@ -24,6 +25,31 @@
    "model": "Launch",
    "image": "media/diagrams/ElectricCar.png",
    "alt": "Dyad model of an electric vehicle"
+  },
+  {
+   "type": "problem",
+   "eyebrow": "Motivation",
+   "title": "Vehicle acceleration at a low battery voltage",
+   "problem": "The battery voltage of an electric vehicle decreases during discharge and under load. At a low battery voltage, the motor reaches the voltage limit at a lower speed. Above that speed, the available torque decreases.",
+   "relation": {
+    "expr": "v_d² + v_q² ≤ (m_max V_bat / √3)²",
+    "say": "Motor voltages v_d and v_q increase with speed. V_bat is the battery voltage and m_max the modulation limit."
+   },
+   "requirement": "Determine the increase in the 80 to 120 km/h time from 375 V to 280 V, and if a different gear ratio removes the increase.",
+   "why": [
+    {
+     "name": "Highway acceleration uses high motor speed",
+     "say": "At high speed, the voltage limit sets the torque. The current limit applies at low speed."
+    },
+    {
+     "name": "The peak torque does not show the effect",
+     "say": "The peak torque at low speed is the same at the two battery voltages."
+    },
+    {
+     "name": "The gear ratio has two opposite effects",
+     "say": "A higher ratio increases the wheel torque. It also increases the motor speed at each vehicle speed."
+    }
+   ]
   },
   {
    "type": "intro",
@@ -536,7 +562,7 @@
      "unit": "s"
     }
    ],
-   "meaning": "The gear ratio does not remove the voltage limit. The size of the effect depends on the motor data: {{motors.extra_time_ideal_six_step|0}} % to {{motors.extra_time_less_flux|0}} % for seven data sets. On the highway cycle, the SiC inverter decreases the battery energy by 1.1 %."
+   "meaning": "None of the three gear ratios removes the increase. The size of the effect depends on the motor data: {{motors.extra_time_ideal_six_step|0}} % to {{motors.extra_time_less_flux|0}} % for seven data sets. On the highway cycle, the SiC inverter decreases the battery energy by 1.1 %."
   }
  ]
 }
