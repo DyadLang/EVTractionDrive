@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  EVTractionDrive.Examples.HighwayCycleSiC,
-  "case1 for EVTractionDrive.Examples.HighwayCycleSiC";
+  EVTractionDriveDemo.Examples.HighwayCycleSiC,
+  "case1 for EVTractionDriveDemo.Examples.HighwayCycleSiC";
   case_name="case1",
   component_stem="HighwayCycleSiC",
   module_path=String["Examples"],

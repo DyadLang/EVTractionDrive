@@ -14,7 +14,7 @@
    "Map"
   ],
   "log": "runs/tests.log",
-  "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9"
+  "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d"
  },
  "acceptance": [
   {
@@ -792,7 +792,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_375V_gear7_94.csv"
   },
   {
@@ -848,7 +848,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_375V_gear6_5.csv"
   },
   {
@@ -904,7 +904,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_375V_gear9_5.csv"
   },
   {
@@ -960,7 +960,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_300V_gear7_94.csv"
   },
   {
@@ -1016,7 +1016,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_280V_gear7_94.csv"
   },
   {
@@ -1072,7 +1072,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_280V_gear6_5.csv"
   },
   {
@@ -1128,7 +1128,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_280V_gear9_5.csv"
   },
   {
@@ -1175,7 +1175,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "torque_limit.csv"
   },
   {
@@ -1210,7 +1210,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "map.csv"
   },
   {
@@ -1270,7 +1270,7 @@
     }
    },
    "model": "HighwayCycle",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "highway.csv"
   },
   {
@@ -1330,7 +1330,7 @@
     }
    },
    "model": "HighwayCycleSiC",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "highway_sic.csv"
   },
   {
@@ -1359,7 +1359,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "sampled.csv"
   },
   {
@@ -1388,7 +1388,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "sampled_280V.csv"
   },
   {
@@ -1427,7 +1427,7 @@
     }
    },
    "model": "LaunchMotorChoice",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "motors.csv"
   },
   {
@@ -1446,7 +1446,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9"
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d"
   },
   {
    "id": "launch_280V_lower_Ld",
@@ -1486,7 +1486,7 @@
     }
    },
    "model": "LaunchMotorChoice",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_280V_lower_Ld.csv"
   },
   {
@@ -1526,14 +1526,14 @@
     }
    },
    "model": "Launch",
-   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
+   "model_hash": "7817de4372cb15c92ad4897ea2581881fe9d03e673257236dcec0595d3cd479d",
    "csv": "launch_280V_gear5_5.csv"
   }
  ],
  "models": [
   {
    "id": "Launch",
-   "component": "EVTractionDrive.Examples.Launch",
+   "component": "EVTractionDriveDemo.Examples.Launch",
    "library": ".",
    "screenshots": [
     "media/diagrams/Launch.png",
@@ -1542,7 +1542,7 @@
   },
   {
    "id": "DriveBench",
-   "component": "EVTractionDrive.Examples.DriveBench",
+   "component": "EVTractionDriveDemo.Examples.DriveBench",
    "library": ".",
    "screenshots": [
     "media/diagrams/DriveBench.png"
@@ -1550,7 +1550,7 @@
   },
   {
    "id": "HighwayCycle",
-   "component": "EVTractionDrive.Examples.HighwayCycle",
+   "component": "EVTractionDriveDemo.Examples.HighwayCycle",
    "library": ".",
    "screenshots": [
     "media/diagrams/HighwayCycle.png"
@@ -1558,7 +1558,7 @@
   },
   {
    "id": "HighwayCycleSiC",
-   "component": "EVTractionDrive.Examples.HighwayCycleSiC",
+   "component": "EVTractionDriveDemo.Examples.HighwayCycleSiC",
    "library": ".",
    "screenshots": [
     "media/diagrams/HighwayCycleSiC.png"
@@ -1566,7 +1566,7 @@
   },
   {
    "id": "LaunchMotorChoice",
-   "component": "EVTractionDrive.Examples.LaunchMotorChoice",
+   "component": "EVTractionDriveDemo.Examples.LaunchMotorChoice",
    "library": ".",
    "screenshots": [
     "media/diagrams/LaunchMotorChoice.png"

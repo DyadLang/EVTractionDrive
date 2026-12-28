@@ -128,9 +128,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type EVTractionDrive.Examples.DriveBench
+  # Subcomponent model of type EVTractionDriveDemo.Examples.DriveBench
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = EVTractionDrive.Examples.DriveBench(; V_battery=V_battery, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = EVTractionDriveDemo.Examples.DriveBench(; V_battery=V_battery, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -198,7 +198,7 @@ export DriveBenchTorqueLimitTransient__System
   # 
   # With the default values, the run ends at 10,390 rpm. The 80 kW limit then sets the motor torque,
   # so the shaft power is just below 80 kW and the torque is about 73 N·m.
-  var"model"::Union{Nothing, System} = EVTractionDrive.Examples.DriveBench(; name=:DriveBench)
+  var"model"::Union{Nothing, System} = EVTractionDriveDemo.Examples.DriveBench(; name=:DriveBench)
   __system::System = DriveBenchTorqueLimitTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"V_battery"=var"V_battery")
 end
 

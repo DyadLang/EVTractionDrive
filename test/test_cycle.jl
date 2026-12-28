@@ -1,6 +1,6 @@
 module CycleTests
 
-using EVTractionDrive.Examples
+using EVTractionDriveDemo.Examples
 using Test
 using DyadInterface: symbolic_container
 using SciMLBase: successful_retcode

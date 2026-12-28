@@ -90,7 +90,7 @@ braking, and its energy goes back to the battery.
   push!(__systems, @named clock = BlockComponents.Sources.ContinuousClock(; __overrides = __sub_clock_overrides))
   # Subcomponent cycle of type BlockComponents.Tables.Interpolation
   __sub_cycle_overrides = __pop_subcomponent_overrides!(__overrides, "cycle")
-  push!(__systems, @named cycle = BlockComponents.Tables.Interpolation(; dataset=DyadData.DyadTimeseries("dyad://EVTractionDrive/data/highway_cycle.csv"; independent_var="time_s", dependent_vars=["speed_m_s"]), interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), __overrides = __sub_cycle_overrides))
+  push!(__systems, @named cycle = BlockComponents.Tables.Interpolation(; dataset=DyadData.DyadTimeseries("dyad://EVTractionDriveDemo/data/highway_cycle.csv"; independent_var="time_s", dependent_vars=["speed_m_s"]), interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), __overrides = __sub_cycle_overrides))
   # Subcomponent pi_control of type BlockComponents.Continuous.LimPID
   __sub_pi_control_overrides = __pop_subcomponent_overrides!(__overrides, "pi_control")
   push!(__systems, @named pi_control = BlockComponents.Continuous.LimPID(; k=k, Ti=Ti, y_max=tau_limit, with_D=false, __overrides = __sub_pi_control_overrides))

@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  EVTractionDrive.Examples.DriveBench,
-  "case1 for EVTractionDrive.Examples.DriveBench";
+  EVTractionDriveDemo.Examples.DriveBench,
+  "case1 for EVTractionDriveDemo.Examples.DriveBench";
   case_name="case1",
   component_stem="DriveBench",
   module_path=String["Examples"],

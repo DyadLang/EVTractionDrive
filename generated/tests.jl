@@ -17,7 +17,7 @@ end
 
 include("test_internals.jl")
 
-@testset "`EVTractionDrive`" begin
+@testset "`EVTractionDriveDemo`" begin
 end
 include("Components/tests.jl")
 include("Examples/tests.jl")

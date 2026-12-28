@@ -124,9 +124,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type EVTractionDrive.Examples.HighwayCycleSiC
+  # Subcomponent model of type EVTractionDriveDemo.Examples.HighwayCycleSiC
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = EVTractionDrive.Examples.HighwayCycleSiC(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = EVTractionDriveDemo.Examples.HighwayCycleSiC(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -188,7 +188,7 @@ export HighwayCycleSiCTransient__System
   # 
   # The inverter model is the only difference from `HighwayCycle`. The inverter loss falls from about
   # 23 Wh to 4 Wh, so the battery delivers about 19 Wh less.
-  var"model"::Union{Nothing, System} = EVTractionDrive.Examples.HighwayCycleSiC(; name=:HighwayCycleSiC)
+  var"model"::Union{Nothing, System} = EVTractionDriveDemo.Examples.HighwayCycleSiC(; name=:HighwayCycleSiC)
   __system::System = HighwayCycleSiCTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 

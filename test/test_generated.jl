@@ -1,6 +1,6 @@
 module GeneratedTests
 
-using EVTractionDrive
+using EVTractionDriveDemo
 using Test
 
 include("../generated/tests.jl")

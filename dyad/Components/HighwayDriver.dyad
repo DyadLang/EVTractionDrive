@@ -10,7 +10,7 @@ component HighwayDriver
   "Torque request"
   tau_ref = RealOutput() {^tau_ref}
   clock = BlockComponents.Sources.ContinuousClock() {^clock}
-  cycle = BlockComponents.Tables.Interpolation(dataset = DyadData.DyadTimeseries("dyad://EVTractionDrive/data/highway_cycle.csv", independent_var = "time_s", dependent_vars = ["speed_m_s"]), interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant()) {^cycle}
+  cycle = BlockComponents.Tables.Interpolation(dataset = DyadData.DyadTimeseries("dyad://EVTractionDriveDemo/data/highway_cycle.csv", independent_var = "time_s", dependent_vars = ["speed_m_s"]), interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant()) {^cycle}
   pi_control = BlockComponents.Continuous.LimPID(k = k, Ti = Ti, y_max = tau_limit, with_D = false) {^pi_control}
   no_feedforward = BlockComponents.Sources.Constant(k = 0) {^no_feedforward}
   "Motor torque per speed error, in N·m per m/s"
@@ -26,7 +26,7 @@ relations
   connect(no_feedforward.y, pi_control.u_ff) {^id10}
   connect(pi_control.y, tau_ref) {^id11}
 metadata {
-  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/HighwayDriver.svg"}},
+  "Dyad": {"icons": {"default": "dyad://EVTractionDriveDemo/HighwayDriver.svg"}},
   "_links": {
     "v": {
       "Dyad": {

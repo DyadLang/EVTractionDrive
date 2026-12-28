@@ -5,10 +5,10 @@
 #
 # Groups: launch, limit, map, highway, highway_sic, sampled, sampled_280V, motors, changes.
 # After all of them, `scripts/run_record.py` collects the metrics in runs/run_record.json.
-using EVTractionDrive
+using EVTractionDriveDemo
 using DyadInterface: symbolic_container
 using SciMLBase: successful_retcode
-const E = EVTractionDrive.Examples
+const E = EVTractionDriveDemo.Examples
 const RUNS = joinpath(@__DIR__, "..", "runs")
 include("drive_map.jl")
 
@@ -27,7 +27,7 @@ function save_metrics(name, model, inputs, metrics)
         json(
             Dict(
                 "id" => name,
-                "component" => "EVTractionDrive.Examples.$model",
+                "component" => "EVTractionDriveDemo.Examples.$model",
                 "inputs" => inputs,
                 "metrics" => metrics,
             ),

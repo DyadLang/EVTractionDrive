@@ -148,9 +148,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type EVTractionDrive.Examples.LaunchMotorChoice
+  # Subcomponent model of type EVTractionDriveDemo.Examples.LaunchMotorChoice
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = EVTractionDrive.Examples.LaunchMotorChoice(; V_battery=V_battery, i_max=i_max, Ld=Ld, Lq=Lq, psi_m=psi_m, m_max=m_max, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = EVTractionDriveDemo.Examples.LaunchMotorChoice(; V_battery=V_battery, i_max=i_max, Ld=Ld, Lq=Lq, psi_m=psi_m, m_max=m_max, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -224,7 +224,7 @@ export LaunchMotorChoiceTransient__System
   # 
   # It shows how the result depends on the motor. The default data are those of `TractionDrive`, so the
   # car reaches the same 153 km/h as in `Launch`.
-  var"model"::Union{Nothing, System} = EVTractionDrive.Examples.LaunchMotorChoice(; name=:LaunchMotorChoice)
+  var"model"::Union{Nothing, System} = EVTractionDriveDemo.Examples.LaunchMotorChoice(; name=:LaunchMotorChoice)
   __system::System = LaunchMotorChoiceTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"V_battery"=var"V_battery", var"i_max"=var"i_max", var"Ld"=var"Ld", var"Lq"=var"Lq", var"psi_m"=var"psi_m", var"m_max"=var"m_max")
 end
 

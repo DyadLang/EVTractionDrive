@@ -132,9 +132,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type EVTractionDrive.Examples.Launch
+  # Subcomponent model of type EVTractionDriveDemo.Examples.Launch
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = EVTractionDrive.Examples.Launch(; V_battery=V_battery, gear_ratio=gear_ratio, __overrides = __sub_model_overrides))
+  push!(__systems, @named model = EVTractionDriveDemo.Examples.Launch(; V_battery=V_battery, gear_ratio=gear_ratio, __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -201,7 +201,7 @@ export LowBatteryLaunchTransient__System
   # The current limit sets the torque at low speed, and the 80 kW limit sets it above that. The speed
   # limiter then holds the car where the motor reaches 10,390 rpm. That is 153 km/h with a wheel
   # radius of 0.31 m and a gear ratio of 7.94.
-  var"model"::Union{Nothing, System} = EVTractionDrive.Examples.Launch(; name=:Launch)
+  var"model"::Union{Nothing, System} = EVTractionDriveDemo.Examples.Launch(; name=:Launch)
   __system::System = LowBatteryLaunchTransient__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs", var"V_battery"=var"V_battery", var"gear_ratio"=var"gear_ratio")
 end
 
@@ -211,7 +211,7 @@ function __dyad_base_analysis_spec(spec::LowBatteryLaunchTransient__Spec)
   push!(overrides, no_namespace_model.V_battery => spec.var"V_battery")
   push!(overrides, no_namespace_model.gear_ratio => spec.var"gear_ratio")
   merge!(overrides, spec.__overrides)
-  EVTractionDrive.Examples.LaunchTransient__Spec(;
+  EVTractionDriveDemo.Examples.LaunchTransient__Spec(;
     name=spec.name, __overrides=overrides, __system=spec.__system, var"alg"=spec.var"alg", var"start"=spec.var"start", var"stop"=spec.var"stop", var"abstol"=spec.var"abstol", var"reltol"=spec.var"reltol", var"saveat"=spec.var"saveat", var"dtmax"=spec.var"dtmax", var"dt"=spec.var"dt", var"tstops"=spec.var"tstops", var"automatic_discontinuity_detection"=spec.var"automatic_discontinuity_detection", var"optimize"=spec.var"optimize", var"progress"=spec.var"progress", var"respecialize"=spec.var"respecialize", var"specialization"=spec.var"specialization", var"verbose"=spec.var"verbose", var"log_file"=spec.var"log_file", var"maxiters"=spec.var"maxiters", var"inline_linear_sccs"=spec.var"inline_linear_sccs", var"V_battery"=spec.var"V_battery", var"gear_ratio"=spec.var"gear_ratio", var"model"=spec.var"model"
   )
 end

@@ -8,7 +8,7 @@ radius of 0.31 m and a gear ratio of 7.94.
 example component Launch
   "Full throttle. It asks for more than the 280 N·m rating, so the drive sets the limit"
   driver = BlockComponents.Sources.Ramp(height = 300, duration = 0.05) {^driver}
-  car = EVTractionDrive.Components.ElectricCar(V_battery = V_battery, gear_ratio = gear_ratio, digital = digital) {^car}
+  car = EVTractionDriveDemo.Components.ElectricCar(V_battery = V_battery, gear_ratio = gear_ratio, digital = digital) {^car}
   "Samples the current controller at 5 kHz if true"
   structural parameter digital::Boolean = false
   "Battery voltage"
@@ -19,7 +19,7 @@ relations
   connect(driver.y, car.tau_ref) {^id3}
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://EVTractionDrive/Launch.svg"},
+    "icons": {"default": "dyad://EVTractionDriveDemo/Launch.svg"},
     "tests": {
       "case1": {
         "stop": 60,

@@ -22,7 +22,7 @@ relations
   P = -V * dc_p.i
   der(E) = P
 metadata {
-  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/Battery.svg"}},
+  "Dyad": {"icons": {"default": "dyad://EVTractionDriveDemo/Battery.svg"}},
   "_links": {
     "dc_p": {
       "Dyad": {

@@ -1,6 +1,6 @@
 module MapTests
 
-using EVTractionDrive.Examples
+using EVTractionDriveDemo.Examples
 using Test
 using DyadInterface: symbolic_container
 

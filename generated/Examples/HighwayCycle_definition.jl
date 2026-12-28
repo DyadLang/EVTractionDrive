@@ -140,12 +140,12 @@ drive and the gear add about 150 Wh.
   __constants = Any[]
 
   ### Components
-  # Subcomponent driver of type EVTractionDrive.Components.HighwayDriver
+  # Subcomponent driver of type EVTractionDriveDemo.Components.HighwayDriver
   __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = EVTractionDrive.Components.HighwayDriver(; __overrides = __sub_driver_overrides))
-  # Subcomponent car of type EVTractionDrive.Components.ElectricCar
+  push!(__systems, @named driver = EVTractionDriveDemo.Components.HighwayDriver(; __overrides = __sub_driver_overrides))
+  # Subcomponent car of type EVTractionDriveDemo.Components.ElectricCar
   __sub_car_overrides = __pop_subcomponent_overrides!(__overrides, "car")
-  push!(__systems, @named car = EVTractionDrive.Components.ElectricCar(; V_battery=V_battery, gear_ratio=gear_ratio, inverter_loss=inverter_loss, __overrides = __sub_car_overrides))
+  push!(__systems, @named car = EVTractionDriveDemo.Components.ElectricCar(; V_battery=V_battery, gear_ratio=gear_ratio, inverter_loss=inverter_loss, __overrides = __sub_car_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

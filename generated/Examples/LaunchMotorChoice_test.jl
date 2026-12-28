@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  EVTractionDrive.Examples.LaunchMotorChoice,
-  "case1 for EVTractionDrive.Examples.LaunchMotorChoice";
+  EVTractionDriveDemo.Examples.LaunchMotorChoice,
+  "case1 for EVTractionDriveDemo.Examples.LaunchMotorChoice";
   case_name="case1",
   component_stem="LaunchMotorChoice",
   module_path=String["Examples"],

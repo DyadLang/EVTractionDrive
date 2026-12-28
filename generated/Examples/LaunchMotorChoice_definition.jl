@@ -103,7 +103,7 @@ car reaches the same 153 km/h as in `Launch`.
   # Subcomponent driver of type BlockComponents.Sources.Ramp
   __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
   push!(__systems, @named driver = BlockComponents.Sources.Ramp(; height=Float64(300), duration=0.05, __overrides = __sub_driver_overrides))
-  # Subcomponent car of type EVTractionDrive.Components.ElectricCar
+  # Subcomponent car of type EVTractionDriveDemo.Components.ElectricCar
   __sub_car_overrides = __pop_subcomponent_overrides!(__overrides, "car")
   __sub_car_dict = Dict{String, Any}()
   __sub_car_dict["drive.i_max"] = ModelingToolkit.default_to_parentscope(ModelingToolkit.default_to_parentscope(i_max))
@@ -112,7 +112,7 @@ car reaches the same 153 km/h as in `Launch`.
   __sub_car_dict["drive.psi_m"] = ModelingToolkit.default_to_parentscope(ModelingToolkit.default_to_parentscope(psi_m))
   __sub_car_dict["drive.m_max"] = ModelingToolkit.default_to_parentscope(ModelingToolkit.default_to_parentscope(m_max))
   merge!(__sub_car_dict, __sub_car_overrides)
-  push!(__systems, @named car = EVTractionDrive.Components.ElectricCar(; V_battery=V_battery, gear_ratio=gear_ratio, digital=digital, __overrides = __sub_car_dict))
+  push!(__systems, @named car = EVTractionDriveDemo.Components.ElectricCar(; V_battery=V_battery, gear_ratio=gear_ratio, digital=digital, __overrides = __sub_car_dict))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

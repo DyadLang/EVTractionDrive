@@ -5,8 +5,8 @@ The car covers 16.51 km. Drag and rolling resistance take about 1,610 Wh, and th
 drive and the gear add about 150 Wh.
 """
 example component HighwayCycle
-  driver = EVTractionDrive.Components.HighwayDriver() {^driver}
-  car = EVTractionDrive.Components.ElectricCar(V_battery = V_battery, gear_ratio = gear_ratio, inverter_loss = inverter_loss) {^car}
+  driver = EVTractionDriveDemo.Components.HighwayDriver() {^driver}
+  car = EVTractionDriveDemo.Components.ElectricCar(V_battery = V_battery, gear_ratio = gear_ratio, inverter_loss = inverter_loss) {^car}
   "Inverter loss model"
   structural parameter inverter_loss::ElectricDriveDemoComponents.Components.InverterLossModel = ElectricDriveDemoComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
   "Battery voltage"
@@ -21,7 +21,7 @@ relations
   speed_error = 3.6 * (driver.cycle.y - car.car.v)
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://EVTractionDrive/HighwayCycle.svg"},
+    "icons": {"default": "dyad://EVTractionDriveDemo/HighwayCycle.svg"},
     "tests": {
       "case1": {
         "stop": 765,

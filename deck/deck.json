@@ -332,7 +332,7 @@
     ]
    },
    "form": "agent",
-   "action": "In EVTractionDrive, run LaunchMotorChoiceTransient with V_battery = 280. Run it again with Ld = 0.20e-3 and i_max = 328.6 added. For each run, report the time from 80 to 120 km/h from car.v_kmh. Plot the two speeds."
+   "action": "In EVTractionDriveDemo, run LaunchMotorChoiceTransient with V_battery = 280. Run it again with Ld = 0.20e-3 and i_max = 328.6 added. For each run, report the time from 80 to 120 km/h from car.v_kmh. Plot the two speeds."
   },
   {
    "type": "explore",

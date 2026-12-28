@@ -60,7 +60,7 @@ relations
   P_rolling = rolling.f * body.v
   E_kinetic = 0.5 * m * body.v ^ 2 + 0.5 * J_wheels * wheels.w ^ 2
 metadata {
-  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/CarBody.svg"}},
+  "Dyad": {"icons": {"default": "dyad://EVTractionDriveDemo/CarBody.svg"}},
   "_links": {
     "axle": {
       "Dyad": {

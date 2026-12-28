@@ -1,6 +1,6 @@
-# EVTractionDrive
+# EVTractionDriveDemo
 
-<!-- story:start sources=5ae0394638a4 body=25cd98f815c8 - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=27570f9899d5 body=7bc61f52b0d9 - generated from deck/deck.json; edit that and build the deck again -->
 **Effect of Battery Voltage on Electric Vehicle Acceleration.** System simulation of the battery, traction drive, gear and vehicle body.
 
 ## Problem
@@ -46,7 +46,7 @@ Motor voltages v_d and v_q increase with speed. V_bat is the battery voltage and
 
 Paste this request into the Dyad Agent:
 
-> In EVTractionDrive, run LaunchMotorChoiceTransient with V_battery = 280. Run it again with Ld = 0.20e-3 and i_max = 328.6 added. For each run, report the time from 80 to 120 km/h from car.v_kmh. Plot the two speeds.
+> In EVTractionDriveDemo, run LaunchMotorChoiceTransient with V_battery = 280. Run it again with Ld = 0.20e-3 and i_max = 328.6 added. For each run, report the time from 80 to 120 km/h from car.v_kmh. Plot the two speeds.
 
 **Before.** Original motor.
 
@@ -149,11 +149,11 @@ voltage and power limits.
 
 ## Run it
 
-ElectricDriveDemoComponents isn't registered yet. Keep a copy of it next to this folder. You
+This demo uses a local copy of ElectricDriveDemoComponents, next to this folder. You
 need Dyad 3.6.0 and the add-on `DiscreteComponents`.
 
 ```julia
-using EVTractionDrive.Examples
+using EVTractionDriveDemo.Examples
 LaunchTransient()                       # full throttle, 375 V, gear 7.94
 LaunchTransient(V_battery = 280)        # low battery
 LaunchTransient(gear_ratio = 9.5)       # another gear

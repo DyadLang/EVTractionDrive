@@ -201,18 +201,18 @@ inverter, copper, iron, gear, drag and rolling energies plus `E_stored`.
   __constants = Any[]
 
   ### Components
-  # Subcomponent battery of type EVTractionDrive.Components.Battery
+  # Subcomponent battery of type EVTractionDriveDemo.Components.Battery
   __sub_battery_overrides = __pop_subcomponent_overrides!(__overrides, "battery")
-  push!(__systems, @named battery = EVTractionDrive.Components.Battery(; V=V_battery, __overrides = __sub_battery_overrides))
+  push!(__systems, @named battery = EVTractionDriveDemo.Components.Battery(; V=V_battery, __overrides = __sub_battery_overrides))
   # Subcomponent ground of type ElectricalComponents.Analog.Basic.Ground
   __sub_ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
   push!(__systems, @named ground = ElectricalComponents.Analog.Basic.Ground(; __overrides = __sub_ground_overrides))
-  # Subcomponent limiter of type EVTractionDrive.Components.SpeedLimiter
+  # Subcomponent limiter of type EVTractionDriveDemo.Components.SpeedLimiter
   __sub_limiter_overrides = __pop_subcomponent_overrides!(__overrides, "limiter")
-  push!(__systems, @named limiter = EVTractionDrive.Components.SpeedLimiter(; __overrides = __sub_limiter_overrides))
-  # Subcomponent drive of type EVTractionDrive.Components.TractionDrive
+  push!(__systems, @named limiter = EVTractionDriveDemo.Components.SpeedLimiter(; __overrides = __sub_limiter_overrides))
+  # Subcomponent drive of type EVTractionDriveDemo.Components.TractionDrive
   __sub_drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
-  push!(__systems, @named drive = EVTractionDrive.Components.TractionDrive(; inverter_loss=inverter_loss, digital=digital, __overrides = __sub_drive_overrides))
+  push!(__systems, @named drive = EVTractionDriveDemo.Components.TractionDrive(; inverter_loss=inverter_loss, digital=digital, __overrides = __sub_drive_overrides))
   # Subcomponent motor_speed of type RotationalComponents.Sensors.VelocitySensor
   __sub_motor_speed_overrides = __pop_subcomponent_overrides!(__overrides, "motor_speed")
   push!(__systems, @named motor_speed = RotationalComponents.Sensors.VelocitySensor(; __overrides = __sub_motor_speed_overrides))
@@ -222,9 +222,9 @@ inverter, copper, iron, gear, drag and rolling energies plus `E_stored`.
   # Subcomponent gear of type ElectricDriveDemoComponents.Components.LossyGear
   __sub_gear_overrides = __pop_subcomponent_overrides!(__overrides, "gear")
   push!(__systems, @named gear = ElectricDriveDemoComponents.Components.LossyGear(; ratio=gear_ratio, efficiency=gear_efficiency, __overrides = __sub_gear_overrides))
-  # Subcomponent car of type EVTractionDrive.Components.CarBody
+  # Subcomponent car of type EVTractionDriveDemo.Components.CarBody
   __sub_car_overrides = __pop_subcomponent_overrides!(__overrides, "car")
-  push!(__systems, @named car = EVTractionDrive.Components.CarBody(; __overrides = __sub_car_overrides))
+  push!(__systems, @named car = EVTractionDriveDemo.Components.CarBody(; __overrides = __sub_car_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

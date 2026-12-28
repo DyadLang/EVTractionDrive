@@ -9,7 +9,7 @@ example component HighwayCycleSiC
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://EVTractionDrive/HighwayCycleSiC.svg"},
+    "icons": {"default": "dyad://EVTractionDriveDemo/HighwayCycleSiC.svg"},
     "tests": {
       "case1": {
         "stop": 765,

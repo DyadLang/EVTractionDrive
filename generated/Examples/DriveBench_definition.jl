@@ -189,9 +189,9 @@ so the shaft power is just below 80 kW and the torque is about 73 N·m.
   __constants = Any[]
 
   ### Components
-  # Subcomponent battery of type EVTractionDrive.Components.Battery
+  # Subcomponent battery of type EVTractionDriveDemo.Components.Battery
   __sub_battery_overrides = __pop_subcomponent_overrides!(__overrides, "battery")
-  push!(__systems, @named battery = EVTractionDrive.Components.Battery(; V=V_battery, __overrides = __sub_battery_overrides))
+  push!(__systems, @named battery = EVTractionDriveDemo.Components.Battery(; V=V_battery, __overrides = __sub_battery_overrides))
   # Subcomponent ground of type ElectricalComponents.Analog.Basic.Ground
   __sub_ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
   push!(__systems, @named ground = ElectricalComponents.Analog.Basic.Ground(; __overrides = __sub_ground_overrides))
@@ -201,9 +201,9 @@ so the shaft power is just below 80 kW and the torque is about 73 N·m.
   # Subcomponent speed of type BlockComponents.Sources.Ramp
   __sub_speed_overrides = __pop_subcomponent_overrides!(__overrides, "speed")
   push!(__systems, @named speed = BlockComponents.Sources.Ramp(; offset=w_start, height=w_end - w_start, duration=t_ramp, start_time=t_settle, __overrides = __sub_speed_overrides))
-  # Subcomponent drive of type EVTractionDrive.Components.TractionDrive
+  # Subcomponent drive of type EVTractionDriveDemo.Components.TractionDrive
   __sub_drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
-  push!(__systems, @named drive = EVTractionDrive.Components.TractionDrive(; inverter_loss=inverter_loss, __overrides = __sub_drive_overrides))
+  push!(__systems, @named drive = EVTractionDriveDemo.Components.TractionDrive(; inverter_loss=inverter_loss, __overrides = __sub_drive_overrides))
   # Subcomponent load_machine of type RotationalComponents.Sources.VelocitySource
   __sub_load_machine_overrides = __pop_subcomponent_overrides!(__overrides, "load_machine")
   push!(__systems, @named load_machine = RotationalComponents.Sources.VelocitySource(; __overrides = __sub_load_machine_overrides))

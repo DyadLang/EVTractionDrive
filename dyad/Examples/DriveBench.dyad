@@ -9,11 +9,11 @@ With the default values, the run ends at 10,390 rpm. The 80 kW limit then sets t
 so the shaft power is just below 80 kW and the torque is about 73 N·m.
 """
 example component DriveBench
-  battery = EVTractionDrive.Components.Battery(V = V_battery) {^battery}
+  battery = EVTractionDriveDemo.Components.Battery(V = V_battery) {^battery}
   ground = ElectricalComponents.Analog.Basic.Ground() {^ground}
   torque = BlockComponents.Sources.Ramp(offset = tau_start, height = tau_end - tau_start, duration = t_ramp, start_time = t_settle) {^torque}
   speed = BlockComponents.Sources.Ramp(offset = w_start, height = w_end - w_start, duration = t_ramp, start_time = t_settle) {^speed}
-  drive = EVTractionDrive.Components.TractionDrive(inverter_loss = inverter_loss) {^drive}
+  drive = EVTractionDriveDemo.Components.TractionDrive(inverter_loss = inverter_loss) {^drive}
   load_machine = RotationalComponents.Sources.VelocitySource() {^load_machine}
   fixed = RotationalComponents.Components.Fixed() {^fixed}
   "Inverter loss model"
@@ -57,7 +57,7 @@ relations
   P_inverter_loss = drive.machine.inverter.P_loss
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://EVTractionDrive/DriveBench.svg"},
+    "icons": {"default": "dyad://EVTractionDriveDemo/DriveBench.svg"},
     "tests": {
       "case1": {
         "stop": 10.1,

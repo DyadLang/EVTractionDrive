@@ -19,7 +19,7 @@ example component LaunchMotorChoice
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://EVTractionDrive/LaunchMotorChoice.svg"},
+    "icons": {"default": "dyad://EVTractionDriveDemo/LaunchMotorChoice.svg"},
     "tests": {
       "case1": {
         "stop": 60,

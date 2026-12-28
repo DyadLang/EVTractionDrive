@@ -17,7 +17,7 @@ component SpeedLimiter
 relations
   tau_out = ifelse(tau_in > 0, tau_in * min(max((w_max - w) / w_fade, 0), 1), tau_in)
 metadata {
-  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/SpeedLimiter.svg"}},
+  "Dyad": {"icons": {"default": "dyad://EVTractionDriveDemo/SpeedLimiter.svg"}},
   "_links": {
     "tau_in": {
       "Dyad": {

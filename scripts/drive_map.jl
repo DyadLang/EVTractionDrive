@@ -1,6 +1,6 @@
 # Efficiency map of the drive from slow torque sweeps, and the cycle energy it predicts.
-using EVTractionDrive
-using EVTractionDrive.Examples: DriveBenchTorqueSweepTransient
+using EVTractionDriveDemo
+using EVTractionDriveDemo.Examples: DriveBenchTorqueSweepTransient
 using DyadInterface: symbolic_container
 
 """
@@ -69,7 +69,7 @@ Read the published cycle as time (s) and speed (m/s).
 """
 function highway_cycle()
     lines =
-        readlines(joinpath(pkgdir(EVTractionDrive), "assets/data/highway_cycle.csv"))[2:end]
+        readlines(joinpath(pkgdir(EVTractionDriveDemo), "assets/data/highway_cycle.csv"))[2:end]
     rows = [parse.(Float64, split(l, ',')) for l in lines]
     return first.(rows), last.(rows)
 end
