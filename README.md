@@ -72,7 +72,6 @@ Useful ranges are 280 to 400 V and gear ratios from 5.5 to 9.5. Above 375 V almo
 
 In an open Julia session, you can change the voltage and the gear ratio and run again quickly. On a shared Linux server, the first launch took 12 s and each later one 0.4 s or less. The efficiency map, 21 torque sweeps, took 250 s. These times don't include loading the package.
 
-[by-hand.md](by-hand.md) builds the launch from a blank model.
 
 ## Highway energy
 
