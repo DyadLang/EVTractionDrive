@@ -19,7 +19,7 @@ import BlockComponents
 import DiscreteComponents
 import DyadData
 import DyadInterface
-import ElectricDriveComponents
+import ElectricDriveDemoComponents
 import ElectricalComponents
 import RotationalComponents
 import TranslationalComponents

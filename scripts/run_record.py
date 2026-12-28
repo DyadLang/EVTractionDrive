@@ -77,10 +77,10 @@ if "--tests-passed" in sys.argv:
 elif tests.get("model_hash") != HASH:
     tests = {"passed": False, "note": "the model changed after the last test run"}
 kernel = re.search(r'kernel = "(.*?)"', (ROOT / "Project.toml").read_text()).group(1)
-library = ROOT.parent / "ElectricDriveComponents"
+library = ROOT.parent / "ElectricDriveDemoComponents"
 git = lambda *a: subprocess.run(["git", "-C", str(library), *a], capture_output=True, text=True, check=True).stdout.strip()
 if git("status", "--porcelain"):
-    print("WARNING: ElectricDriveComponents has changes that aren't committed")
+    print("WARNING: ElectricDriveDemoComponents has changes that aren't committed")
 record = {"dyad_version": kernel, "library_commit": git("rev-parse", "HEAD"), "library_clean": not git("status", "--porcelain"), "platform": platform.system(), "date": datetime.date.today().isoformat(),
           "tests": tests, "acceptance": acceptance, "runs": runs, "models": models}
 for m in models:

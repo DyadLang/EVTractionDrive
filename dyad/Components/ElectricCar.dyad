@@ -16,10 +16,10 @@ component ElectricCar
   drive = TractionDrive(inverter_loss = inverter_loss, digital = digital) {^drive}
   motor_speed = RotationalComponents.Sensors.VelocitySensor() {^motor_speed}
   fixed = RotationalComponents.Components.Fixed() {^fixed}
-  gear = ElectricDriveComponents.Components.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}
+  gear = ElectricDriveDemoComponents.Components.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}
   car = CarBody() {^car}
   "Inverter loss model"
-  structural parameter inverter_loss::ElectricDriveComponents.Components.InverterLossModel = ElectricDriveComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
+  structural parameter inverter_loss::ElectricDriveDemoComponents.Components.InverterLossModel = ElectricDriveDemoComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
   "Samples the current controller at 5 kHz if true"
   structural parameter digital::Boolean = false
   "Battery voltage"

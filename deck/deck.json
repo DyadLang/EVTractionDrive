@@ -173,7 +173,7 @@
       27
      ],
      "say": "Connects the motor to the wheels with a fixed ratio and a constant efficiency.",
-     "code": "gear = ElectricDriveComponents.Components.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}",
+     "code": "gear = ElectricDriveDemoComponents.Components.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}",
      "ask": "Compare three gear ratios at a battery voltage of 280 V."
     }
    ]
@@ -186,7 +186,7 @@
     {
      "name": "Assemble the vehicle",
      "feature": "Component libraries",
-     "say": "Connect the battery, traction drive, gear and vehicle body. JuliaHub wrote these models. ElectricDriveComponents, a separate library, contains the motor and the inverter.",
+     "say": "Connect the battery, traction drive, gear and vehicle body. JuliaHub wrote these models. ElectricDriveDemoComponents, a separate library, contains the motor and the inverter.",
      "image": "media/diagrams/ElectricCar.png",
      "alt": "The assembled vehicle model"
     },

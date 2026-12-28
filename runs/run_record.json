@@ -1,6 +1,6 @@
 {
  "dyad_version": "3.6.0",
- "library_commit": "0ad3af107ed2e42422e3f5cf985680d9e6ed1c04",
+ "library_commit": "718f576ab17c9115397ed1f0b76b2c93560dade3",
  "library_clean": true,
  "platform": "Linux",
  "date": "2026-12-28",
@@ -14,7 +14,7 @@
    "Map"
   ],
   "log": "runs/tests.log",
-  "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d"
+  "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9"
  },
  "acceptance": [
   {
@@ -792,7 +792,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_375V_gear7_94.csv"
   },
   {
@@ -848,7 +848,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_375V_gear6_5.csv"
   },
   {
@@ -904,7 +904,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_375V_gear9_5.csv"
   },
   {
@@ -960,7 +960,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_300V_gear7_94.csv"
   },
   {
@@ -1016,7 +1016,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_280V_gear7_94.csv"
   },
   {
@@ -1072,7 +1072,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_280V_gear6_5.csv"
   },
   {
@@ -1128,7 +1128,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_280V_gear9_5.csv"
   },
   {
@@ -1175,7 +1175,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "torque_limit.csv"
   },
   {
@@ -1210,7 +1210,7 @@
     }
    },
    "model": "DriveBench",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "map.csv"
   },
   {
@@ -1270,7 +1270,7 @@
     }
    },
    "model": "HighwayCycle",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "highway.csv"
   },
   {
@@ -1330,7 +1330,7 @@
     }
    },
    "model": "HighwayCycleSiC",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "highway_sic.csv"
   },
   {
@@ -1359,7 +1359,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "sampled.csv"
   },
   {
@@ -1388,7 +1388,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "sampled_280V.csv"
   },
   {
@@ -1427,7 +1427,7 @@
     }
    },
    "model": "LaunchMotorChoice",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "motors.csv"
   },
   {
@@ -1446,7 +1446,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d"
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9"
   },
   {
    "id": "launch_280V_lower_Ld",
@@ -1486,7 +1486,7 @@
     }
    },
    "model": "LaunchMotorChoice",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_280V_lower_Ld.csv"
   },
   {
@@ -1526,7 +1526,7 @@
     }
    },
    "model": "Launch",
-   "model_hash": "0ced92c6cee9684dd78d1b58dd5754eb6e53656437e9751653050680b6030a4d",
+   "model_hash": "383aa782c34357b54fb6920a1d2a1d6ad5096424859c6736ab44da77127fccf9",
    "csv": "launch_280V_gear5_5.csv"
   }
  ],

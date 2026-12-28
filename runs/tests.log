@@ -4,32 +4,32 @@ Test Summary:     | Total  Time
 Test Summary:                | Total  Time
 `EVTractionDrive.Components` |     0  0.0s
 Test Summary:              | Pass  Total     Time
-`EVTractionDrive.Examples` |   13     13  3m01.7s
+`EVTractionDrive.Examples` |   13     13  2m34.0s
 GROUP=Launch
 Test Summary:       | Pass  Total   Time
-Gear ratio at 375 V |   30     30  13.1s
+Gear ratio at 375 V |   30     30  15.4s
 Test Summary:   | Pass  Total  Time
-Battery voltage |   46     46  1.4s
+Battery voltage |   46     46  1.5s
 Test Summary:                       | Pass  Total  Time
-Friction that the driven tires need |    4      4  0.4s
+Friction that the driven tires need |    4      4  0.5s
 Test Summary:                                                | Pass  Total  Time
-The low-battery effect depends on the motor and the inverter |    3      3  5.2s
+The low-battery effect depends on the motor and the inverter |    3      3  5.9s
 Test Summary:                                | Pass  Total  Time
 Air drag and rolling resistance slow the car |    2      2  0.2s
 Test Summary:                       | Pass  Total   Time
-Current controller sampled at 5 kHz |    3      3  34.6s
+Current controller sampled at 5 kHz |    3      3  38.6s
 GROUP=Cycle
-Test Summary:     | Pass  Total   Time
-EPA highway cycle |   15     15  57.8s
+Test Summary:     | Pass  Total     Time
+EPA highway cycle |   15     15  1m10.8s
 GROUP=Limits
 Test Summary:                            | Pass  Total   Time
-Torque limit at 375.0 V against a search |   12     12  27.5s
+Torque limit at 375.0 V against a search |   12     12  35.3s
 Test Summary:                            | Pass  Total  Time
-Torque limit at 300.0 V against a search |   10     10  1.7s
+Torque limit at 300.0 V against a search |   10     10  1.9s
 Test Summary:                            | Pass  Total  Time
-Torque limit at 280.0 V against a search |   10     10  1.3s
+Torque limit at 280.0 V against a search |   10     10  1.6s
 Test Summary:                                           | Pass  Total  Time
-Least current below and above the field-weakening speed |    6      6  8.7s
+Least current below and above the field-weakening speed |    6      6  8.8s
 GROUP=Map
 Test Summary:  | Pass  Total     Time
-Efficiency map |    4      4  1m52.9s
+Efficiency map |    4      4  2m09.5s

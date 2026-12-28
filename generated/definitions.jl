@@ -25,9 +25,9 @@ let api = isdefined(DiscreteComponents, :__dyad_constructor_api) ? DiscreteCompo
 end
 import DyadData
 import DyadInterface
-import ElectricDriveComponents
-let api = isdefined(ElectricDriveComponents, :__dyad_constructor_api) ? ElectricDriveComponents.__dyad_constructor_api : 1
-  api == 2 || error("ElectricDriveComponents was generated with Dyad constructor API version $api, but EVTractionDrive requires version 2 (the `__overrides` dict override channel). Regenerate ElectricDriveComponents with the same Dyad compiler that generated EVTractionDrive.")
+import ElectricDriveDemoComponents
+let api = isdefined(ElectricDriveDemoComponents, :__dyad_constructor_api) ? ElectricDriveDemoComponents.__dyad_constructor_api : 1
+  api == 2 || error("ElectricDriveDemoComponents was generated with Dyad constructor API version $api, but EVTractionDrive requires version 2 (the `__overrides` dict override channel). Regenerate ElectricDriveDemoComponents with the same Dyad compiler that generated EVTractionDrive.")
 end
 import ElectricalComponents
 let api = isdefined(ElectricalComponents, :__dyad_constructor_api) ? ElectricalComponents.__dyad_constructor_api : 1

@@ -17,7 +17,7 @@ example component DriveBench
   load_machine = RotationalComponents.Sources.VelocitySource() {^load_machine}
   fixed = RotationalComponents.Components.Fixed() {^fixed}
   "Inverter loss model"
-  structural parameter inverter_loss::ElectricDriveComponents.Components.InverterLossModel = ElectricDriveComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
+  structural parameter inverter_loss::ElectricDriveDemoComponents.Components.InverterLossModel = ElectricDriveDemoComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
   "Battery voltage"
   parameter V_battery::Voltage = 375
   "Torque request at the start. Requests are above the 280 N·m rating, so the drive sets the limit"

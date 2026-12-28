@@ -1,6 +1,6 @@
 # EVTractionDrive
 
-<!-- story:start sources=e825d7d03ebd body=25cd98f815c8 - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=5ae0394638a4 body=25cd98f815c8 - generated from deck/deck.json; edit that and build the deck again -->
 **Effect of Battery Voltage on Electric Vehicle Acceleration.** System simulation of the battery, traction drive, gear and vehicle body.
 
 ## Problem
@@ -135,7 +135,7 @@ figures in the text are hand calculations.
 - `Battery`: constant voltage, with an energy meter.
 - `TractionDrive`: interior permanent-magnet motor in d/q coordinates, averaged inverter
   with losses, current control, and current references. It extends `PMSMDrive` from
-  [ElectricDriveComponents](https://github.com/DyadLang/ElectricDriveComponents) with this
+  [ElectricDriveDemoComponents](https://github.com/DyadLang/ElectricDriveDemoComponents) with this
   car's motor data.
 - `LossyGear`, also from that library: one reduction gear, 97 % efficient in both
   directions.
@@ -149,7 +149,7 @@ voltage and power limits.
 
 ## Run it
 
-ElectricDriveComponents isn't registered yet. Keep a copy of it next to this folder. You
+ElectricDriveDemoComponents isn't registered yet. Keep a copy of it next to this folder. You
 need Dyad 3.6.0 and the add-on `DiscreteComponents`.
 
 ```julia
@@ -192,7 +192,7 @@ With placeholder device data, silicon carbide cuts the inverter loss by 82 %, bu
 uses only 1.1 % less energy. The swap is one line in `dyad/Examples/HighwayCycleSiC.dyad`:
 
 ```dyad
-extends HighwayCycle(inverter_loss = ElectricDriveComponents.Components.InverterLossModel.SiC(R_on = 2.5e-3, E_sw = 3.0e-5, V_ref = 400.0, f_sw = 5000.0))
+extends HighwayCycle(inverter_loss = ElectricDriveDemoComponents.Components.InverterLossModel.SiC(R_on = 2.5e-3, E_sw = 3.0e-5, V_ref = 400.0, f_sw = 5000.0))
 ```
 
 The motor does all the braking and returns the energy to the battery. A real car also uses
