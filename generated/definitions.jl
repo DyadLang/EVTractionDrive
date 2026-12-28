@@ -8,8 +8,6 @@ using ModelingToolkit
 import Markdown
 using ModelingToolkit: t_nounits as t
 using OrdinaryDiffEqDefault
-using DyadInterface: ODEAlg, DEVerbosity, OptimizationLevel, SpecializationLevel
-using ModelingToolkit: SymbolicT, toggle_namespacing
 using RuntimeGeneratedFunctions
 RuntimeGeneratedFunctions.init(@__MODULE__)
 
@@ -220,23 +218,3 @@ component.
   return System(Equation[], t, __vars, __params; name, metadata = __metadata)
 end
 
-
-include("Battery_definition.jl")
-include("CarBody_definition.jl")
-include("DriveBench_definition.jl")
-include("ElectricCar_definition.jl")
-include("HighwayCycleSiC_definition.jl")
-include("HighwayCycle_definition.jl")
-include("HighwayDriver_definition.jl")
-include("HighwaySiCTransient_definition.jl")
-include("HighwayTransient_definition.jl")
-include("LaunchMotorChoice_definition.jl")
-include("LaunchTransient_definition.jl")
-include("Launch_definition.jl")
-include("LowBatteryLaunchTransient_definition.jl")
-include("MotorChoiceTransient_definition.jl")
-include("SampledLaunchTransient_definition.jl")
-include("SpeedLimiter_definition.jl")
-include("TorqueLimitTransient_definition.jl")
-include("TorqueSweepTransient_definition.jl")
-include("TractionDrive_definition.jl")

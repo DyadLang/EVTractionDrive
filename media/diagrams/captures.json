@@ -1,37 +1,44 @@
 {
  "media/diagrams/Launch.png": {
   "model": "Launch",
-  "component": "EVTractionDrive.Launch",
+  "component": "EVTractionDrive.Examples.Launch",
   "how": "dyad render",
-  "source_hash": "5312f0606d27a2124dd9690d6f0b498746fa6b6991e368ab3139389fa4480a78",
+  "source_hash": "7cd72a616cbf65774a54a944f50257e0d89e34c1b0d879dd27e0d6e570e6464f",
   "sha256": "d33179754f29686d4840eb595efecc97c62acb354db043847910b0f82c4b3bd0"
  },
  "media/diagrams/ElectricCar.png": {
   "model": "Launch",
-  "component": "EVTractionDrive.ElectricCar",
+  "component": "EVTractionDrive.Components.ElectricCar",
   "how": "dyad render",
-  "source_hash": "5312f0606d27a2124dd9690d6f0b498746fa6b6991e368ab3139389fa4480a78",
-  "sha256": "54f2fec28093c8af02a9c0605123e93cdf5ec4b44dc243e7dda6e0ad270633e0"
+  "source_hash": "7cd72a616cbf65774a54a944f50257e0d89e34c1b0d879dd27e0d6e570e6464f",
+  "sha256": "0fbd78660fa20ba079c248f604bfe8182535dad46ca257565b2b9523480cc51e"
  },
  "media/diagrams/HighwayCycle.png": {
   "model": "HighwayCycle",
-  "component": "EVTractionDrive.HighwayCycle",
+  "component": "EVTractionDrive.Examples.HighwayCycle",
   "how": "dyad render",
-  "source_hash": "5312f0606d27a2124dd9690d6f0b498746fa6b6991e368ab3139389fa4480a78",
+  "source_hash": "7cd72a616cbf65774a54a944f50257e0d89e34c1b0d879dd27e0d6e570e6464f",
   "sha256": "0feb133915cfde15c9e497bcb22d9ab4644a6b5074a0e9ef504699dc17fe3fdb"
  },
  "media/diagrams/HighwayCycleSiC.png": {
   "model": "HighwayCycleSiC",
-  "component": "EVTractionDrive.HighwayCycleSiC",
+  "component": "EVTractionDrive.Examples.HighwayCycleSiC",
   "how": "dyad render",
-  "source_hash": "5312f0606d27a2124dd9690d6f0b498746fa6b6991e368ab3139389fa4480a78",
+  "source_hash": "7cd72a616cbf65774a54a944f50257e0d89e34c1b0d879dd27e0d6e570e6464f",
   "sha256": "0feb133915cfde15c9e497bcb22d9ab4644a6b5074a0e9ef504699dc17fe3fdb"
  },
  "media/diagrams/LaunchMotorChoice.png": {
   "model": "LaunchMotorChoice",
-  "component": "EVTractionDrive.LaunchMotorChoice",
+  "component": "EVTractionDrive.Examples.LaunchMotorChoice",
   "how": "dyad render",
-  "source_hash": "5312f0606d27a2124dd9690d6f0b498746fa6b6991e368ab3139389fa4480a78",
+  "source_hash": "7cd72a616cbf65774a54a944f50257e0d89e34c1b0d879dd27e0d6e570e6464f",
   "sha256": "d33179754f29686d4840eb595efecc97c62acb354db043847910b0f82c4b3bd0"
+ },
+ "media/diagrams/DriveBench.png": {
+  "model": "DriveBench",
+  "component": "EVTractionDrive.Examples.DriveBench",
+  "how": "dyad render",
+  "source_hash": "7cd72a616cbf65774a54a944f50257e0d89e34c1b0d879dd27e0d6e570e6464f",
+  "sha256": "d8e100517b011a063e480dbeac4bb8d05770744d6f344d964a71e569d65ad18e"
  }
 }

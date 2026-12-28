@@ -1,0 +1,15 @@
+"""
+Sweeps the torque from full braking to full drive at one speed.
+
+The losses give one column of the efficiency map. The request goes to 290 N·m in both directions,
+just above the rating.
+"""
+analysis DriveBenchTorqueSweepTransient
+  extends TransientAnalysis(stop = 4.1, abstol = 1e-6, reltol = 1e-6, saveat = 0.02)
+  "Motor speed"
+  parameter w::AngularVelocity = 440
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  model = DriveBench(V_battery = V_battery, tau_start = -290, tau_end = 290, w_start = w, w_end = w, t_ramp = 4)
+relations
+end

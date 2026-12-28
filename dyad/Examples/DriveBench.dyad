@@ -1,0 +1,164 @@
+"""
+Demonstrates the torque limit of the traction drive on a bench that sets its speed.
+
+Speed and torque request are ramps. Slow ramps trace steady operating points: a speed ramp with
+full torque gives the torque limit, and a torque ramp at constant speed gives one column of the
+efficiency map.
+
+With the default values, the run ends at 10,390 rpm. The 80 kW limit then sets the motor torque,
+so the shaft power is just below 80 kW and the torque is about 73 N·m.
+"""
+example component DriveBench
+  battery = EVTractionDrive.Components.Battery(V = V_battery) {^battery}
+  ground = ElectricalComponents.Analog.Basic.Ground() {^ground}
+  torque = BlockComponents.Sources.Ramp(offset = tau_start, height = tau_end - tau_start, duration = t_ramp, start_time = t_settle) {^torque}
+  speed = BlockComponents.Sources.Ramp(offset = w_start, height = w_end - w_start, duration = t_ramp, start_time = t_settle) {^speed}
+  drive = EVTractionDrive.Components.TractionDrive(inverter_loss = inverter_loss) {^drive}
+  load_machine = RotationalComponents.Sources.VelocitySource() {^load_machine}
+  fixed = RotationalComponents.Components.Fixed() {^fixed}
+  "Inverter loss model"
+  structural parameter inverter_loss::ElectricDriveComponents.Components.InverterLossModel = ElectricDriveComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Torque request at the start. Requests are above the 280 N·m rating, so the drive sets the limit"
+  parameter tau_start::Torque = 300
+  "Torque request at the end"
+  parameter tau_end::Torque = 300
+  "Speed at the start"
+  parameter w_start::AngularVelocity = 10
+  "Speed at the end"
+  parameter w_end::AngularVelocity = 10390 * 2 * pi / 60
+  "Time before the ramps"
+  parameter t_settle::Time = 0.1
+  "Duration of the ramps"
+  parameter t_ramp::Time = 10
+  "Speed in rpm"
+  variable rpm::Real
+  "Shaft torque, motor torque less the iron-loss drag"
+  variable tau_shaft::Torque
+  "Shaft power"
+  variable P_shaft::Power
+  "Loss of the motor"
+  variable P_motor_loss::Power
+  "Loss of the inverter"
+  variable P_inverter_loss::Power
+relations
+  initial load_machine.phi = 0
+  connect(battery.dc_p, drive.dc_p) {^id8}
+  connect(battery.dc_n, drive.dc_n, ground.g) {^id9}
+  connect(torque.y, drive.tau_ref) {^id10}
+  connect(speed.y, load_machine.w_ref) {^id11}
+  connect(drive.shaft, load_machine.spline) {^id12}
+  connect(drive.housing, load_machine.support, fixed.spline) {^id13}
+  rpm = drive.machine.motor.w * 30 / pi
+  tau_shaft = drive.machine.motor.tau_em - drive.machine.motor.tau_fe
+  P_shaft = tau_shaft * drive.machine.motor.w
+  P_motor_loss = drive.machine.motor.P_cu + drive.machine.motor.P_fe
+  P_inverter_loss = drive.machine.inverter.P_loss
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://EVTractionDrive/DriveBench.svg"},
+    "tests": {
+      "case1": {
+        "stop": 10.1,
+        "solver": "AutoImplicit",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {"rpm": 5, "P_shaft": 300},
+        "expect": {"final": {"rpm": 10387, "P_shaft": 79120}}
+      }
+    }
+  },
+  "_links": {
+    "battery": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 80, "y1": 440, "x2": 200, "y2": 560, "rot": 0}
+        }
+      }
+    },
+    "ground": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 220, "y1": 680, "x2": 280, "y2": 740, "rot": 0}
+        }
+      }
+    },
+    "torque": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 80, "y1": 200, "x2": 180, "y2": 300, "rot": 0}
+        }
+      }
+    },
+    "speed": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 900, "y1": 430, "x2": 1000, "y2": 530, "rot": 180}
+        }
+      }
+    },
+    "drive": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 400, "y1": 400, "x2": 560, "y2": 560, "rot": 0}
+        }
+      }
+    },
+    "load_machine": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 720, "y1": 420, "x2": 840, "y2": 540, "rot": 180}
+        }
+      }
+    },
+    "fixed": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 600, "y1": 680, "x2": 660, "y2": 740, "rot": 0}
+        }
+      }
+    },
+    "id8": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 300, "y": 464}, {"x": 300, "y": 432}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id9": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [{"x": 330, "y": 536}, {"x": 330, "y": 528}], "E": 2},
+          {"S": -1, "M": [{"x": 250, "y": 680}], "E": 3}
+        ],
+        "junctions": [{"x": 250, "y": 536}],
+        "renderStyle": "standard"
+      }
+    },
+    "id10": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 360, "y": 250}, {"x": 360, "y": 480}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id11": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id12": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id13": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [{"x": 480, "y": 620}], "E": -1},
+          {
+            "S": -1,
+            "M": [{"x": 860, "y": 620}, {"x": 860, "y": 400}, {"x": 780, "y": 400}],
+            "E": 2
+          },
+          {"S": -1, "M": [], "E": 3}
+        ],
+        "junctions": [{"x": 630, "y": 620}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

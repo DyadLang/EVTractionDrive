@@ -1,0 +1,10 @@
+"Runs `Launch` at full throttle from standstill to top speed."
+analysis LaunchTransient
+  extends TransientAnalysis(stop = 60, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Motor speed over wheel speed"
+  parameter gear_ratio::Real = 7.94
+  model = Launch(V_battery = V_battery, gear_ratio = gear_ratio)
+relations
+end

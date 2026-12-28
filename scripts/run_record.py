@@ -73,7 +73,7 @@ for r in runs:
 old = json.loads((RUNS / "run_record.json").read_text()) if (RUNS / "run_record.json").exists() else {}
 tests = old.get("tests", {})
 if "--tests-passed" in sys.argv:
-    tests = {"passed": True, "groups": ["Launch", "Cycle", "Limits", "Map"], "log": "runs/tests.log", "model_hash": HASH}
+    tests = {"passed": True, "groups": ["Generated", "Launch", "Cycle", "Limits", "Map"], "log": "runs/tests.log", "model_hash": HASH}
 elif tests.get("model_hash") != HASH:
     tests = {"passed": False, "note": "the model changed after the last test run"}
 kernel = re.search(r'kernel = "(.*?)"', (ROOT / "Project.toml").read_text()).group(1)

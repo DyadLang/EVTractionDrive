@@ -18,15 +18,6 @@ end
 include("test_internals.jl")
 
 @testset "`EVTractionDrive`" begin
-include("Battery_test.jl")
-include("CarBody_test.jl")
-include("DriveBench_test.jl")
-include("ElectricCar_test.jl")
-include("HighwayCycleSiC_test.jl")
-include("HighwayCycle_test.jl")
-include("HighwayDriver_test.jl")
-include("LaunchMotorChoice_test.jl")
-include("Launch_test.jl")
-include("SpeedLimiter_test.jl")
-include("TractionDrive_test.jl")
 end
+include("Components/tests.jl")
+include("Examples/tests.jl")

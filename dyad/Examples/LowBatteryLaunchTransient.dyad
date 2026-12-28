@@ -1,0 +1,5 @@
+"Runs `Launch` on a low battery, at 280 V."
+analysis LowBatteryLaunchTransient
+  extends LaunchTransient(V_battery = 280)
+relations
+end

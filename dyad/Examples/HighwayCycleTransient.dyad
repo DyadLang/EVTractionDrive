@@ -1,0 +1,6 @@
+"Runs the EPA highway cycle with the IGBT inverter."
+analysis HighwayCycleTransient
+  extends TransientAnalysis(stop = 765, abstol = 1e-6, reltol = 1e-6, saveat = 0.5)
+  model = HighwayCycle()
+relations
+end

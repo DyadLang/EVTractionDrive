@@ -1,0 +1,52 @@
+"""
+Demonstrates a full-throttle launch from standstill.
+
+The current limit sets the torque at low speed, and the 80 kW limit sets it above that. The speed
+limiter then holds the car where the motor reaches 10,390 rpm. That is 153 km/h with a wheel
+radius of 0.31 m and a gear ratio of 7.94.
+"""
+example component Launch
+  "Full throttle. It asks for more than the 280 N·m rating, so the drive sets the limit"
+  driver = BlockComponents.Sources.Ramp(height = 300, duration = 0.05) {^driver}
+  car = EVTractionDrive.Components.ElectricCar(V_battery = V_battery, gear_ratio = gear_ratio, digital = digital) {^car}
+  "Samples the current controller at 5 kHz if true"
+  structural parameter digital::Boolean = false
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Motor speed over wheel speed"
+  parameter gear_ratio::Real = 7.94
+relations
+  connect(driver.y, car.tau_ref) {^id3}
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://EVTractionDrive/Launch.svg"},
+    "tests": {
+      "case1": {
+        "stop": 60,
+        "solver": "AutoImplicit",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {"car.v_kmh": 0.3},
+        "expect": {"final": {"car.v_kmh": 152.85}}
+      }
+    }
+  },
+  "_links": {
+    "driver": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 120, "y1": 420, "x2": 280, "y2": 580, "rot": 0}
+        }
+      }
+    },
+    "car": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 560, "y1": 400, "x2": 760, "y2": 600, "rot": 0}
+        }
+      }
+    },
+    "id3": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}}
+  }
+}
+end

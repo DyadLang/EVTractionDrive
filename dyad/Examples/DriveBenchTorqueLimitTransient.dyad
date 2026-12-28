@@ -1,0 +1,8 @@
+"Traces the largest torque from standstill to the speed limit, on the bench."
+analysis DriveBenchTorqueLimitTransient
+  extends TransientAnalysis(stop = 10.1, abstol = 1e-6, reltol = 1e-6, saveat = 0.02)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  model = DriveBench(V_battery = V_battery)
+relations
+end

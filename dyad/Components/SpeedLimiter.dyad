@@ -1,0 +1,48 @@
+"""
+Fades out the drive torque near the motor's speed limit.
+
+Braking torque passes unchanged.
+"""
+component SpeedLimiter
+  "Torque request"
+  tau_in = RealInput() {^tau_in}
+  "Motor speed"
+  w = RealInput() {^w}
+  "Torque request within the speed limit"
+  tau_out = RealOutput() {^tau_out}
+  "Speed limit, 10,390 rpm"
+  parameter w_max::AngularVelocity = 10390 * 2 * pi / 60
+  "Speed range over which the torque fades"
+  parameter w_fade::AngularVelocity = 5
+relations
+  tau_out = ifelse(tau_in > 0, tau_in * min(max((w_max - w) / w_fade, 0), 1), tau_in)
+metadata {
+  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/SpeedLimiter.svg"}},
+  "_links": {
+    "tau_in": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "w": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 750, "x2": 0, "y2": 850, "rot": 0}
+        }
+      }
+    },
+    "tau_out": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

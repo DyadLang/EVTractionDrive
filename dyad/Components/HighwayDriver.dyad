@@ -1,0 +1,97 @@
+"""
+Follows the speeds of the EPA Highway Fuel Economy Test, 765 s and 16.5 km.
+
+A PI controller turns the speed error into a motor torque request. The motor does all the
+braking, and its energy goes back to the battery.
+"""
+component HighwayDriver
+  "Car speed"
+  v = RealInput() {^v}
+  "Torque request"
+  tau_ref = RealOutput() {^tau_ref}
+  clock = BlockComponents.Sources.ContinuousClock() {^clock}
+  cycle = BlockComponents.Tables.Interpolation(dataset = DyadData.DyadTimeseries("dyad://EVTractionDrive/data/highway_cycle.csv", independent_var = "time_s", dependent_vars = ["speed_m_s"]), interpolation_type = BlockComponents.Tables.InterpolationType.LinearInterpolation(), extrapolation_type = BlockComponents.Tables.ExtrapolationType.Constant()) {^cycle}
+  pi_control = BlockComponents.Continuous.LimPID(k = k, Ti = Ti, y_max = tau_limit, with_D = false) {^pi_control}
+  no_feedforward = BlockComponents.Sources.Constant(k = 0) {^no_feedforward}
+  "Motor torque per speed error, in N·m per m/s"
+  parameter k::Real = 300
+  "Integral time"
+  parameter Ti::Time = 2
+  "Largest torque request"
+  parameter tau_limit::Torque = 280
+relations
+  connect(clock.y, cycle.u) {^id7}
+  connect(cycle.y, pi_control.u_s) {^id8}
+  connect(v, pi_control.u_m) {^id9}
+  connect(no_feedforward.y, pi_control.u_ff) {^id10}
+  connect(pi_control.y, tau_ref) {^id11}
+metadata {
+  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/HighwayDriver.svg"}},
+  "_links": {
+    "v": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "tau_ref": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "clock": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 80, "y1": 205, "x2": 180, "y2": 305, "rot": 0}
+        }
+      }
+    },
+    "cycle": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 280, "y1": 205, "x2": 380, "y2": 305, "rot": 0}
+        }
+      }
+    },
+    "pi_control": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 560, "y1": 420, "x2": 720, "y2": 580, "rot": 0}
+        }
+      }
+    },
+    "no_feedforward": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 400, "y1": 60, "x2": 480, "y2": 140, "rot": 0}
+        }
+      }
+    },
+    "id7": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id8": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 470, "y": 255}, {"x": 470, "y": 463}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id9": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 470, "y": 500}, {"x": 470, "y": 537}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id10": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 640, "y": 100}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id11": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}}
+  }
+}
+end

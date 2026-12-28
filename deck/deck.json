@@ -3,10 +3,10 @@
  "call": "discovery",
  "forbidden_words": [],
  "typed_numbers": {
-  "375 V": "V_battery, dyad/electric_car.dyad",
+  "375 V": "V_battery, dyad/Components/ElectricCar.dyad",
   "280 V": "input of the runs",
   "6.5": "input of the runs",
-  "7.94": "gear_ratio, dyad/electric_car.dyad",
+  "7.94": "gear_ratio, dyad/Components/ElectricCar.dyad",
   "9.5": "input of the runs",
   "0 to 50 km/h": "definition of the metric",
   "80 to 120 km/h": "definition of the metric",
@@ -14,9 +14,9 @@
   "0.9": "typical dry road, README",
   "0.3 s": "time_0_50 at 280 V less 375 V, runs/run_record.json",
   "3": "square root of three in the voltage limit equation",
-  "80 kW": "P_max, dyad/traction_drive.dyad",
+  "80 kW": "P_max, dyad/Components/TractionDrive.dyad",
   "5.5": "input of the runs",
-  "0.30 mH": "Ld, dyad/analyses.dyad",
+  "0.30 mH": "Ld, dyad/Examples/LaunchMotorChoiceTransient.dyad",
   "0.20 mH": "input of the run",
   "280": "input of the run",
   "0.20e-3": "input of the run",
@@ -137,7 +137,7 @@
    "title": "The diagram and the source code define the same model",
    "model": "Launch",
    "image": "media/diagrams/ElectricCar.png",
-   "source": "dyad/electric_car.dyad",
+   "source": "dyad/Components/ElectricCar.dyad",
    "alt": "Dyad model of an electric vehicle",
    "parts": [
     {
@@ -173,7 +173,7 @@
       27
      ],
      "say": "Connects the motor to the wheels with a fixed ratio and a constant efficiency.",
-     "code": "gear = ElectricDriveComponents.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}",
+     "code": "gear = ElectricDriveComponents.Components.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}",
      "ask": "Compare three gear ratios at a battery voltage of 280 V."
     }
    ]
@@ -332,7 +332,7 @@
     ]
    },
    "form": "agent",
-   "action": "In EVTractionDrive, run MotorChoiceTransient with V_battery = 280. Run it again with Ld = 0.20e-3 and i_max = 328.6 added. For each run, report the time from 80 to 120 km/h from car.v_kmh. Plot the two speeds."
+   "action": "In EVTractionDrive, run LaunchMotorChoiceTransient with V_battery = 280. Run it again with Ld = 0.20e-3 and i_max = 328.6 added. For each run, report the time from 80 to 120 km/h from car.v_kmh. Plot the two speeds."
   },
   {
    "type": "explore",

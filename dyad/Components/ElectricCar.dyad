@@ -1,0 +1,224 @@
+"""
+Connects the battery, traction drive, 7.94:1 gear and car body of an electric car.
+
+The input is the driver's torque request. The torque that the motor delivers follows from its
+voltage, current and power limits. The energy counters close the balance: `battery.E` equals the
+inverter, copper, iron, gear, drag and rolling energies plus `E_stored`.
+"""
+component ElectricCar
+  "Torque request from the driver"
+  tau_ref = RealInput() {^tau_ref}
+  "Car speed"
+  v = RealOutput() {^v}
+  battery = Battery(V = V_battery) {^battery}
+  ground = ElectricalComponents.Analog.Basic.Ground() {^ground}
+  limiter = SpeedLimiter() {^limiter}
+  drive = TractionDrive(inverter_loss = inverter_loss, digital = digital) {^drive}
+  motor_speed = RotationalComponents.Sensors.VelocitySensor() {^motor_speed}
+  fixed = RotationalComponents.Components.Fixed() {^fixed}
+  gear = ElectricDriveComponents.Components.LossyGear(ratio = gear_ratio, efficiency = gear_efficiency) {^gear}
+  car = CarBody() {^car}
+  "Inverter loss model"
+  structural parameter inverter_loss::ElectricDriveComponents.Components.InverterLossModel = ElectricDriveComponents.Components.InverterLossModel.IGBT(V_on = 0.85, R_on = 1.6e-3, E_sw = 1.0e-4, V_ref = 400.0, f_sw = 5000.0)
+  "Samples the current controller at 5 kHz if true"
+  structural parameter digital::Boolean = false
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Motor speed over wheel speed"
+  parameter gear_ratio::Real = 7.94
+  "Gear efficiency, the same in both directions"
+  parameter gear_efficiency::Real = 0.97
+  "Car speed in km/h"
+  variable v_kmh::Real
+  "Commanded phase voltage over the available one"
+  variable voltage_use::Real
+  "Energy lost in the inverter"
+  variable E_inverter::Energy(initial = 0)
+  "Energy lost in the windings"
+  variable E_copper::Energy(initial = 0)
+  "Energy lost in the motor iron"
+  variable E_iron::Energy(initial = 0)
+  "Energy lost in the gear"
+  variable E_gear::Energy(initial = 0)
+  "Energy used against air drag"
+  variable E_drag::Energy(initial = 0)
+  "Energy used against rolling resistance"
+  variable E_rolling::Energy(initial = 0)
+  "Energy stored in moving parts and windings"
+  variable E_stored::Energy
+relations
+  connect(battery.dc_p, drive.dc_p) {^id11}
+  connect(battery.dc_n, drive.dc_n, ground.g) {^id12}
+  connect(tau_ref, limiter.tau_in) {^id13}
+  connect(limiter.tau_out, drive.tau_ref) {^id14}
+  connect(drive.shaft, gear.spline_a, motor_speed.spline) {^id15}
+  connect(motor_speed.w, limiter.w) {^id16}
+  connect(drive.housing, gear.support, fixed.spline) {^id17}
+  connect(gear.spline_b, car.axle) {^id18}
+  connect(car.v, v) {^id19}
+  v_kmh = 3.6 * car.v
+  voltage_use = drive.machine.inverter.v_cmd / drive.machine.inverter.v_max
+  der(E_inverter) = drive.machine.inverter.P_loss
+  der(E_copper) = drive.machine.motor.P_cu
+  der(E_iron) = drive.machine.motor.P_fe
+  der(E_gear) = gear.P_loss
+  der(E_drag) = car.P_drag
+  der(E_rolling) = car.P_rolling
+  E_stored = car.E_kinetic + 0.5 * drive.machine.motor.J * drive.machine.motor.w ^ 2 + 0.75 * (drive.machine.motor.Ld * drive.machine.motor.i_d ^ 2 + drive.machine.motor.Lq * drive.machine.motor.i_q ^ 2)
+metadata {
+  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/ElectricCar.svg"}},
+  "_links": {
+    "tau_ref": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "input", "x1": -100, "y1": 450, "x2": 0, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "v": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0},
+          "diagram": {"iconName": "output", "x1": 1000, "y1": 450, "x2": 1100, "y2": 550, "rot": 0}
+        }
+      }
+    },
+    "battery": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 60, "y1": 520, "x2": 180, "y2": 640, "rot": 0}
+        }
+      }
+    },
+    "ground": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 200, "y1": 740, "x2": 260, "y2": 800, "rot": 0}
+        }
+      }
+    },
+    "limiter": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 140, "y1": 240, "x2": 240, "y2": 340, "rot": 0}
+        }
+      }
+    },
+    "drive": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 330, "y1": 480, "x2": 490, "y2": 640, "rot": 0}
+        }
+      }
+    },
+    "motor_speed": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 560, "y1": 250, "x2": 640, "y2": 330, "rot": 180}
+        }
+      }
+    },
+    "fixed": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 500, "y1": 740, "x2": 560, "y2": 800, "rot": 0}
+        }
+      }
+    },
+    "gear": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 610, "y1": 500, "x2": 730, "y2": 620, "rot": 0}
+        }
+      }
+    },
+    "car": {
+      "Dyad": {
+        "placement": {
+          "diagram": {"iconName": "default", "x1": 820, "y1": 490, "x2": 960, "y2": 630, "rot": 0}
+        }
+      }
+    },
+    "id11": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 260, "y": 544}, {"x": 260, "y": 512}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id12": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [{"x": 280, "y": 616}, {"x": 280, "y": 608}], "E": 2},
+          {"S": -1, "M": [{"x": 230, "y": 740}], "E": 3}
+        ],
+        "junctions": [{"x": 230, "y": 616}],
+        "renderStyle": "standard"
+      }
+    },
+    "id13": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 60, "y": 500}, {"x": 60, "y": 290}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id14": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 300, "y": 290}, {"x": 300, "y": 560}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    },
+    "id15": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [], "E": -1},
+          {"S": -1, "M": [], "E": 2},
+          {
+            "S": -1,
+            "M": [{"x": 570, "y": 400}, {"x": 670, "y": 400}, {"x": 670, "y": 290}],
+            "E": 3
+          }
+        ],
+        "junctions": [{"x": 570, "y": 560}],
+        "renderStyle": "standard"
+      }
+    },
+    "id16": {
+      "Dyad": {
+        "edges": [
+          {
+            "S": 1,
+            "M": [
+              {"x": 520, "y": 290},
+              {"x": 520, "y": 400},
+              {"x": 110, "y": 400},
+              {"x": 110, "y": 320}
+            ],
+            "E": 2
+          }
+        ],
+        "renderStyle": "standard"
+      }
+    },
+    "id17": {
+      "Dyad": {
+        "edges": [
+          {"S": 1, "M": [{"x": 410, "y": 700}], "E": -1},
+          {"S": -1, "M": [{"x": 670, "y": 700}], "E": 2},
+          {"S": -1, "M": [], "E": 3}
+        ],
+        "junctions": [{"x": 530, "y": 700}],
+        "renderStyle": "standard"
+      }
+    },
+    "id18": {"Dyad": {"edges": [{"S": 1, "M": [], "E": 2}], "renderStyle": "standard"}},
+    "id19": {
+      "Dyad": {
+        "edges": [{"S": 1, "M": [{"x": 980, "y": 560}, {"x": 980, "y": 500}], "E": 2}],
+        "renderStyle": "standard"
+      }
+    }
+  }
+}
+end

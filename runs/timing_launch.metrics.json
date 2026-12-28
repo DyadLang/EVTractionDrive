@@ -1,1 +1,1 @@
-{"component": "EVTractionDrive.Launch", "id": "timing_launch", "inputs": {"note": "wall time on a shared Linux server"}, "metrics": {"first_run": {"unit": "s", "value": 11.74469}, "later_run": {"unit": "s", "value": 0.3691316}}}
+{"component": "EVTractionDrive.Examples.Launch", "id": "timing_launch", "inputs": {"note": "wall time on a shared Linux server"}, "metrics": {"first_run": {"unit": "s", "value": 6.928765}, "later_run": {"unit": "s", "value": 0.3775243}}}

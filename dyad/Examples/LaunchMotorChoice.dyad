@@ -1,0 +1,35 @@
+"""
+Demonstrates the launch with motor data set from outside.
+
+It shows how the result depends on the motor. The default data are those of `TractionDrive`, so the
+car reaches the same 153 km/h as in `Launch`.
+"""
+example component LaunchMotorChoice
+  extends Launch(car(drive(i_max = i_max, Ld = Ld, Lq = Lq, psi_m = psi_m, m_max = m_max)))
+  "Largest peak phase current"
+  parameter i_max::Current = 355
+  "Direct-axis inductance"
+  parameter Ld::Inductance = 0.30e-3
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance = 0.70e-3
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux = 0.08
+  "Usable part of the linear modulation range"
+  parameter m_max::Real = 0.95
+relations
+metadata {
+  "Dyad": {
+    "icons": {"default": "dyad://EVTractionDrive/LaunchMotorChoice.svg"},
+    "tests": {
+      "case1": {
+        "stop": 60,
+        "solver": "AutoImplicit",
+        "abstol": 1e-06,
+        "reltol": 1e-06,
+        "atol": {"car.v_kmh": 0.3},
+        "expect": {"final": {"car.v_kmh": 152.85}}
+      }
+    }
+  }
+}
+end

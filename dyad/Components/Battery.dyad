@@ -1,0 +1,45 @@
+"""
+Supplies a constant voltage and counts the energy taken from it.
+
+It has its own model instead of a library voltage source because it also reports power and energy.
+
+Not included: internal resistance, state of charge and power limits.
+"""
+component Battery
+  "Positive terminal"
+  dc_p = Pin() {^dc_p}
+  "Negative terminal"
+  dc_n = Pin() {^dc_n}
+  "Terminal voltage"
+  parameter V::Voltage = 375
+  "Power delivered"
+  variable P::Power
+  "Energy delivered since the start"
+  variable E::Energy(initial = 0)
+relations
+  dc_p.v - dc_n.v = V
+  dc_p.i + dc_n.i = 0
+  P = -V * dc_p.i
+  der(E) = P
+metadata {
+  "Dyad": {"icons": {"default": "dyad://EVTractionDrive/Battery.svg"}},
+  "_links": {
+    "dc_p": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "pos", "x1": 950, "y1": 150, "x2": 1050, "y2": 250, "rot": 0},
+          "diagram": {"iconName": "pos", "x1": 950, "y1": 150, "x2": 1050, "y2": 250, "rot": 0}
+        }
+      }
+    },
+    "dc_n": {
+      "Dyad": {
+        "placement": {
+          "icon": {"iconName": "neg", "x1": 950, "y1": 750, "x2": 1050, "y2": 850, "rot": 0},
+          "diagram": {"iconName": "neg", "x1": 950, "y1": 750, "x2": 1050, "y2": 850, "rot": 0}
+        }
+      }
+    }
+  }
+}
+end

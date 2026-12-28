@@ -1,0 +1,23 @@
+"""
+Runs the launch with other motor data.
+
+When you change the flux or an inductance, change `i_max` too, so that the peak torque stays at
+280 N·m. Otherwise the motors aren't comparable.
+"""
+analysis LaunchMotorChoiceTransient
+  extends TransientAnalysis(stop = 60, abstol = 1e-6, reltol = 1e-6, saveat = 0.01)
+  "Battery voltage"
+  parameter V_battery::Voltage = 375
+  "Largest peak phase current"
+  parameter i_max::Current = 355
+  "Direct-axis inductance"
+  parameter Ld::Inductance = 0.30e-3
+  "Quadrature-axis inductance"
+  parameter Lq::Inductance = 0.70e-3
+  "Magnet flux linkage, peak"
+  parameter psi_m::MagneticFlux = 0.08
+  "Usable part of the linear modulation range"
+  parameter m_max::Real = 0.95
+  model = LaunchMotorChoice(V_battery = V_battery, i_max = i_max, Ld = Ld, Lq = Lq, psi_m = psi_m, m_max = m_max)
+relations
+end
