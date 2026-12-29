@@ -1541,6 +1541,9 @@
    "screenshots": [
     "media/diagrams/Launch.png",
     "media/diagrams/ElectricCar.png"
+   ],
+   "live": [
+    "media/diagrams/ElectricCar.svg"
    ]
   },
   {
@@ -1549,7 +1552,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/DriveBench.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "HighwayCycle",
@@ -1557,7 +1561,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/HighwayCycle.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "HighwayCycleSiC",
@@ -1565,7 +1570,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/HighwayCycleSiC.png"
-   ]
+   ],
+   "live": []
   },
   {
    "id": "LaunchMotorChoice",
@@ -1573,7 +1579,8 @@
    "library": ".",
    "screenshots": [
     "media/diagrams/LaunchMotorChoice.png"
-   ]
+   ],
+   "live": []
   }
  ]
 }

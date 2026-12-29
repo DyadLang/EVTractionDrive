@@ -33,7 +33,8 @@
    "presenter": "Dyad technical demonstration",
    "model": "Launch",
    "image": "media/diagrams/ElectricCar.png",
-   "alt": "Dyad model of an electric vehicle"
+   "alt": "Dyad model of an electric vehicle",
+   "live": "media/diagrams/ElectricCar.svg"
   },
   {
    "type": "problem",
@@ -70,7 +71,8 @@
      "model": "Launch",
      "image": "media/diagrams/ElectricCar.png",
      "say": "A battery, a traction drive, a single-speed gear and a vehicle body. The drive contains the inverter, the motor and the current control.",
-     "alt": "The electric vehicle model"
+     "alt": "The electric vehicle model",
+     "live": "media/diagrams/ElectricCar.svg"
     },
     {
      "name": "Full throttle",

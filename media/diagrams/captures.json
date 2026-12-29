@@ -3,42 +3,49 @@
   "model": "Launch",
   "component": "EVTractionDriveDemo.Examples.Launch",
   "how": "dyad render",
-  "source_hash": "ba80b82f90fcc0d3d8d71bdc696fcd2d738460a8a1d9f3c635f18f11fb380437",
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
   "sha256": "d33179754f29686d4840eb595efecc97c62acb354db043847910b0f82c4b3bd0"
  },
  "media/diagrams/ElectricCar.png": {
   "model": "Launch",
   "component": "EVTractionDriveDemo.Components.ElectricCar",
   "how": "dyad render",
-  "source_hash": "ba80b82f90fcc0d3d8d71bdc696fcd2d738460a8a1d9f3c635f18f11fb380437",
-  "sha256": "0fbd78660fa20ba079c248f604bfe8182535dad46ca257565b2b9523480cc51e"
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
+  "sha256": "660f80ac64fc79625456ef42d85c5168820bd8e3bc3a4bd48850cbad84cf792b"
  },
  "media/diagrams/HighwayCycle.png": {
   "model": "HighwayCycle",
   "component": "EVTractionDriveDemo.Examples.HighwayCycle",
   "how": "dyad render",
-  "source_hash": "ba80b82f90fcc0d3d8d71bdc696fcd2d738460a8a1d9f3c635f18f11fb380437",
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
   "sha256": "0feb133915cfde15c9e497bcb22d9ab4644a6b5074a0e9ef504699dc17fe3fdb"
  },
  "media/diagrams/HighwayCycleSiC.png": {
   "model": "HighwayCycleSiC",
   "component": "EVTractionDriveDemo.Examples.HighwayCycleSiC",
   "how": "dyad render",
-  "source_hash": "ba80b82f90fcc0d3d8d71bdc696fcd2d738460a8a1d9f3c635f18f11fb380437",
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
   "sha256": "0feb133915cfde15c9e497bcb22d9ab4644a6b5074a0e9ef504699dc17fe3fdb"
  },
  "media/diagrams/LaunchMotorChoice.png": {
   "model": "LaunchMotorChoice",
   "component": "EVTractionDriveDemo.Examples.LaunchMotorChoice",
   "how": "dyad render",
-  "source_hash": "ba80b82f90fcc0d3d8d71bdc696fcd2d738460a8a1d9f3c635f18f11fb380437",
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
   "sha256": "d33179754f29686d4840eb595efecc97c62acb354db043847910b0f82c4b3bd0"
  },
  "media/diagrams/DriveBench.png": {
   "model": "DriveBench",
   "component": "EVTractionDriveDemo.Examples.DriveBench",
   "how": "dyad render",
-  "source_hash": "ba80b82f90fcc0d3d8d71bdc696fcd2d738460a8a1d9f3c635f18f11fb380437",
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
   "sha256": "d8e100517b011a063e480dbeac4bb8d05770744d6f344d964a71e569d65ad18e"
+ },
+ "media/diagrams/ElectricCar.svg": {
+  "model": "Launch",
+  "component": "EVTractionDriveDemo.Components.ElectricCar",
+  "how": "dyad render",
+  "source_hash": "e2d4fa7890c3c9f0a27328ca5cbec23f2f3457fa499e7a0a27e854c96611112d",
+  "sha256": "4da7dac7444b0958a8b0d60ece4170a864f6d389722244cbc75e1330e0b855b6"
  }
 }
