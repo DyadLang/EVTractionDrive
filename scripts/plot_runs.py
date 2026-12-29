@@ -44,6 +44,7 @@ axes[0].text(19.8, 100, "overtaking: 80 to 120", ha="right", va="center", color=
 axes[0].legend(ncols=3, loc="lower right", bbox_to_anchor=(1, 1.0), frameon=False)
 axes[-1].set_xlabel("Time (s)")
 axes[-1].set_xlim(0, 20)
+fig.suptitle("Vehicle at full throttle with three battery voltages", x=0.01, ha="left", fontsize=12, fontweight="bold")
 save(fig, "low_battery.svg")
 
 # Torque limit
@@ -61,6 +62,7 @@ for ax, title, top in zip(axes, ("Largest shaft torque (N·m)", "Largest shaft p
     ax.set_xlim(0, 10.5)
     ax.grid(alpha=0.25)
 axes[0].legend(frameon=False)
+fig.suptitle("Torque and power limits of the drive", x=0.01, ha="left", fontsize=12, fontweight="bold")
 save(fig, "torque_limit.svg")
 
 # Efficiency map with the highway points, torque in both directions
@@ -86,4 +88,5 @@ ax.axhline(0, color=GREY, lw=0.8)
 ax.set_xlabel("Motor speed (1000 rpm)")
 ax.set_title("Shaft torque (N·m), negative while braking", loc="left", fontsize=10)
 ax.legend(loc="lower right", bbox_to_anchor=(1, 1.0), frameon=False)
+fig.suptitle("Efficiency map with the highway operating points", x=0.01, ha="left", fontsize=12, fontweight="bold")
 save(fig, "efficiency_map.svg")

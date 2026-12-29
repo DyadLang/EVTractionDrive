@@ -197,6 +197,7 @@
      "feature": "Transient analysis",
      "say": "At 375 V, the vehicle reaches 50 km/h in {{launch_375V_gear7_94.time_0_50|1}} s.",
      "chart": {
+      "title": "Vehicle speed at full throttle and 375 V",
       "xlabel": "Time (s)",
       "ylabel": "Vehicle speed (km/h)",
       "ymin": 0,
@@ -217,6 +218,7 @@
      "say": "Change the battery voltage and repeat the simulation. The time from 80 to 120 km/h increases from {{launch_375V_gear7_94.time_80_120|2}} s to {{launch_280V_gear7_94.time_80_120|2}} s.",
      "do": "LaunchTransient(V_battery = 280)",
      "chart": {
+      "title": "Vehicle speed at full throttle and two battery voltages",
       "xlabel": "Time (s)",
       "ylabel": "Vehicle speed (km/h)",
       "ymin": 0,
@@ -243,6 +245,7 @@
      "feature": "All model variables in one result",
      "say": "At 280 V, the voltage limit decreases the torque from a lower motor speed. At 375 V, the 80 kW power limit applies.",
      "chart": {
+      "title": "Motor torque against speed at full throttle",
       "xlabel": "Motor speed (rpm)",
       "ylabel": "Motor torque (N·m)",
       "ymin": 0,
@@ -271,6 +274,7 @@
    "eyebrow": "Live demonstration",
    "title": "Vehicle acceleration with a different motor at 280 V",
    "chart": {
+    "title": "Vehicle speed at full throttle and 280 V",
     "xlabel": "Time (s)",
     "ylabel": "Vehicle speed (km/h)",
     "ymin": 0,
@@ -344,6 +348,7 @@
    "start": 2,
    "say": "A higher ratio requires more tire friction. A typical dry road supplies about 0.9, less than a ratio of 9.5 requires. The model has no tire slip.",
    "chart": {
+    "title": "Vehicle speed at full throttle with four gear ratios",
     "xlabel": "Time (s)",
     "ylabel": "Vehicle speed (km/h)",
     "ymin": 0,
@@ -489,7 +494,8 @@
        }
       ]
      }
-    ]
+    ],
+    "others": "Other gear ratios"
    }
   },
   {
@@ -566,6 +572,7 @@
    "reference": "Public benchmark of a 2012 electric car, Oak Ridge National Laboratory.",
    "limits": "We selected the motor data to give the published torque and power. The device losses are assumptions. No road test data. The model has constant battery voltage and no magnetic saturation.",
    "chart": {
+    "title": "Motor torque against speed at full throttle",
     "xlabel": "Motor speed (rpm)",
     "ylabel": "Motor torque (N·m)",
     "ymin": 0,
