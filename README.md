@@ -1,6 +1,6 @@
 # EVTractionDriveDemo
 
-<!-- story:start sources=27570f9899d5 body=7bc61f52b0d9 - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=8814b6137698 body=7bc61f52b0d9 - generated from deck/deck.json; edit that and build the deck again -->
 **Effect of Battery Voltage on Electric Vehicle Acceleration.** System simulation of the battery, traction drive, gear and vehicle body.
 
 ## Problem
@@ -149,8 +149,8 @@ voltage and power limits.
 
 ## Run it
 
-This demo uses a local copy of ElectricDriveDemoComponents, next to this folder. You
-need Dyad 3.6.0 and the add-on `DiscreteComponents`.
+You need Dyad 3.6.0. `Pkg.instantiate()` installs the libraries from the JuliaHub package
+server, including the add-on `DiscreteComponents`.
 
 ```julia
 using EVTractionDriveDemo.Examples

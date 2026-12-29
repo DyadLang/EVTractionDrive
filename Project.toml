@@ -21,13 +21,11 @@ SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 TranslationalComponents = "42acc370-819b-4877-bdd6-eb3294461f5d"
 
-[sources]
-ElectricDriveDemoComponents = {path = "../ElectricDriveDemoComponents"}
-
 [compat]
 BlockComponents = "5.1.0"
 DiscreteComponents = "0.6.2"
 DyadData = "2.3.0"
+ElectricDriveDemoComponents = "0.1"
 ElectricalComponents = "3.0.1"
 JSON = "0.21, 1"
 Markdown = "1"
